@@ -58,8 +58,9 @@
     text-align:center; pointer-events:none; z-index:5;
   }
   .top-title h1{
-    margin:0; font-size:15px; font-weight:600; letter-spacing:.22em;
-    color:rgba(43,33,24,.82);
+    margin:0; font-size:15px; font-weight:700; letter-spacing:.22em;
+    color:#2b2118;
+    text-shadow:0 1px 8px rgba(255,250,243,.95), 0 0 2px rgba(255,250,243,.9);
   }
   /* corner menu button — small, quiet */
   .corner-btn{
@@ -87,8 +88,9 @@
   /* first-visit tap tip */
   .tap-tip{
     position:fixed; left:50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(6px);
-    background:rgba(31,26,22,.86); color:#fff7ec; font-size:13.5px; line-height:1;
-    padding:10px 16px; border-radius:999px; white-space:nowrap;
+    background:rgba(24,17,11,.94); color:#fff7ec; font-size:14px; font-weight:700; line-height:1;
+    padding:11px 17px; border-radius:999px; white-space:nowrap;
+    text-shadow:0 1px 2px rgba(0,0,0,.5);
     opacity:0; pointer-events:none; transition:.45s ease; z-index:6;
   }
   .tap-tip.show{ opacity:1; transform:translateX(-50%) translateY(0) }
@@ -148,7 +150,7 @@
   }
   .preview p{ margin:0; font-size:15px; line-height:1.7; white-space:pre-wrap; word-break:break-word}
   .note{
-    margin-top:12px; font-size:13px; line-height:1.6; color:#7a5a3a; background:var(--accent-soft);
+    margin-top:12px; font-size:13px; line-height:1.6; color:#66421f; background:var(--accent-soft);
     border-radius:12px; padding:10px 12px;
   }
   .sheet-actions{ display:flex; gap:10px; margin-top:16px}
@@ -196,7 +198,7 @@
   .level-row.current .badge{ background:var(--accent); color:#fff }
   .level-row .lt b{ font-size:15px }
   .level-row .lt p{ margin:3px 0 0; font-size:13px; line-height:1.55; color:var(--ink-soft) }
-  .level-row .lt .need{ font-size:12.5px; color:#a07c4e; font-weight:700 }
+  .level-row .lt .need{ font-size:12.5px; color:#7d5a26; font-weight:700 }
   /* shop */
   .shop-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-top:10px }
   .plan{
@@ -221,7 +223,7 @@
   .item-row .it span{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.45 }
   .item-row .ip{ font-weight:800; font-size:15px; white-space:nowrap }
   .item-row .buy-btn{ width:auto; margin-top:0; padding:0 16px; flex:none }
-  .price-tag{ font-size:11.5px; font-weight:700; color:#a05a24; background:var(--accent-soft); border-radius:999px; padding:3px 9px; vertical-align:2px; margin-left:6px }
+  .price-tag{ font-size:11.5px; font-weight:700; color:#8a4a16; background:var(--accent-soft); border-radius:999px; padding:3px 9px; vertical-align:2px; margin-left:6px }
   /* settings */
   .set-row{
     display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line);
@@ -280,11 +282,12 @@
   .tag{
     position:fixed; left:0; top:0;
     display:flex; align-items:center; justify-content:center;
-    padding:5px 10px; border-radius:999px;
-    border:1px solid rgba(232,217,195,.85);
-    background:rgba(255,250,243,.86);
-    box-shadow:0 3px 10px rgba(43,33,24,.14);
-    font-size:12px; font-weight:700; line-height:1; color:var(--ink);
+    padding:7px 12px; border-radius:999px;
+    border:1px solid rgba(255,247,236,.38);
+    background:rgba(30,21,13,.90);
+    box-shadow:0 4px 14px rgba(20,12,4,.38);
+    font-size:13.5px; font-weight:800; line-height:1; color:#fff7ec;
+    text-shadow:0 1px 2px rgba(0,0,0,.55);
     cursor:pointer; pointer-events:auto; white-space:nowrap;
     will-change:left,top,transform;
   }
@@ -300,10 +303,11 @@
   /* hall (layer 1) */
   .hall-hint{
     position:fixed; top:calc(48px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
-    z-index:5; display:none; padding:6px 13px; border-radius:999px;
-    background:rgba(255,250,243,.88); border:1px solid rgba(232,217,195,.9);
-    font-size:12.5px; font-weight:600; color:var(--ink-soft); white-space:nowrap;
-    box-shadow:0 3px 10px rgba(43,33,24,.10); pointer-events:none;
+    z-index:5; display:none; padding:7px 14px; border-radius:999px;
+    background:rgba(24,17,11,.92); border:1px solid rgba(255,247,236,.3);
+    font-size:13.5px; font-weight:700; color:#fff7ec; white-space:nowrap;
+    text-shadow:0 1px 2px rgba(0,0,0,.5);
+    box-shadow:0 4px 14px rgba(20,12,4,.35); pointer-events:none;
   }
   body.layer-hall .hall-hint{ display:block }
   .back-hall-btn{
@@ -318,7 +322,7 @@
   /* message wall sticky notes */
   .wall-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px }
   .sticky{ border-radius:6px 14px 14px 14px; padding:12px 12px 10px; font-size:13.5px; line-height:1.6; color:#4a3520; box-shadow:0 4px 10px rgba(43,33,24,.10) }
-  .sticky b{ display:block; font-size:12px; margin-bottom:4px; color:#8a6a42 }
+  .sticky b{ display:block; font-size:12px; margin-bottom:4px; color:#6f4f27 }
   .sticky.s1{ background:#ffe9a8; transform:rotate(-1.6deg) }
   .sticky.s2{ background:#ffd9c2; transform:rotate(1.4deg) }
   .sticky.s3{ background:#f3e5c3; transform:rotate(-1deg) }
@@ -334,9 +338,9 @@
   body.in-room .cta-wrap, body.in-room #labels, body.in-room .corner-btn, body.in-room .tap-tip{ opacity:0; pointer-events:none }
   body.in-room .top-title{ opacity:0 }
   .room-top{ margin-top:calc(18px + env(safe-area-inset-top)); text-align:center; pointer-events:none; padding:0 18px }
-  .room-kicker{ font-size:12px; letter-spacing:.18em; font-weight:700; color:rgba(255,240,220,.75) }
+  .room-kicker{ font-size:12.5px; letter-spacing:.18em; font-weight:800; color:#ffe9b8; text-shadow:0 1px 8px rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.45) }
   .room-timer{ margin-top:6px; font-size:64px; line-height:1; font-weight:800; letter-spacing:.02em; color:#fff7ec; text-shadow:0 4px 24px rgba(0,0,0,.45); font-variant-numeric:tabular-nums }
-  .room-sub{ margin-top:8px; font-size:14px; color:rgba(255,240,220,.88); line-height:1.5 }
+  .room-sub{ margin-top:8px; font-size:14px; font-weight:600; color:#fff7ec; text-shadow:0 1px 7px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); line-height:1.5 }
   .room-panel{ pointer-events:auto; margin-top:auto; width:min(560px,100%); padding:14px 18px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; align-items:stretch }
   .room-card{ position:relative; background:rgba(255,250,243,.96); border:1px solid rgba(232,217,195,.9); border-radius:20px; padding:14px 14px 12px; box-shadow:0 12px 32px rgba(0,0,0,.28) }
   .room-card h3{ margin:0; font-size:16px; text-align:center; padding:0 58px }
@@ -388,15 +392,15 @@
   .tool-btn{ flex:1; min-height:46px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-size:14px; font-weight:700; cursor:pointer; color:var(--ink) }
   .tool-btn[aria-pressed="true"]{ background:var(--accent); color:#fff; border-color:var(--accent) }
   .back-room-btn{ pointer-events:auto; align-self:flex-start; margin:calc(12px + env(safe-area-inset-top)) 0 0 14px; position:absolute; top:0; left:0; z-index:5; min-height:46px; padding:0 18px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(20,14,10,.62); color:#fff7ec; font-size:14.5px; font-weight:700; cursor:pointer; backdrop-filter:blur(6px); touch-action:manipulation }
-  .tag.mine{ background:rgba(220,236,247,.97); border-color:#5b84a8; color:#2f567c; font-size:16.5px; font-weight:800; padding:9px 16px; box-shadow:0 5px 16px rgba(47,86,124,.28) }
-  .tag.friend{ background:rgba(226,240,224,.97); border-color:#5d8a58; color:#2e5c2a; box-shadow:0 5px 16px rgba(46,92,42,.25) }
+  .tag.mine{ background:rgba(34,66,102,.96); border-color:rgba(190,220,250,.65); color:#ffffff; font-size:16.5px; font-weight:800; padding:9px 16px; box-shadow:0 5px 16px rgba(20,40,66,.45) }
+  .tag.friend{ background:rgba(38,76,34,.96); border-color:rgba(190,235,180,.6); color:#ffffff; box-shadow:0 5px 16px rgba(24,52,20,.45) }
   /* full rooms (203 / 206): the room name turns red, on the floating tag */
-  .tag.occ{ opacity:.96; background:rgba(255,236,233,.94); border-color:rgba(198,57,43,.45); color:#b3261e }
-  .tag.alias-label{ pointer-events:none; background:rgba(31,26,22,.82); color:#ffe9b8; border-color:rgba(255,233,164,.5); font-size:11.5px }
-  .tag.demo-alias{ pointer-events:none; background:rgba(255,250,243,.78); color:var(--ink-soft); font-size:11px; padding:4px 8px }
+  .tag.occ{ opacity:.98; background:rgba(140,32,24,.95); border-color:rgba(255,205,195,.6); color:#ffffff }
+  .tag.alias-label{ pointer-events:none; background:rgba(24,17,11,.95); color:#ffe9b8; border-color:rgba(255,233,164,.65); font-size:13px; font-weight:800; padding:6px 11px }
+  .tag.demo-alias{ pointer-events:none; background:rgba(24,17,11,.93); color:#fff3da; border-color:rgba(255,243,218,.4); font-size:13px; font-weight:800; padding:6px 11px; box-shadow:0 4px 12px rgba(20,12,4,.4) }
   /* room-name tags in the study room: bigger type, sitting tight just
      above their own room box (anchor lowered in the tag creation below) */
-  .tag.room-name{ font-size:15.5px; font-weight:800; padding:8px 13px; background:rgba(255,250,243,.95) }
+  .tag.room-name{ font-size:15.5px; font-weight:800; padding:8px 13px; background:rgba(24,17,11,.93) }
   .tag.room-name.mine{ font-size:17.5px; padding:10px 17px }
   .tag.room-name.friend{ font-size:17.5px; padding:10px 17px }
   /* Nuomi's action bubble: a little speech bubble beside the cat, shown
@@ -418,6 +422,7 @@
   /* public hall UI */
   #publicUI{ position:fixed; inset:0; z-index:8; pointer-events:none; display:none; flex-direction:column; align-items:center }
   #publicUI.show{ display:flex }
+  #pubCrowdText{ font-weight:700; color:var(--ink) }
   /* NOTE: #labels must NOT be hidden here — the public hall's own floating
      labels live in #labels too (your 雅号 over your person, the demo
      people's aliases, the empty-seat hints), switched per layer by
@@ -552,7 +557,7 @@
 </style>
 </head>
 <body class="layer-public in-public">
-<div id="stage" aria-label="3D 场景。打开第一层是公共大厅：三排长桌、书灯和坐垫，演示小人安安静静各坐各的，点橙色空座位就能坐下陪一会儿；大厅下方有大按钮「去自习室」。点它进自习室：像一座打开的娃娃屋，三排带浅浅底座的小房间盒子，排布拉开了，上下滑动能看全，门牌上写着房间号、风格和状态，中间金色的盒子是你的专属房间，还有书架和留言墙，前台趴着猫馆长糯米。房间的门默认都关着，点空房门会先开门再进去。房间状态是演示：203 和 206 坐满了点不进去，204 有一位在坐可以进去坐另一个位置，其余房间空着，点一间房放大进去，先看到家具，点坐下之后你才会坐进去。点金色盒子进自己的房间布置，点书架看书，点留言墙看留言，点猫逗它玩。自习室左上角有「← 回公共大厅」，点它回到第一层">
+<div id="stage" aria-label="3D 场景。打开第一层是公共大厅：一张横贯大厅的分段长桌、二十个座位、书灯和坐垫，窗外是傍晚景色，沿墙有书架、角落有绿植，前面是入口和前台，演示小人安安静静各坐各的，你的小人从大门口走进来、停在入口地毯上，点地面她会走过去，点橙色空座位她会走过去坐下陪一会儿，点门口方向她还能走回门洞口；拖动画面可以旋转视角，两个手指捏合可以拉近拉远；大厅下方有大按钮「去自习室」。点它进自习室：像一座打开的娃娃屋，空间比以前大了一圈，三排带浅浅底座的小房间盒子，排布拉开了，墙上有窗、窗外是柔和的傍晚景，角落有绿植、头顶有吊灯，你的小人站在前台附近，点地面能走过去，点房间她会先走到那间房的门口再开门进去，点书架、留言墙和前台的猫也会先走过去；拖动画面能旋转、捏合能拉近拉远，三排房间靠转镜头和拉远看全，门牌上写着房间号、风格和状态，蓝色的盒子是你的专属房间，前台趴着猫馆长糯米。房间的门默认都关着，点空房门会先开门再进去。房间状态是演示：203 和 206 坐满了点不进去，204 有一位在坐可以进去坐另一个位置，其余房间空着，点一间房放大进去，先看到家具，点坐下之后你才会坐进去。点金色盒子进自己的房间布置，点书架看书，点留言墙看留言，点猫逗它玩。自习室左上角有「← 回公共大厅」，点它回到第一层">
   <div id="fallback" role="status">
     <div class="fallback-card">
       <div class="fallback-emoji" aria-hidden="true">📚</div>
@@ -983,13 +988,17 @@
   <div class="room-top">
     <div class="room-kicker">公共大厅 · 安静共处</div>
     <div class="room-timer" id="pubTimerText">25:00</div>
-    <div class="room-sub">厅里的人是演示 · 没有聊天框，也不用打招呼<br>点一个空座位坐下，安安静静陪着彼此就好</div>
+    <div class="room-sub">厅里的人是演示 · 没有聊天框，也不用打招呼<br>点地面走一走，点空座位坐下，安安静静陪着彼此就好<br>拖动画面能转着看，两个手指捏合能拉近拉远</div>
   </div>
   <div class="room-panel">
     <div class="room-card">
       <button class="collapse-btn" type="button" data-collapse="publicUI" aria-label="收起底部面板">收起 ▾</button>
       <h3 id="pubCardTitle">找个空座位坐下</h3>
-      <p id="pubCardText">长桌旁亮着小灯的空位都能坐。坐下后你的小人会出现，头顶是你的雅号。</p>
+      <p id="pubCardText">你的小人正从大门口走进来，头顶是你的雅号，会自己走到入口地毯上停下。之后点大厅的地面她会走过去，点长桌旁的空座位，她会走过去坐下；点门口方向，她还能走回门洞口站住。</p>
+      <p id="pubCrowdText" style="display:none"></p>
+      <div class="room-tools" style="margin-top:10px">
+        <button class="tool-btn" id="pubAmbBtn" type="button" aria-pressed="false">环境声</button>
+      </div>
       <div class="room-chips" role="group" aria-label="坐多久" id="pubDurChips">
         <button class="chip alt" type="button" data-pdur="25" aria-pressed="true">25 分钟</button>
         <button class="chip alt" type="button" data-pdur="50" aria-pressed="false">50 分钟</button>
@@ -998,6 +1007,7 @@
       <div class="room-actions" style="margin-top:12px">
         <button class="btn-primary" id="pubStartBtn" type="button">开始安静坐</button>
         <button class="btn-ghost" id="pubEndBtn" type="button">结束这一轮</button>
+        <button class="btn-ghost" id="pubStandBtn" type="button" style="display:none">起身</button>
       </div>
     </div>
     <button class="btn-study" id="goStudyBtn" type="button">去自习室 · 选间房和朋友坐 →</button>
@@ -1063,7 +1073,7 @@
   var worldHooks = { sit:null };
   var hallHooks = { enter:null, exit:null };
   var mineHooks = { enter:null, sit:null };
-  var publicHooks = { enter:null, exit:null, sitDefault:null, seated:false };
+  var publicHooks = { enter:null, exit:null, sitDefault:null, stand:null, seated:false };
   var inRoom = false;
   /* layers: 'public' (layer 1, the quiet public hall you land in) ->
      'hall' (layer 2, the study room: the dollhouse of little rooms) ->
@@ -1364,6 +1374,8 @@
           var AC = window.AudioContext || window.webkitAudioContext;
           if(!AC){ showToast('这个设备放不了雨声'); return; }
           audioCtx = new AC();
+        }
+        if(!rainGain){
           var len = audioCtx.sampleRate * 2;
           var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
           var d = buf.getChannelData(0);
@@ -1389,6 +1401,91 @@
     }catch(err){ /* sound is best-effort */ }
   }
   document.getElementById('rainSwitch').addEventListener('click', function(){ setRain(!rainOn); });
+
+  /* ---------- public hall ambience: a very soft room tone with a page
+     turn now and then, all synthesized (no audio files). Shares the
+     rain sound's AudioContext; default off, stops when you leave. --- */
+  var ambGain = null, ambOn = false, ambTimer = null;
+  function schedulePageTurn(){
+    if(!ambOn) return;
+    ambTimer = setTimeout(function(){
+      if(ambOn && audioCtx){
+        try{
+          /* A page turn, not a sweep: two quick, bright bursts of paper
+             noise — the page lifting, then settling — each with a fast
+             attack and a short, clean decay, nothing left to drag.
+             Kept high (2–5kHz bandpass plus a highpass to strip the low
+             "whoosh") so it reads as thin paper, not a broom. */
+          var sr = audioCtx.sampleRate;
+          var t0 = audioCtx.currentTime;
+          function paperBurst(startAt, dur, freq, peak){
+            var blen = Math.floor(sr * dur);
+            var bbuf = audioCtx.createBuffer(1, blen, sr);
+            var bd = bbuf.getChannelData(0);
+            for(var bi = 0; bi < blen; bi++) bd[bi] = Math.random() * 2 - 1;
+            var bsrc = audioCtx.createBufferSource(); bsrc.buffer = bbuf;
+            var bhp = audioCtx.createBiquadFilter();
+            bhp.type = 'highpass'; bhp.frequency.value = 1200; bhp.Q.value = 0.7;
+            var bfilt = audioCtx.createBiquadFilter();
+            bfilt.type = 'bandpass'; bfilt.frequency.value = freq; bfilt.Q.value = 0.9;
+            var bgain = audioCtx.createGain();
+            bgain.gain.setValueAtTime(0, startAt);
+            bgain.gain.linearRampToValueAtTime(peak, startAt + 0.012);
+            bgain.gain.exponentialRampToValueAtTime(0.0008, startAt + dur);
+            bsrc.connect(bhp); bhp.connect(bfilt); bfilt.connect(bgain); bgain.connect(audioCtx.destination);
+            bsrc.start(startAt); bsrc.stop(startAt + dur + 0.02);
+          }
+          paperBurst(t0, 0.13, 3000 + Math.random() * 900, 0.16);        // page lifts
+          paperBurst(t0 + 0.17, 0.17, 2400 + Math.random() * 700, 0.11); // page settles
+        }catch(err){ /* sound is best-effort */ }
+      }
+      schedulePageTurn();
+    }, 4000 + Math.random() * 7000);
+  }
+  function setPubAmb(on){
+    ambOn = on;
+    var btn = document.getElementById('pubAmbBtn');
+    if(btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try{
+      if(on){
+        if(!audioCtx){
+          var AC2 = window.AudioContext || window.webkitAudioContext;
+          if(!AC2){ ambOn = false; if(btn) btn.setAttribute('aria-pressed', 'false'); showToast('这个设备放不了环境声'); return; }
+          audioCtx = new AC2();
+        }
+        if(!ambGain){
+          var alen = audioCtx.sampleRate * 2;
+          var abuf = audioCtx.createBuffer(1, alen, audioCtx.sampleRate);
+          var ad = abuf.getChannelData(0);
+          var alast = 0;
+          for(var ai = 0; ai < alen; ai++){
+            var aw = Math.random() * 2 - 1;
+            alast = (alast + 0.05 * aw) / 1.05;   // softened noise = hall room tone (kept up in the range a phone speaker can actually reproduce — the old 0.015 smoothing left only sub-bass)
+            ad[ai] = alast * 2.4;
+          }
+          var asrc = audioCtx.createBufferSource();
+          asrc.buffer = abuf; asrc.loop = true;
+          var afilt = audioCtx.createBiquadFilter();
+          afilt.type = 'lowpass'; afilt.frequency.value = 750;
+          ambGain = audioCtx.createGain(); ambGain.gain.value = 0;
+          asrc.connect(afilt); afilt.connect(ambGain); ambGain.connect(audioCtx.destination);
+          asrc.start();
+        }
+        audioCtx.resume();
+        ambGain.gain.setTargetAtTime(0.14, audioCtx.currentTime, 0.6);
+        if(ambTimer){ clearTimeout(ambTimer); ambTimer = null; }
+        schedulePageTurn();
+      } else {
+        if(ambTimer){ clearTimeout(ambTimer); ambTimer = null; }
+        if(audioCtx && ambGain) ambGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
+      }
+    }catch(err){ /* sound is best-effort */ }
+  }
+  var pubAmbBtnEl = document.getElementById('pubAmbBtn');
+  if(pubAmbBtnEl) pubAmbBtnEl.addEventListener('click', function(){
+    setPubAmb(!ambOn);
+    showToast(ambOn ? '环境声开啦，轻轻的' : '环境声关了');
+  });
   var motionSwitch = document.getElementById('motionSwitch');
   motionSwitch.setAttribute('aria-checked', S.motionOff ? 'false' : 'true');
   motionSwitch.addEventListener('click', function(){
@@ -1684,6 +1781,9 @@
   document.getElementById('pubEndBtn').addEventListener('click', function(){
     if(focus.running) finishFocus(false);
     else showToast('这一轮结束了，随时再来坐');
+  });
+  document.getElementById('pubStandBtn').addEventListener('click', function(){
+    if(publicHooks.stand) publicHooks.stand();
   });
 
   /* ---------- 底部面板收起 / 展开（公共大厅 + 专注房间 + 专属房间） ---------- */
@@ -2202,6 +2302,8 @@
   var lobbyRadius = 5.6;
   var hallRadius = 9.2;
   var publicRadius = 9.2;
+  var pubZoom = 1, pubZoomGoal = 1;   // public hall pinch / wheel zoom (1 = home framing, eases toward the goal)
+  var hallZoom = 1, hallZoomGoal = 1; // study room pinch / wheel zoom, same idea
   var roomRadius = 4.4;
   var LAND = false;   // phone held sideways (short + wide): reframed in onResize
   var ROT = false;    // page rotated in place (portrait-locked phones, see the 横屏 button):
@@ -2215,19 +2317,73 @@
   function updateCamera(t){
     var floatY = S.motionOff ? 0 : Math.sin(t*0.35)*0.06;
     var floatX = S.motionOff ? 0 : Math.sin(t*0.22)*0.04;
-    if(curLayer === 'hall') targetGoal.set(0, LAND ? 3.7 + hallScrollY * 0.3 : 1.5 + hallScrollY, -1.2);
-    else if(curLayer === 'public') targetGoal.set(0, LAND ? 0.95 : 1.1, -0.4);
+    if(curLayer === 'hall') targetGoal.set(hallFollow.on ? hallFollow.x : 0, 1.35, hallFollow.on ? hallFollow.z : -0.9);
+    else if(curLayer === 'public') targetGoal.set(pubFollow.on ? pubFollow.x : 0, LAND ? 1.0 : 1.15, pubFollow.on ? pubFollow.z : 0.1);
     else targetGoal.set(0, 0.95, 0);
     target.lerp(targetGoal, 0.05);
+    pubZoom += (pubZoomGoal - pubZoom) * 0.08;
+    hallZoom += (hallZoomGoal - hallZoom) * 0.08;
     var wantR = curLayer === 'room' ? roomRadius
-              : curLayer === 'public' ? publicRadius
-              : curLayer === 'hall' ? hallRadius : lobbyRadius;
+              : curLayer === 'public' ? publicRadius * pubZoom
+              : curLayer === 'hall' ? hallRadius * hallZoom : lobbyRadius;
+    if(curLayer === 'hall'){
+      // wide-orbit ease for the study room (its drag now turns to
+      // ±2.4 rad): past ±1.2 the camera swings in a little — down to
+      // ×0.85 at the stops — so the wide turn stays inside the room
+      // and ends as a steep side view of the room boxes, not a drift
+      // into the back wall
+      var overT = Math.min(1, Math.max(0, (Math.abs(spherical.theta) - 1.2) / 1.2));
+      wantR *= 1 - 0.15 * overT * overT;
+    }
     spherical.radius += (wantR - spherical.radius)*0.05;
     spherical.theta += (targetTheta - spherical.theta)*0.06;
     var sp = Math.sin(spherical.phi), x = spherical.radius*sp*Math.sin(spherical.theta)+floatX;
     var y = spherical.radius*Math.cos(spherical.phi)+1.15+floatY;
     var z = spherical.radius*sp*Math.cos(spherical.theta);
-    camera.position.set(x,y,z);
+    // in the public hall the camera pans with the look target while your
+    // person walks (same angle, same distance — just translated), so the
+    // home framing is exactly what it was whenever nobody is walking
+    var camOffX = (curLayer === 'public' || curLayer === 'hall') ? target.x : 0;
+    var camOffZ = curLayer === 'public' ? target.z - 0.1 : (curLayer === 'hall' ? target.z + 0.9 : 0);
+    camera.position.set(x + camOffX, y, z + camOffZ);
+    // Hard safety box for the two open floors. Orbit plus zoom-out
+    // plus the walk-follow offset could add up to a camera OUTSIDE
+    // the side wall — from there the wall's outer face fills the
+    // whole screen and the room "disappears" behind a beige slab.
+    // Whatever the three inputs sum to, the camera itself stays
+    // inside the room: between the side walls, in front of the back
+    // wall, and always above the floor / base slab. The study room
+    // now orbits to ±2.4 rad, so its z stop sits at -2.6 — always in
+    // front of the room boxes (their fronts/plates end at -3.13) and
+    // the mezzanine slabs (front edge -3.1): at the wide stops the
+    // camera slides along that plane as a side view of the boxes
+    // instead of passing behind them.
+    if(curLayer === 'public'){
+      camera.position.x = Math.max(-6.9, Math.min(6.9, camera.position.x));   // side walls at ±7.7
+      camera.position.y = Math.max(1.7, camera.position.y);
+      camera.position.z = Math.max(-4.1, camera.position.z);                  // back wall at -5.0
+    } else if(curLayer === 'hall'){
+      camera.position.x = Math.max(-8.9, Math.min(8.9, camera.position.x));   // side walls at ±9.7
+      camera.position.y = Math.max(1.7, camera.position.y);
+      camera.position.z = Math.max(-2.6, camera.position.z);                  // room-box fronts at -3.13
+      // near the back wall the pendant row hangs at z -2.45 (shades
+      // from y 9.65, rail at 10.2): keep the camera under the shades
+      // in that strip so a high, wide swing never clips a lamp
+      if(camera.position.z < -1.6) camera.position.y = Math.min(camera.position.y, 9.3);
+      // the tall bookshelf on the left (at (-7.55,-1.25), turned
+      // 0.85 rad) is the one piece of furniture a wide, close,
+      // following swing can actually reach: if the camera strays
+      // into its zone, slide it out along the shelf's own front
+      // direction to just in front of the shelf face
+      var shDx = camera.position.x + 7.55, shDz = camera.position.z + 1.25;
+      var shLx = shDx * 0.660 - shDz * 0.751;
+      var shLz = shDx * 0.751 + shDz * 0.660;
+      if(Math.abs(shLx) < 1.35 && shLz < 0.55 && shLz > -0.6 && camera.position.y < 3.5){
+        var shPush = 0.55 - shLz;
+        camera.position.x += 0.751 * shPush;
+        camera.position.z += 0.660 * shPush;
+      }
+    }
     camera.lookAt(target.x, target.y, target.z);
   }
 
@@ -2237,9 +2393,9 @@
   var sun = new THREE.DirectionalLight(0xffd9a0, 1.6);
   sun.position.set(-3.5, 5, 2.5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.mapSize.set(1024,1024);   // soft clay shadows read the same at half the map — cheaper on phones
   sun.shadow.bias = -0.0004;
-  sun.shadow.camera.left=-5; sun.shadow.camera.right=5; sun.shadow.camera.top=5; sun.shadow.camera.bottom=-5;
+  sun.shadow.camera.left=-11; sun.shadow.camera.right=11; sun.shadow.camera.top=11; sun.shadow.camera.bottom=-11;
   scene.add(sun);
   var fill = new THREE.DirectionalLight(0xfff6e6, 0.35);
   fill.position.set(3,2,3); scene.add(fill);
@@ -2258,7 +2414,7 @@
     m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; return m;
   }
   function sph(r,color,x,y,z, sx,sy,sz){
-    var m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 22), mat(color,0.6));
+    var m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), mat(color,0.6));
     m.position.set(x,y,z); if(sx) m.scale.set(sx,sy,sz); m.castShadow=true; m.receiveShadow=true; return m;
   }
 
@@ -2321,7 +2477,7 @@
   }
   var shelf1 = bookshelf(3.45,-3.7, -0.12);
   var shelf2 = bookshelf(0.25,-3.85, 0);
-  var shelf3 = bookshelf(-4.6,-2.2, 0.55);
+  var shelf3 = bookshelf(-3.62,-2.35, 0.30);   // nudged in + turned flatter: at (-4.6,-2.2,0.55) its left end poked through the box's low side wall
 
   // The room's lamp — one small table lamp, moved onto whatever furniture
   // the current room has (desk corner, side table, low table…)
@@ -2440,13 +2596,13 @@
   // 203 星空阁楼：地垫＋懒人豆袋，矮矮的托盘桌
   (function(){
     var g = new THREE.Group();
-    var rugF = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), mat(0xc5c1de, 0.95));
+    var rugF = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), mat(0xcfc4bd, 0.95));
     rugF.rotation.x = -Math.PI/2; rugF.position.y = 0.02; rugF.receiveShadow = true; g.add(rugF);
-    g.add(sph(0.46, 0x8a86b8, 0,0.17,-0.62, 1,0.62,1));
-    g.add(sph(0.46, 0xa8a4cc, 0,0.17,0.62, 1,0.62,1));
+    g.add(sph(0.46, 0xa39a97, 0,0.17,-0.62, 1,0.62,1));
+    g.add(sph(0.46, 0xbfb3ab, 0,0.17,0.62, 1,0.62,1));
     g.add(cyl(0.42,0.42,0.04, 0x8a6a42, 0,0.30,0));
     g.add(cyl(0.05,0.07,0.28, 0x6e4525, 0,0.14,0));
-    g.add(box(0.4,0.42,0.4, 0x8a86a8, -1.25,0.21,-0.5, 0.85));
+    g.add(box(0.4,0.42,0.4, 0x9a918c, -1.25,0.21,-0.5, 0.85));
     regFurn('203', g, { seats:[[0,-0.04,-0.58,0],[0,-0.04,0.58,Math.PI]], cups:[[0.15,0.32,0.12],[-0.15,0.32,-0.12]], lamp:[-1.25,0.42,-0.5], tag:[-0.7,1.3,0.25], cupTag:[0.15,0.78,0.12] });
   })();
   // 204 森系花房：两把藤椅＋小圆茶几
@@ -2481,9 +2637,9 @@
   // 207 雨夜灯塔：窗边卡座＋对面一把摇椅
   (function(){
     var g = new THREE.Group();
-    g.add(box(2.0,0.42,0.6, 0x7e97ad, -0.4,0.21,-1.05, 0.8));
-    g.add(box(2.0,0.62,0.12, 0x7e97ad, -0.4,0.73,-1.33, 0.8));
-    g.add(box(1.9,0.08,0.52, 0xaebfcc, -0.4,0.46,-1.05, 0.95));
+    g.add(box(2.0,0.42,0.6, 0x8f8a7d, -0.4,0.21,-1.05, 0.8));
+    g.add(box(2.0,0.62,0.12, 0x8f8a7d, -0.4,0.73,-1.33, 0.8));
+    g.add(box(1.9,0.08,0.52, 0xd9c9a3, -0.4,0.46,-1.05, 0.95));
     g.add(box(1.3,0.06,0.6, 0x5a4632, -0.4,0.70,-0.45, 0.6));
     g.add(box(0.1,0.68,0.4, 0x4a3525, -0.4,0.35,-0.45));
     var rock = chair(0.55,0.62, Math.PI, 0x8a6a4a, g);
@@ -2642,27 +2798,28 @@
   // with the tip curling up — built into a tube in the hall section below
   var tailCurve = new THREE.CatmullRomCurve3([ new THREE.Vector3(0,0,0), new THREE.Vector3(-0.12,0.01,0.04), new THREE.Vector3(-0.19,0.03,0.15), new THREE.Vector3(-0.15,0.08,0.26), new THREE.Vector3(0.0,0.14,0.31), new THREE.Vector3(0.11,0.175,0.27) ]);
 
-  // ===== Focus room: smaller, darker, warmer — same two people, same cat =====
+  // ===== Focus room: smaller and quieter, same warm palette as every
+  // other floor — same two people, same cat =====
   var roomGroup = new THREE.Group();
   roomGroup.visible = false;
   scene.add(roomGroup);
-  var roomBase = cyl(3.45, 3.6, 0.36, 0x7e5433, 0, -0.23, 0); roomBase.castShadow = false; roomGroup.add(roomBase);
-  var roomFloor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 36), mat(0x8a6a52, 0.95));
+  var roomBase = cyl(3.45, 3.6, 0.36, 0x9a6f45, 0, -0.23, 0); roomBase.castShadow = false; roomGroup.add(roomBase);
+  var roomFloor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 36), mat(0xdbbd93, 0.95));
   roomFloor.rotation.x = -Math.PI/2; roomFloor.receiveShadow = true; roomGroup.add(roomFloor);
-  var roomRug = new THREE.Mesh(new THREE.CircleGeometry(1.9, 36), mat(0xa85d3a, 0.95));
+  var roomRug = new THREE.Mesh(new THREE.CircleGeometry(1.9, 36), mat(0xdaa05e, 0.95));
   roomRug.rotation.x = -Math.PI/2; roomRug.position.y = 0.026; roomRug.receiveShadow = true; roomGroup.add(roomRug);
-  var roomWall = box(8,4.2,0.2, 0x6b5240, 0,2.1,-2.6, 0.95); roomWall.castShadow = false; roomGroup.add(roomWall);
-  var roomWallL = box(0.2,4.2,5.4, 0x755a44, -3.1,2.1,0, 0.95); roomWallL.castShadow = false; roomGroup.add(roomWallL);
-  var roomWallR = box(0.2,4.2,5.4, 0x755a44, 3.1,2.1,0, 0.95); roomWallR.castShadow = false; roomGroup.add(roomWallR);
-  var roomWinMat = new THREE.MeshBasicMaterial({ color:0x9aa8c8 });
+  var roomWall = box(8,4.2,0.2, 0xeedcae, 0,2.1,-2.6, 0.95); roomWall.castShadow = false; roomGroup.add(roomWall);
+  var roomWallL = box(0.2,4.2,5.4, 0xeedcae, -3.1,2.1,0, 0.95); roomWallL.castShadow = false; roomGroup.add(roomWallL);
+  var roomWallR = box(0.2,4.2,5.4, 0xeedcae, 3.1,2.1,0, 0.95); roomWallR.castShadow = false; roomGroup.add(roomWallR);
+  var roomWinMat = new THREE.MeshBasicMaterial({ color:0xffd9a0 });
   var roomWin = new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.5), roomWinMat);
   roomWin.position.set(-1.3,2.2,-2.48); roomGroup.add(roomWin);
-  roomGroup.add(box(1.85,0.09,0.06, 0x4a3525, -1.3,2.98,-2.46));
-  roomGroup.add(box(1.85,0.09,0.06, 0x4a3525, -1.3,1.42,-2.46));
-  roomGroup.add(box(0.09,1.6,0.06, 0x4a3525, -1.3,2.2,-2.46));
+  roomGroup.add(box(1.85,0.09,0.06, 0x8b5e3c, -1.3,2.98,-2.46));
+  roomGroup.add(box(1.85,0.09,0.06, 0x8b5e3c, -1.3,1.42,-2.46));
+  roomGroup.add(box(0.09,1.6,0.06, 0x8b5e3c, -1.3,2.2,-2.46));
   // small table
   var roomTable = new THREE.Group();
-  roomTable.add(box(1.7,0.09,0.95, 0x7e5433, 0,0.78,0, 0.55));
+  roomTable.add(box(1.7,0.09,0.95, 0x8a5f3d, 0,0.78,0, 0.55));
   [[-0.72,-0.36],[0.72,-0.36],[-0.72,0.36],[0.72,0.36]].forEach(function(p){ roomTable.add(box(0.08,0.74,0.08, 0x5a3d24, p[0],0.37,p[1])); });
   roomTable.add(cyl(0.05,0.04,0.08, 0xffffff, -0.25,0.87,0.22));
   roomTable.add(cyl(0.05,0.04,0.08, 0xffd9a0, 0.3,0.87,-0.22));
@@ -2682,8 +2839,16 @@
   roomCat.add(sph(0.10, 0xf3e6d3, 0.15,0.04,0.02));
   roomCat.position.set(0.68,0.90,0.22); roomCat.rotation.y = -0.5; roomGroup.add(roomCat);
   // a low bookshelf + plant to make the room feel lived-in but quiet
+  // (the plant is the same terracotta pot + leaf blobs as every other
+  // floor now, not a lone green block)
   roomGroup.add(box(1.4,1.5,0.28, 0x5a3d24, 2.2,0.75,-2.3, 0.85));
-  roomGroup.add(box(0.5,0.6,0.3, 0x6fa07a, -2.4,0.3,-2.2, 0.9));
+  var roomPlant = new THREE.Group();
+  roomPlant.add(cyl(0.14,0.11,0.28, 0xb85c38, 0,0.14,0));
+  for(var rp2 = 0; rp2 < 4; rp2++){
+    var rLeaf = sph(0.15, 0x6fa07a, Math.cos(rp2*1.57)*0.11, 0.48 + (rp2%2)*0.09, Math.sin(rp2*1.57)*0.11, 0.5,1.1,0.5);
+    rLeaf.rotation.z = Math.cos(rp2*1.57)*0.5; roomPlant.add(rLeaf);
+  }
+  roomPlant.position.set(-2.4,0,-2.2); roomGroup.add(roomPlant);
 
   // ===== My room: the user's own space. Starts bare — a table, two chairs
   // and a nearly empty shelf with just the three free books. Decorations
@@ -2821,82 +2986,791 @@
   applySkinVisual();
   applyDecorVisual();
 
-  // ===== Public hall: quiet coexistence. Rows of long reading tables with
-  // little lamps and cushions, like the Sansa hall but a library. Demo
+  // ===== Public hall: quiet coexistence. One long segmented reading
+  // table with little lamps and cushions, in a complete room — dusk
+  // windows, bookshelves, plants, an entrance and a front desk. Demo
   // people sit quietly, each with an alias over their head. No chat, no
   // greeting, no coffee — you tap an empty cushion and sit. =====
   var publicGroup = new THREE.Group();
   publicGroup.visible = false;
   scene.add(publicGroup);
-  var pubBase = box(11.4, 0.42, 7.8, 0x9a6f45, 0, -0.26, -0.6, 0.85); pubBase.castShadow = false; publicGroup.add(pubBase);
-  var pubFloor = new THREE.Mesh(new THREE.PlaneGeometry(13,10), mat(0xdbbd93,0.92));
+  var pubBase = box(15.6, 0.42, 11.2, 0x9a6f45, 0, -0.26, 0.3, 0.85); pubBase.castShadow = false; publicGroup.add(pubBase);
+  var pubFloor = new THREE.Mesh(new THREE.PlaneGeometry(18,14.5), mat(0xdbbd93,0.92));
   pubFloor.rotation.x = -Math.PI/2; pubFloor.receiveShadow = true; publicGroup.add(pubFloor);
-  var pubWall = box(13,5.4,0.2, 0xeedcae, 0,2.7,-3.6, 0.95); pubWall.castShadow = false; publicGroup.add(pubWall);
-  [-3.4, 0, 3.4].forEach(function(wx){
-    var w = new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.9), new THREE.MeshBasicMaterial({ color:0xffe6b3 }));
-    w.position.set(wx, 3.1, -3.44); publicGroup.add(w);
-    publicGroup.add(box(1.95,0.08,0.05, 0x8b5e3c, wx,4.08,-3.42));
-    publicGroup.add(box(1.95,0.08,0.05, 0x8b5e3c, wx,2.12,-3.42));
+  var pubWall = box(18,6.8,0.2, 0xeedcae, 0,3.4,-5.0, 0.95); pubWall.castShadow = false; publicGroup.add(pubWall);
+  /* the view out of the back windows: a soft dusk sky, a low sun and a
+     dark tree line, painted once on a canvas and shared by all five
+     windows (each window crops a slightly different slice) */
+  function pubDuskTexture(offx){
+    var c = document.createElement('canvas'); c.width = 256; c.height = 288;
+    var g = c.getContext('2d');
+    var sky = g.createLinearGradient(0, 0, 0, 288);
+    sky.addColorStop(0, '#7e87a0'); sky.addColorStop(0.55, '#cf9468');
+    sky.addColorStop(0.8, '#f4bd76'); sky.addColorStop(1, '#f8cf8d');
+    g.fillStyle = sky; g.fillRect(0, 0, 256, 288);
+    g.fillStyle = '#ffedb8';
+    g.beginPath(); g.arc(178, 200, 25, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#9a8a68';
+    g.beginPath(); g.moveTo(0, 236);
+    g.quadraticCurveTo(70, 222, 140, 232); g.quadraticCurveTo(205, 240, 256, 230);
+    g.lineTo(256, 288); g.lineTo(0, 288); g.closePath(); g.fill();
+    g.fillStyle = '#5d6a4a';
+    var blobs = [[8,262,30],[44,272,36],[86,258,26],[122,274,38],[164,260,28],[200,272,36],[238,262,30]];
+    for(var bi = 0; bi < blobs.length; bi++){
+      g.beginPath(); g.arc(blobs[bi][0], blobs[bi][1], blobs[bi][2], 0, Math.PI * 2); g.fill();
+    }
+    g.fillRect(0, 272, 256, 16);
+    var tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = 0.82; tx.offset.x = offx;
+    return tx;
+  }
+  [-6.4, -3.2, 0, 3.2, 6.4].forEach(function(wx, wi){
+    var w = new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.2), new THREE.MeshBasicMaterial({ map: pubDuskTexture(wi * 0.16) }));
+    w.position.set(wx, 3.9, -4.84); publicGroup.add(w);
+    var fb;
+    fb = box(2.15,0.08,0.05, 0x8b5e3c, wx,5.04,-4.82); fb.castShadow = false; publicGroup.add(fb);
+    fb = box(2.15,0.08,0.05, 0x8b5e3c, wx,2.76,-4.82); fb.castShadow = false; publicGroup.add(fb);
+    fb = box(0.08,2.36,0.05, 0x8b5e3c, wx-1.04,3.9,-4.82); fb.castShadow = false; publicGroup.add(fb);
+    fb = box(0.08,2.36,0.05, 0x8b5e3c, wx+1.04,3.9,-4.82); fb.castShadow = false; publicGroup.add(fb);
+    fb = box(0.06,2.2,0.04, 0x8b5e3c, wx,3.9,-4.82); fb.castShadow = false; publicGroup.add(fb);
+    fb = box(2.0,0.06,0.04, 0x8b5e3c, wx,3.9,-4.82); fb.castShadow = false; publicGroup.add(fb);
+    fb = box(2.3,0.07,0.14, 0xb98a58, wx,2.70,-4.78); fb.castShadow = false; publicGroup.add(fb);
   });
-  var PUB_ROWS = [-2.0, -0.2, 1.6];
-  var PUB_XS = [-2.55, -0.85, 0.85, 2.55];
-  var PUB_OCC = [true,false,true,true, false,true,false,true, true,false,true,false];
-  var PUB_DEMO_ALIASES = ['青灯行者','半窗月','松间客','拾光人','煮茶人','云深处','枕书人'];
-  var pubSeats = [];       // {x,z, occupied, cushion}
+  // a cornice strip along the top of the back wall, and a round clock
+  // centred above the middle window
+  var pubCornice = box(18,0.26,0.34, 0xb98a58, 0,6.72,-4.93, 0.85); pubCornice.castShadow = false; publicGroup.add(pubCornice);
+  var pubClock = new THREE.Group();
+  var clockRim = cyl(0.40,0.40,0.07, 0x8b5e3c, 0,0,0); clockRim.rotation.x = Math.PI/2; clockRim.castShadow = false; pubClock.add(clockRim);
+  var clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.33, 28), new THREE.MeshBasicMaterial({ color:0xfff6e0 }));
+  clockFace.position.z = 0.045; pubClock.add(clockFace);
+  var handH = box(0.045,0.20,0.012, 0x3a2e22, 0,0.07,0.055); handH.castShadow = false;
+  var handHG = new THREE.Group(); handHG.add(handH); handHG.rotation.z = -2.05; pubClock.add(handHG);
+  var handM = box(0.032,0.28,0.012, 0x3a2e22, 0,0.11,0.055); handM.castShadow = false;
+  var handMG = new THREE.Group(); handMG.add(handM); handMG.rotation.z = 0.65; pubClock.add(handMG);
+  pubClock.position.set(0, 5.88, -4.86);
+  publicGroup.add(pubClock);
+  // ceiling beams across the hall with rows of pendant lamps hanging
+  // from them — plain emissive shades, no extra point lights, so the
+  // bigger hall stays cheap. The middle row hangs over the long table.
+  [-3.6, -0.2, 2.8].forEach(function(bz){
+    var beam = box(15.8,0.2,0.26, 0x8a5f3d, 0,6.52,bz, 0.8); beam.castShadow = false; publicGroup.add(beam);
+  });
+  function pubPendant(px, pz){
+    var pg = new THREE.Group();
+    pg.add(cyl(0.014,0.014,1.8, 0x3a2e22, 0,0.9,0));
+    var psh = new THREE.Mesh(new THREE.ConeGeometry(0.30,0.26,20,1,true),
+      new THREE.MeshStandardMaterial({ color:0xd9903f, roughness:0.55, emissive:0xff9a3d, emissiveIntensity:0.4, side:THREE.DoubleSide }));
+    pg.add(psh);
+    var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8), new THREE.MeshBasicMaterial({ color:0xffdf9e }));
+    bulb.position.y = -0.10; pg.add(bulb);
+    pg.position.set(px, 4.62, pz);
+    publicGroup.add(pg);
+  }
+  [-6, -3, 0, 3, 6].forEach(function(px){ pubPendant(px, -0.2); });
+  [-3, 3].forEach(function(px){ pubPendant(px, -3.6); pubPendant(px, 2.8); });
+  /* one very long reading table across the whole hall, built in five
+     segments with a small gap and a low divider board at every joint;
+     each segment seats four — two on each side. face -1 sits on the
+     front side facing the back wall, face +1 on the back side facing
+     the entrance; gestures that reach forward (the drink) follow it. */
+  var PUB_TABLE_Z = -0.2;
+  var PUB_SEG_CENTERS = [-6, -3, 0, 3, 6];
+  var PUB_SEG_LEN = 2.84;
+  var PUB_OCC = [true,false,true,true,false, false,true,false,true,true, true,false,true,false,true, false,true,true,false,false];
+  var PUB_DEMO_ALIASES = ['青灯行者','半窗月','松间客','拾光人','煮茶人','云深处','枕书人','临窗客','夜航人','抱书眠','听涛者','归樵人'];
+  var PUB_DEMO_TOPS = [0xe67e4a,0x7fa8c0,0xa8b08a,0xc9a86a,0xc09a8a,0xb8a888,0x94a884];
+  var pubSeats = [];       // {idx, x, z, occupied, cushion, person, alias, userSeat, lampShade, lampOn, lampLevel}
   var pubTapRoots = [];
   var pubDemoPersons = [];
+  var pubUserSeat = null;
   var demoIdx = 0;
-  PUB_ROWS.forEach(function(rz, ri){
+  function pubFreeAlias(){
+    var used = {};
+    pubSeats.forEach(function(s){ if(s.alias) used[s.alias] = true; });
+    var free = PUB_DEMO_ALIASES.filter(function(a){ return !used[a]; });
+    var pool = free.length ? free : PUB_DEMO_ALIASES;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  /* a demo guest sits down at a seat: fresh person, fresh alias, and
+     their own idle-gesture schedule so the hall never moves in sync */
+  function seatDemo(seat){
+    var dp = makePerson({ top:PUB_DEMO_TOPS[demoIdx % 7], pants:0x5a4632, hair:0x2a1c12, bun:(demoIdx % 2 === 0), book:0x8a5a34 });
+    demoIdx++;
+    dp.position.set(seat.x, 0, seat.z); dp.rotation.y = seat.face < 0 ? Math.PI : 0;
+    dp.userData.seat = seat;
+    dp.userData.demoAlias = pubFreeAlias();
+    dp.userData.phase = Math.random() * 6.28;
+    dp.userData.idleNext = 3 + Math.random() * 9;
+    dp.userData.act = null;
+    publicGroup.add(dp);
+    pubDemoPersons.push(dp);
+    seat.person = dp; seat.alias = dp.userData.demoAlias; seat.occupied = true;
+    return dp;
+  }
+  /* a demo guest leaves: the seat turns back into a tappable empty
+     cushion with no label over it */
+  function unseatDemo(seat){
+    var dp = seat.person; if(!dp) return;
+    publicGroup.remove(dp);
+    var pi = pubDemoPersons.indexOf(dp); if(pi >= 0) pubDemoPersons.splice(pi, 1);
+    seat.person = null; seat.alias = null; seat.occupied = false;
+    if(seat.cup && seat.cupRest) seat.cup.position.set(seat.cupRest.x, seat.cupRest.y, seat.cupRest.z);
+    seat.cushion.material.color.setHex(0xd96c33);
+    seat.cushion.userData.tapType = 'pubseat';
+    seat.cushion.userData.seatIdx = seat.idx;
+    if(pubTapRoots.indexOf(seat.cushion) < 0) pubTapRoots.push(seat.cushion);
+    if(seat.aliasTag) seat.aliasTag.txtSpan.textContent = '';
+  }
+  function seatJoin(seat){
+    seatDemo(seat);
+    seat.cushion.material.color.setHex(0xb8a888);
+    seat.cushion.userData.tapType = null;
+    var ti = pubTapRoots.indexOf(seat.cushion); if(ti >= 0) pubTapRoots.splice(ti, 1);
+    if(seat.aliasTag) seat.aliasTag.txtSpan.textContent = seat.alias;
+  }
+  // the segmented long table itself: five tabletops with gaps between
+  // them, legs under every segment, a low divider board at each joint
+  PUB_SEG_CENTERS.forEach(function(cx){
     var tbl = new THREE.Group();
-    tbl.add(box(6.9,0.08,0.95, 0x8a5f3d, 0,0.72,rz, 0.6));
-    [[-3.25,rz-0.36],[3.25,rz-0.36],[-3.25,rz+0.36],[3.25,rz+0.36]].forEach(function(lp){ tbl.add(box(0.09,0.7,0.09, 0x5a3d24, lp[0],0.35,lp[1])); });
+    tbl.add(box(PUB_SEG_LEN,0.08,0.95, 0x8a5f3d, cx,0.72,PUB_TABLE_Z, 0.6));
+    [[cx-1.28,PUB_TABLE_Z-0.36],[cx+1.28,PUB_TABLE_Z-0.36],[cx-1.28,PUB_TABLE_Z+0.36],[cx+1.28,PUB_TABLE_Z+0.36]].forEach(function(lp){ tbl.add(box(0.09,0.7,0.09, 0x5a3d24, lp[0],0.35,lp[1])); });
     publicGroup.add(tbl);
-    PUB_XS.forEach(function(sx, ci){
-      var idx = ri*4 + ci;
-      var sz = rz + 0.92;
-      // a little reading lamp on the table in front of every seat
-      var lg = new THREE.Group();
-      lg.add(cyl(0.016,0.016,0.22, 0x3a2e22, 0,0.11,0));
-      var lsh = new THREE.Mesh(new THREE.ConeGeometry(0.11,0.11,18,1,true),
-        new THREE.MeshStandardMaterial({ color:0xffc98a, roughness:0.6, emissive:0xff9a3d, emissiveIntensity:0.9, side:THREE.DoubleSide }));
-      lsh.position.y = 0.27; lg.add(lsh);
-      lg.position.set(sx, 0.76, rz - 0.18);
-      publicGroup.add(lg);
-      var cushion = box(0.56,0.09,0.56, PUB_OCC[idx] ? 0xb8a888 : 0xd96c33, sx, 0.045, sz, 0.95);
-      publicGroup.add(cushion);
-      var seat = { x:sx, z:sz, occupied:PUB_OCC[idx], cushion:cushion };
-      pubSeats.push(seat);
-      if(PUB_OCC[idx]){
-        var dp = makePerson({ top:[0xe67e4a,0x7fa8c0,0xa8b08a,0xc9a86a,0xc09a8a,0xb8a888,0x94a884][demoIdx % 7], pants:0x5a4632, hair:0x2a1c12, bun:(demoIdx % 2 === 0), book:0x8a5a34 });
-        dp.position.set(sx, 0, sz); dp.rotation.y = Math.PI;
-        dp.userData.demoAlias = PUB_DEMO_ALIASES[demoIdx % PUB_DEMO_ALIASES.length];
-        demoIdx++;
-        publicGroup.add(dp);
-        pubDemoPersons.push(dp);
-      } else {
-        cushion.userData.tapType = 'pubseat';
-        cushion.userData.seatIdx = idx;
-        pubTapRoots.push(cushion);
-      }
+  });
+  [-4.5, -1.5, 1.5, 4.5].forEach(function(jx){
+    var div = box(0.06,0.30,0.88, 0x6e4a2f, jx,0.91,PUB_TABLE_Z, 0.7); publicGroup.add(div);
+  });
+  // twenty seats: two per side per segment. face -1 = front side
+  // (sits at table z + 0.95, faces the back wall), face +1 = back side.
+  var pubSeatDefs = [];
+  [-1, 1].forEach(function(face){
+    PUB_SEG_CENTERS.forEach(function(cx){
+      [-0.75, 0.75].forEach(function(dx){ pubSeatDefs.push({ x: cx + dx, face: face }); });
     });
   });
+  pubSeatDefs.forEach(function(def, idx){
+    var sx = def.x, face = def.face;
+    var sz = PUB_TABLE_Z - face * 0.95;
+    // a little reading lamp on the table in front of every seat
+    var lg = new THREE.Group();
+    lg.add(cyl(0.016,0.016,0.22, 0x3a2e22, 0,0.11,0));
+    var lsh = new THREE.Mesh(new THREE.ConeGeometry(0.11,0.11,18,1,true),
+      new THREE.MeshStandardMaterial({ color:0xffc98a, roughness:0.6, emissive:0xff9a3d, emissiveIntensity:0.9, side:THREE.DoubleSide }));
+    lsh.position.y = 0.27; lg.add(lsh);
+    lg.position.set(sx, 0.76, PUB_TABLE_Z + face * 0.18);
+    publicGroup.add(lg);
+    var cushion = box(0.56,0.09,0.56, PUB_OCC[idx] ? 0xb8a888 : 0xd96c33, sx, 0.045, sz, 0.95);
+    publicGroup.add(cushion);
+    // a small cup on the table in front of every seat — the drink
+    // gesture lifts it to the demo person's face and puts it back
+    var cupX = sx - face * 0.30, cupZ = PUB_TABLE_Z + face * 0.05;
+    var cupG = new THREE.Group();
+    cupG.add(cyl(0.05,0.042,0.085, [0xffffff,0xffd9a0,0xd96c33,0x7fa8c0,0xa8b08a][idx % 5], 0,0.045,0));
+    cupG.add(cyl(0.044,0.044,0.012, 0x6b4226, 0,0.09,0));
+    cupG.position.set(cupX, 0.76, cupZ);
+    publicGroup.add(cupG);
+    var seat = { idx:idx, x:sx, z:sz, face:face, occupied:false, cushion:cushion, person:null, alias:null, userSeat:false,
+                 lampShade:lsh, lampOn:(Math.random() < 0.72), lampLevel:0,
+                 cup:cupG, cupRest:{ x:cupX, y:0.76, z:cupZ } };
+    seat.lampLevel = seat.lampOn ? 0.9 : 0.06;
+    lsh.material.emissiveIntensity = seat.lampLevel;
+    pubSeats.push(seat);
+    if(PUB_OCC[idx]){
+      seatDemo(seat);
+    } else {
+      cushion.userData.tapType = 'pubseat';
+      cushion.userData.seatIdx = idx;
+      pubTapRoots.push(cushion);
+    }
+  });
+  /* ---------- 大厅周边：侧墙、沿墙书架、入口、前台、绿植 ----------
+     The hall is a whole room now, not tables floating on a slab: side
+     walls with shelves and pictures, a bookcase run under the back
+     windows, an entrance portal and front desk at the open side, a
+     runner rug up the middle and plants in the corners. All book
+     spines on every shelf are collected and drawn as ONE InstancedMesh
+     so the dressing costs almost nothing. */
+  var pubBookData = [];   // {g, x, y, z, w, h, d, color} in shelf-local space
+  var PUB_BOOK_COLS = [0xa8502f, 0x7fa8c0, 0xa8b08a, 0xc9a86a, 0x8a5a34, 0xb8a888, 0x94a884, 0xc09a8a, 0xd96c33];
+  function pubShelf(len, rows, x, z, ry){
+    var g = new THREE.Group();
+    g.position.set(x, 0, z); g.rotation.y = ry;
+    var H = 0.10 + rows * 0.62 + 0.08, fb2;
+    fb2 = box(len, H, 0.04, 0x7c5a38, 0, H/2, -0.15, 0.85); fb2.castShadow = false; g.add(fb2);
+    fb2 = box(0.07, H, 0.34, 0x8a5f3d, -(len/2 - 0.035), H/2, 0, 0.8); fb2.castShadow = false; g.add(fb2);
+    fb2 = box(0.07, H, 0.34, 0x8a5f3d, (len/2 - 0.035), H/2, 0, 0.8); fb2.castShadow = false; g.add(fb2);
+    fb2 = box(len, 0.08, 0.36, 0x9a6f45, 0, H - 0.04, 0, 0.8); fb2.castShadow = false; g.add(fb2);
+    for(var r = 0; r < rows; r++){
+      var by = 0.10 + r * 0.62;
+      fb2 = box(len, 0.07, 0.34, 0x9a6f45, 0, by, 0, 0.8); fb2.castShadow = false; g.add(fb2);
+      var cx2 = -len/2 + 0.14;
+      while(cx2 < len/2 - 0.22){
+        if(Math.random() < 0.10){ cx2 += 0.12; continue; }
+        var bw = 0.10 + Math.random() * 0.07, bh = 0.34 + Math.random() * 0.14;
+        pubBookData.push({ g:g, x:cx2 + bw/2, y:by + 0.035 + bh/2, z:0.01, w:bw, h:bh, d:0.22,
+                           color:PUB_BOOK_COLS[Math.floor(Math.random() * PUB_BOOK_COLS.length)] });
+        cx2 += bw + 0.008;
+      }
+    }
+    publicGroup.add(g);
+    return g;
+  }
+  // side walls: lower than the back wall so the hall still reads as an
+  // open miniature from above, with a cornice, a baseboard and a tall
+  // pilaster tying each back corner up to the full-height back wall
+  [-1, 1].forEach(function(sgn){
+    var sw = box(0.2,3.2,10.9, 0xeedcae, sgn*7.7,1.6,0.45, 0.95); sw.castShadow = false; publicGroup.add(sw);
+    var cor = box(0.3,0.16,10.9, 0xb98a58, sgn*7.7,3.28,0.45, 0.85); cor.castShadow = false; publicGroup.add(cor);
+    var bas = box(0.24,0.14,10.9, 0x9a6f45, sgn*7.7,0.07,0.45, 0.85); bas.castShadow = false; publicGroup.add(bas);
+    var pil = box(0.36,6.8,0.36, 0xe6d2a4, sgn*7.7,3.4,-4.85, 0.95); pil.castShadow = false; publicGroup.add(pil);
+  });
+  // bookcase run under the back windows, a tall shelf on each side
+  // wall, and the little book-return cart by the front desk
+  pubShelf(15.2, 2, 0, -4.70, 0);
+  pubShelf(5.2, 3, -7.42, -0.8, Math.PI/2);
+  pubShelf(5.2, 3, 7.42, -0.8, -Math.PI/2);
+  pubShelf(2.2, 2, -5.9, 4.7, Math.PI);
+  publicGroup.updateMatrixWorld(true);
+  var pubBookMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),
+    new THREE.MeshStandardMaterial({ roughness:0.85 }), pubBookData.length);
+  var pubDummy = new THREE.Object3D(), pubM4 = new THREE.Matrix4();
+  pubBookData.forEach(function(b, i){
+    pubDummy.position.set(b.x, b.y, b.z); pubDummy.rotation.set(0, 0, 0); pubDummy.scale.set(b.w, b.h, b.d);
+    pubDummy.updateMatrix();
+    pubM4.multiplyMatrices(b.g.matrixWorld, pubDummy.matrix);
+    pubBookMesh.setMatrixAt(i, pubM4);
+    pubBookMesh.setColorAt(i, new THREE.Color(b.color));
+  });
+  pubBookMesh.castShadow = false; pubBookMesh.receiveShadow = false;
+  publicGroup.add(pubBookMesh);
+  // a framed picture above each side shelf
+  function pubWallArt(){
+    var g = new THREE.Group();
+    var fr = box(1.06,0.74,0.05, 0x8b5e3c, 0,0,0, 0.8); fr.castShadow = false; g.add(fr);
+    var inner = box(0.9,0.58,0.02, 0xbcd3e8, 0,0,0.02, 0.95); inner.castShadow = false; g.add(inner);
+    var sun2 = new THREE.Mesh(new THREE.CircleGeometry(0.09, 18), new THREE.MeshBasicMaterial({ color:0xf2c14e }));
+    sun2.position.set(-0.2, 0.12, 0.04); g.add(sun2);
+    var hill = box(0.66,0.14,0.01, 0x7a9a5a, 0,-0.18,0.04, 0.95); hill.castShadow = false; g.add(hill);
+    return g;
+  }
+  var artL = pubWallArt(); artL.position.set(-7.56, 2.68, -0.8); artL.rotation.y = Math.PI/2; publicGroup.add(artL);
+  var artR = pubWallArt(); artR.position.set(7.56, 2.68, -0.8); artR.rotation.y = -Math.PI/2; publicGroup.add(artR);
+  // a thin inlay border where the floor meets the walls
+  [[-7.42,0.475],[7.42,0.475]].forEach(function(p){
+    var s1 = box(0.14,0.012,10.05, 0xc9a06b, p[0],0.006,p[1], 0.95); s1.castShadow = false; publicGroup.add(s1);
+  });
+  [[-4.55],[5.5]].forEach(function(p){
+    var s2 = box(14.7,0.012,0.14, 0xc9a06b, 0,0.006,p[0], 0.95); s2.castShadow = false; publicGroup.add(s2);
+  });
+  // entrance: low walls either side, two columns and a lintel with a
+  // plain sign board, a mat inside the door and a runner up the middle
+  [-1, 1].forEach(function(sgn){
+    var lip = box(6.3,1.05,0.18, 0xeedcae, sgn*4.65,0.525,5.85, 0.95); lip.castShadow = false; publicGroup.add(lip);
+    var lipT = box(6.3,0.09,0.24, 0xb98a58, sgn*4.65,1.09,5.85, 0.85); lipT.castShadow = false; publicGroup.add(lipT);
+    var col = box(0.32,3.1,0.32, 0xe6d2a4, sgn*1.55,1.55,5.85, 0.95); col.castShadow = false; publicGroup.add(col);
+  });
+  var lintel = box(3.42,0.34,0.3, 0x8a5f3d, 0,3.27,5.85, 0.8); lintel.castShadow = false; publicGroup.add(lintel);
+  var sign = box(1.7,0.46,0.05, 0x6e4a2f, 0,3.27,5.68, 0.8); sign.castShadow = false; publicGroup.add(sign);
+  var seal = new THREE.Mesh(new THREE.CircleGeometry(0.11, 20), new THREE.MeshBasicMaterial({ color:0xd96c33 }));
+  seal.position.set(0, 3.27, 5.65); seal.rotation.y = Math.PI; publicGroup.add(seal);
+  var doorMat = box(2.7,0.03,1.15, 0x9a6f45, 0,0.015,5.15, 0.95); doorMat.castShadow = false; publicGroup.add(doorMat);
+  var doorMatOut = box(2.7,0.03,1.05, 0x8a5a34, 0,0.015,6.42, 0.95); doorMatOut.castShadow = false; publicGroup.add(doorMatOut);
+  var runner = box(2.3,0.024,3.1, 0xdaa05e, 0,0.012,3.3, 0.95); runner.castShadow = false; publicGroup.add(runner);
+  var runnerIn = box(1.7,0.026,2.9, 0xeccfa3, 0,0.013,3.3, 0.95); runnerIn.castShadow = false; publicGroup.add(runnerIn);
+  // front desk on the right of the entrance: counter, a stack of
+  // books, a little lamp and a tiny plant
+  var desk = new THREE.Group();
+  desk.add(box(2.4,1.0,0.62, 0x8a5f3d, 0,0.5,0, 0.7));
+  desk.add(box(2.6,0.07,0.78, 0xb98a58, 0,1.035,0, 0.8));
+  var deskPanel = box(2.0,0.68,0.03, 0x6e4a2f, 0,0.5,-0.315, 0.8); deskPanel.castShadow = false; desk.add(deskPanel);
+  [0xa8502f, 0x7fa8c0, 0xc9a86a].forEach(function(bc, bi){
+    var bk = box(0.36 - bi*0.04, 0.05, 0.27, bc, -0.72, 1.095 + bi*0.052, 0.05, 0.85);
+    bk.rotation.y = (bi - 1) * 0.16; desk.add(bk);
+  });
+  var dl = new THREE.Group();
+  dl.add(cyl(0.014,0.014,0.26, 0x3a2e22, 0,0.13,0));
+  var dlsh = new THREE.Mesh(new THREE.ConeGeometry(0.11,0.11,18,1,true),
+    new THREE.MeshStandardMaterial({ color:0xffc98a, roughness:0.6, emissive:0xff9a3d, emissiveIntensity:0.7, side:THREE.DoubleSide }));
+  dlsh.position.y = 0.32; dl.add(dlsh);
+  dl.position.set(0.78, 1.07, 0); desk.add(dl);
+  desk.add(cyl(0.07,0.055,0.13, 0xb85c38, 0.32,1.135,0.12));
+  desk.add(sph(0.095, 0x6fa07a, 0.32,1.27,0.12, 0.6,1.1,0.6));
+  desk.position.set(5.9, 0, 4.7);
+  publicGroup.add(desk);
+  // plants: two big ones in front of the back bookcase, two flanking
+  // the entrance
+  function pubPlant(s){
+    var g = new THREE.Group();
+    g.add(cyl(0.16,0.12,0.30, 0xb85c38, 0,0.15,0));
+    var cols = [0x6fa07a, 0x7fae87, 0x5f9068];
+    for(var i = 0; i < 6; i++){
+      var lf = sph(0.17, cols[i % 3], Math.cos(i*1.05)*0.13, 0.52 + (i % 3)*0.10, Math.sin(i*1.05)*0.13, 0.55,1.15,0.55);
+      lf.rotation.z = Math.cos(i*1.05)*0.45; g.add(lf);
+    }
+    g.scale.setScalar(s);
+    return g;
+  }
+  [[-6.9,-4.15,1.7],[6.9,-4.15,1.7],[-2.35,5.15,1.15],[2.35,5.15,1.15]].forEach(function(p){
+    var pl = pubPlant(p[2]); pl.position.set(p[0], 0, p[1]); publicGroup.add(pl);
+  });
+
   var publicPerson = makePerson({ top:0x7fb08a, pants:0x5a6e8a, hair:0x3a2a20, bun:true, book:0xa8502f });
   publicPerson.visible = false;
   publicGroup.add(publicPerson);
   function pubSit(idx){
     var seat = pubSeats[idx]; if(!seat || seat.occupied) return;
+    pubWalk = null;
     publicPerson.position.set(seat.x, 0, seat.z);
-    publicPerson.rotation.y = Math.PI;
+    publicPerson.rotation.y = seat.face < 0 ? Math.PI : 0;
     publicPerson.visible = true;
+    pubPoseSit();
+    pubUserMode = 'sit';
+    pubFollow.on = false;   // seated: the camera glides back to the home framing
     publicHooks.seated = true;
+    seat.userSeat = true; pubUserSeat = seat;
+    var pui = document.getElementById('publicUI');
+    if(pui) pui.classList.remove('collapsed');   // the sit-down panel opens once you arrive
     var ct = document.getElementById('pubCardTitle');
     var cx = document.getElementById('pubCardText');
     if(ct) ct.textContent = '你坐下了 · 雅号「' + myAlias + '」';
-    if(cx) cx.textContent = '安安静静坐着就好。点「开始安静坐」计时，坐满了照样攒成长值。';
+    if(cx) cx.textContent = '安安静静坐着就好。点「开始安静坐」计时，坐满了照样攒成长值。想走了点「起身」，还能在厅里走走。';
     showToast('坐下了，头顶是你的雅号「' + myAlias + '」');
+    pubSyncStandBtn();
+    updatePubCrowd();
+  }
+  /* ---------- 陪坐人数：厅里此刻有几位演示小人陪着你 ---------- */
+  function pubDemoCount(){
+    var n = 0;
+    for(var i = 0; i < pubSeats.length; i++) if(pubSeats[i].person) n++;
+    return n;
+  }
+  function updatePubCrowd(){
+    var el = document.getElementById('pubCrowdText');
+    if(!el) return;
+    if(publicHooks.seated){
+      el.textContent = '今晚厅里有 ' + pubDemoCount() + ' 个人陪你坐';
+      el.style.display = '';
+    } else {
+      el.style.display = 'none';
+    }
+  }
+  /* ---------- 在大厅里走动：你的人站在入口，进厅就能走 ----------
+     点地面走过去，点空座位先走到桌边再坐下。路线不走直线穿模：
+     大厅被抽象成一张过道节点图（长桌两侧的过道 + 段与段之间的
+     空隙 + 门口和书架前的空地），A* 找路后再做一遍直线捷径平滑。
+     走路时身体轻轻起伏、双臂自然摆动；镜头只平移跟随，角度和
+     缩放仍归用户的手指。坐下后跟随关掉，镜头回到原来的取景。 */
+  var pubWalk = null;              // { path:[{x,z}…], i, onArrive }
+  var pubWalkPhase = 0;
+  var pubUserMode = 'stand';       // 'stand' | 'walk' | 'sit'
+  var pubFollow = { on:false, x:0, z:0.1 };
+  var PUB_WALK_SPEED = 1.7;        // a calm, normal walking pace
+  var pubLegL = publicPerson.children[0];
+  var pubLegR = publicPerson.children[1];
+  function pubPoseStand(){
+    var ud = publicPerson.userData;
+    pubLegL.rotation.x = 0; pubLegR.rotation.x = 0;
+    ud.armL.rotation.set(0.06, 0, 0.05);
+    ud.armR.rotation.set(0.06, 0, -0.05);
+    ud.headGroup.rotation.set(0.06, 0, 0);
+    ud.book.visible = false;
+    publicPerson.position.y = 0;
+  }
+  function pubPoseSit(){
+    var ud = publicPerson.userData;
+    pubLegL.rotation.x = Math.PI / 2.3; pubLegR.rotation.x = Math.PI / 2.3;
+    ud.armL.rotation.set(-0.35, 0, 0);
+    ud.armR.rotation.set(-0.35, 0, 0);
+    ud.headGroup.rotation.set(0.30, 0, 0);
+    ud.book.visible = true;
+    ud.book.rotation.set(-0.5, 0, 0);
+    publicPerson.position.y = 0;
+  }
+  function pubSyncStandBtn(){
+    var b = document.getElementById('pubStandBtn');
+    if(b) b.style.display = publicHooks.seated ? '' : 'none';
+  }
+  function pubClearReserve(){
+    if(pubUserSeat && !publicHooks.seated){ pubUserSeat.userSeat = false; pubUserSeat = null; }
+  }
+  /* 进厅（或回到大厅）时，你的人先出现在门洞口外侧，然后自己走
+     进来几步、停在入口地毯上；之后点地面再继续走。和厅里平时的
+     走动是同一套路线系统，门洞这一段也纳入了可走范围。 */
+  function pubSpawnUser(){
+    pubWalk = null;
+    pubClearReserve();
+    pubUserMode = 'stand';
+    pubFollow.on = false; pubFollow.x = 0; pubFollow.z = 0.1;
+    publicPerson.position.set(0, 0, 6.45);
+    publicPerson.rotation.set(0, Math.PI, 0);
+    pubPoseStand();
+    publicPerson.visible = true;
+    pubSyncStandBtn();
+    updatePubCrowd();
+    pubStartWalk(0, 3.55, null);   // walk in through the doorway, stop on the entrance runner
+  }
+  /* 障碍物（俯视矩形，已含身体余量）：五段长桌连两排座位、前台、
+     还书车、门口与墙角的绿植、两侧书架。过道节点图只在这些矩形
+     之外连线，所以走线不会穿桌、穿人、穿书架。 */
+  var PUB_OBST = [];
+  PUB_SEG_CENTERS.forEach(function(cx){ PUB_OBST.push({ x1:cx - 1.45, x2:cx + 1.45, z1:-1.52, z2:1.12 }); });
+  PUB_OBST.push({ x1:4.45, x2:7.35, z1:4.18, z2:5.22 });
+  PUB_OBST.push({ x1:-7.15, x2:-4.65, z1:4.38, z2:5.02 });
+  PUB_OBST.push({ x1:2.02, x2:2.68, z1:4.82, z2:5.48 });
+  PUB_OBST.push({ x1:-2.68, x2:-2.02, z1:4.82, z2:5.48 });
+  PUB_OBST.push({ x1:6.3, x2:7.5, z1:-4.75, z2:-3.55 });
+  PUB_OBST.push({ x1:-7.5, x2:-6.3, z1:-4.75, z2:-3.55 });
+  PUB_OBST.push({ x1:7.18, x2:7.7, z1:-3.5, z2:1.9 });
+  PUB_OBST.push({ x1:-7.7, x2:-7.18, z1:-3.5, z2:1.9 });
+  function pubSegHitsRect(x1, z1, x2, z2, r){
+    var dx = x2 - x1, dz = z2 - z1, t0 = 0, t1 = 1, ta, tb, tmp;
+    if(Math.abs(dx) < 1e-6){ if(x1 < r.x1 || x1 > r.x2) return false; }
+    else {
+      ta = (r.x1 - x1) / dx; tb = (r.x2 - x1) / dx;
+      if(ta > tb){ tmp = ta; ta = tb; tb = tmp; }
+      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+      if(t0 > t1) return false;
+    }
+    if(Math.abs(dz) < 1e-6){ if(z1 < r.z1 || z1 > r.z2) return false; }
+    else {
+      ta = (r.z1 - z1) / dz; tb = (r.z2 - z1) / dz;
+      if(ta > tb){ tmp = ta; ta = tb; tb = tmp; }
+      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+      if(t0 > t1) return false;
+    }
+    return true;
+  }
+  function pubSegClear(x1, z1, x2, z2){
+    for(var i = 0; i < PUB_OBST.length; i++) if(pubSegHitsRect(x1, z1, x2, z2, PUB_OBST[i])) return false;
+    return true;
+  }
+  /* 过道节点图：F = 长桌前过道（靠入口一侧），B = 长桌后过道，
+     G = 段间空隙的穿行点，S = 入口前空地，E = 门洞，N = 后墙书架前 */
+  var PUB_NODES = [], PUB_EDGES = [];
+  function pubNode(x, z){ PUB_NODES.push({ x:x, z:z }); PUB_EDGES.push([]); return PUB_NODES.length - 1; }
+  function pubEdge(a, b){ PUB_EDGES[a].push(b); PUB_EDGES[b].push(a); }
+  var PUB_AXS = [-6.75, -4.5, -1.5, 0, 1.5, 4.5, 6.75];
+  var pubFIds = {}, pubBIds = {}, pubSIds = {}, pubNBIds = {};
+  PUB_AXS.forEach(function(x){ pubFIds[x] = pubNode(x, 1.6); pubBIds[x] = pubNode(x, -2.1); });
+  [-4.5, -1.5, 1.5, 4.5].forEach(function(x){
+    var g = pubNode(x, -0.2);
+    pubEdge(pubFIds[x], g); pubEdge(g, pubBIds[x]);
+    pubNBIds[x] = pubNode(x, -3.6);
+    pubEdge(pubBIds[x], pubNBIds[x]);
+  });
+  [-6.75, -4.5, -1.5, 0, 1.5, 4.5].forEach(function(x){ pubSIds[x] = pubNode(x, 3.4); pubEdge(pubSIds[x], pubFIds[x]); });
+  (function(){
+    var i;
+    for(i = 0; i < PUB_AXS.length - 1; i++){ pubEdge(pubFIds[PUB_AXS[i]], pubFIds[PUB_AXS[i + 1]]); pubEdge(pubBIds[PUB_AXS[i]], pubBIds[PUB_AXS[i + 1]]); }
+    var SXS = [-6.75, -4.5, -1.5, 0, 1.5, 4.5];
+    for(i = 0; i < SXS.length - 1; i++) pubEdge(pubSIds[SXS[i]], pubSIds[SXS[i + 1]]);
+    var NXS = [-4.5, -1.5, 1.5, 4.5];
+    for(i = 0; i < NXS.length - 1; i++) pubEdge(pubNBIds[NXS[i]], pubNBIds[NXS[i + 1]]);
+  })();
+  var pubS6Id = pubNode(6.0, 3.4);
+  pubEdge(pubSIds[4.5], pubS6Id); pubEdge(pubS6Id, pubFIds[6.75]);
+  var pubEId = pubNode(0, 4.9);
+  pubEdge(pubEId, pubSIds[0]);
+  var pubOutId = pubNode(0, 6.45);   // just outside the doorway, on the outer mat
+  pubEdge(pubOutId, pubEId);
+  function pubRoute(sx, sz, tx, tz){
+    if(pubSegClear(sx, sz, tx, tz)) return [{ x:tx, z:tz }];
+    var N = PUB_NODES.length, START = N, GOAL = N + 1, total = N + 2;
+    var gx = [], gz = [], adj = [], i, j;
+    for(i = 0; i < N; i++){ gx.push(PUB_NODES[i].x); gz.push(PUB_NODES[i].z); adj.push(PUB_EDGES[i].slice()); }
+    gx.push(sx, tx); gz.push(sz, tz); adj.push([], []);
+    for(i = 0; i < N; i++){
+      if(pubSegClear(sx, sz, gx[i], gz[i])){ adj[START].push(i); adj[i].push(START); }
+      if(pubSegClear(tx, tz, gx[i], gz[i])){ adj[GOAL].push(i); adj[i].push(GOAL); }
+    }
+    var gScore = [], fScore = [], came = [], closed = [];
+    for(i = 0; i < total; i++){ gScore.push(Infinity); fScore.push(Infinity); came.push(-1); closed.push(false); }
+    gScore[START] = 0; fScore[START] = Math.hypot(tx - sx, tz - sz);
+    var found = false;
+    while(true){
+      var cur = -1, best = Infinity;
+      for(i = 0; i < total; i++) if(!closed[i] && fScore[i] < best){ best = fScore[i]; cur = i; }
+      if(cur < 0) break;
+      if(cur === GOAL){ found = true; break; }
+      closed[cur] = true;
+      for(j = 0; j < adj[cur].length; j++){
+        var nb = adj[cur][j];
+        if(closed[nb]) continue;
+        var tg = gScore[cur] + Math.hypot(gx[nb] - gx[cur], gz[nb] - gz[cur]);
+        if(tg < gScore[nb]){ gScore[nb] = tg; fScore[nb] = tg + Math.hypot(gx[nb] - tx, gz[nb] - tz); came[nb] = cur; }
+      }
+    }
+    if(!found) return null;
+    var path = [], c = GOAL;
+    while(c !== -1){ path.push({ x:gx[c], z:gz[c] }); c = came[c]; }
+    path.reverse(); path.shift();
+    // shortcut smoothing: from each anchor, jump to the furthest
+    // waypoint still reachable in a clear straight line
+    var smooth = [], anchor = { x:sx, z:sz }, k = 0;
+    while(k < path.length){
+      var far = k;
+      for(var m = path.length - 1; m > k; m--){ if(pubSegClear(anchor.x, anchor.z, path[m].x, path[m].z)){ far = m; break; } }
+      smooth.push(path[far]); anchor = path[far]; k = far + 1;
+    }
+    return smooth;
+  }
+  /* 点到的地面先收进大厅可走的范围：点在长桌上就落到近侧过道，
+     点进前台、书架、绿植里就推到最近的空地边 */
+  function pubClampTarget(x, z){
+    x = Math.max(-7.0, Math.min(7.0, x));
+    z = Math.max(-4.3, Math.min(6.55, z));
+    if(z > -1.52 && z < 1.12) z = z >= -0.2 ? 1.45 : -1.85;
+    for(var i = PUB_SEG_CENTERS.length; i < PUB_OBST.length; i++){
+      var r = PUB_OBST[i];
+      if(x > r.x1 && x < r.x2 && z > r.z1 && z < r.z2){
+        var pl = x - r.x1, pr = r.x2 - x, pt = z - r.z1, pb = r.z2 - z;
+        var m = Math.min(pl, pr, pt, pb);
+        if(m === pl) x = r.x1 - 0.05; else if(m === pr) x = r.x2 + 0.05;
+        else if(m === pt) z = r.z1 - 0.05; else z = r.z2 + 0.05;
+      }
+    }
+    // the strip in front of the back bookcase stays between the two
+    // corner plants, and never inside the shelves themselves
+    if(z < -3.4) x = Math.max(-6.1, Math.min(6.1, x));
+    z = Math.max(-4.3, Math.min(6.55, z));
+    return { x:x, z:z };
+  }
+  function pubStartWalk(tx, tz, onArrive){
+    var p = publicPerson.position;
+    if(Math.hypot(tx - p.x, tz - p.z) < 0.05){ if(onArrive) onArrive(); return; }
+    var path = pubRoute(p.x, p.z, tx, tz);
+    if(!path || !path.length) path = [{ x:tx, z:tz }];
+    pubWalk = { path:path, i:0, onArrive:onArrive || null };
+    pubUserMode = 'walk';
+    pubPoseStand();
+    pubFollow.on = true;
+  }
+  function pubWalkToGround(x, z){
+    if(publicHooks.seated) return;
+    pubClearReserve();
+    pubStartWalk(x, z, null);
+  }
+  function pubWalkToSeat(idx){
+    var seat = pubSeats[idx];
+    if(!seat || seat.occupied || publicHooks.seated) return;
+    pubClearReserve();
+    seat.userSeat = true; pubUserSeat = seat;   // reserve it while you walk over
+    var az = seat.face < 0 ? 1.45 : -1.85;
+    pubStartWalk(seat.x, az, null);
+    if(pubWalk){
+      pubWalk.path.push({ x:seat.x, z:seat.z });   // last short step from the aisle to the cushion
+      pubWalk.onArrive = function(){ pubSit(idx); };
+    } else {
+      pubSit(idx);   // already standing right at this seat
+    }
+  }
+  /* 起身：站回座位旁的过道，计时和环境声按结束这一轮的规则停 */
+  function pubStandUp(){
+    if(!publicHooks.seated) return;
+    var seat = pubUserSeat;
+    publicHooks.seated = false;
+    if(seat){
+      seat.userSeat = false;
+      publicPerson.position.set(seat.x, 0, seat.face < 0 ? 1.45 : -1.85);
+      publicPerson.rotation.set(0, seat.face < 0 ? 0 : Math.PI, 0);
+    }
+    pubUserSeat = null;
+    pubUserMode = 'stand';
+    pubPoseStand();
+    if(focus.running) finishFocus(false);
+    setPubAmb(false);
+    pubFollow.on = true;
+    var ct = document.getElementById('pubCardTitle');
+    var cx = document.getElementById('pubCardText');
+    if(ct) ct.textContent = '站起来啦';
+    if(cx) cx.textContent = '在厅里随便走走：点地面就走过去，想坐了再点一个空座位。';
+    pubSyncStandBtn();
+    updatePubCrowd();
+    showToast('站起来啦，在厅里走走吧');
+  }
+  publicHooks.stand = pubStandUp;
+  function pubAngleLerp(a, b, k){
+    var d = (b - a) % (Math.PI * 2);
+    if(d > Math.PI) d -= Math.PI * 2;
+    if(d < -Math.PI) d += Math.PI * 2;
+    return a + d * k;
+  }
+  function updatePubWalk(dt){
+    if(pubFollow.on){
+      pubFollow.x = Math.max(-5.2, Math.min(5.2, publicPerson.position.x * 0.8));
+      pubFollow.z = Math.max(-1.7, Math.min(2.7, 0.1 + publicPerson.position.z * 0.55));
+    }
+    if(!pubWalk) return;
+    var p = publicPerson, wp = pubWalk.path[pubWalk.i];
+    var dx = wp.x - p.position.x, dz = wp.z - p.position.z;
+    var dist = Math.hypot(dx, dz);
+    var step = PUB_WALK_SPEED * dt;
+    if(dist <= step){
+      p.position.x = wp.x; p.position.z = wp.z;
+      pubWalk.i++;
+      if(pubWalk.i >= pubWalk.path.length){
+        var cb = pubWalk.onArrive; pubWalk = null;
+        pubPoseStand();
+        if(pubUserMode === 'walk') pubUserMode = 'stand';
+        if(cb) cb();
+        return;
+      }
+      wp = pubWalk.path[pubWalk.i];
+      dx = wp.x - p.position.x; dz = wp.z - p.position.z;
+    } else {
+      p.position.x += dx / dist * step;
+      p.position.z += dz / dist * step;
+    }
+    p.rotation.y = pubAngleLerp(p.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 10));
+    pubWalkPhase += dt * 8.2;
+    var sw = Math.sin(pubWalkPhase);
+    p.position.y = Math.abs(Math.cos(pubWalkPhase)) * 0.045;
+    var ud = p.userData;
+    ud.armL.rotation.x = 0.06 + sw * 0.5;
+    ud.armR.rotation.x = 0.06 - sw * 0.5;
+    ud.headGroup.rotation.x = 0.06 + Math.abs(sw) * 0.03;
+  }
+  pubSpawnUser();   // you start the visit standing by the entrance
+
+  /* ---------- 大厅的呼吸：每个人错开时间做动作，幅度都放到一眼能
+     看出来——伸懒腰双臂举过头、翻页整本书翻起来、喝水杯子端到嘴边；
+     台灯偶尔自己亮一盏灭一盏，偶尔有人起身离开、有人新坐下，人数
+     保持 8–12。只在公共大厅这一层跑，且跟着动效开关走，省电省性能。 -- */
+  var pubLife = { lampNext: 9, swapNext: 34 };
+  var PUB_ACTS = ['page', 'write', 'look', 'stretch', 'drink', 'posture'];
+  /* rise fast-ish, hold, then settle — for the gestures that should
+     stay up for a second or two (look / drink / posture) instead of
+     the plain in-out sine the quick gestures use */
+  function pubEnv(pr, a, b){
+    var r = ss01(pr / a);
+    var f = 1 - ss01((pr - b) / (1 - b));
+    return Math.min(r, f);
+  }
+  function pubRestPose(p){
+    var ud = p.userData;
+    ud.headGroup.rotation.x = 0.30;
+    ud.headGroup.rotation.y = 0;
+    ud.armL.rotation.set(-0.35, 0, 0);
+    ud.armR.rotation.set(-0.35, 0, 0);
+    ud.book.rotation.set(-0.5, 0, 0);
+    p.rotation.x = 0;
+    if(ud.seat && ud.seat.cup){
+      var r = ud.seat.cupRest;
+      ud.seat.cup.position.set(r.x, r.y, r.z);
+      ud.seat.cup.rotation.set(0, 0, 0);
+    }
+  }
+  function pubStartAct(p, t){
+    var kind = PUB_ACTS[Math.floor(Math.random() * PUB_ACTS.length)];
+    var dur = kind === 'write' ? 5.0
+            : kind === 'page' ? 3.2
+            : kind === 'stretch' ? 3.6
+            : kind === 'look' ? 4.4
+            : kind === 'drink' ? 4.6 : 4.8;
+    p.userData.act = { kind:kind, t0:t, dur:dur };
+  }
+  function pubApplyAct(p, act, t){
+    var pr = (t - act.t0) / act.dur;
+    var ud = p.userData;
+    if(act.kind === 'page'){
+      // the whole book tips up and over, right hand clearly turning a page
+      var e = Math.sin(Math.PI * Math.min(1, pr));
+      ud.book.rotation.x = -0.5 - 0.45 * e;
+      ud.book.rotation.y = 0.55 * e;
+      ud.armR.rotation.x = -0.35 - 0.80 * e;
+      ud.armR.rotation.z = 0.55 * e;
+      ud.headGroup.rotation.x = 0.30 + 0.12 * e;
+    } else if(act.kind === 'write'){
+      // head well down, right hand visibly moving across the page
+      var ew = Math.sin(Math.PI * Math.min(1, pr));
+      ud.headGroup.rotation.x = 0.30 + 0.30 * ew + Math.sin(pr * 14.0) * 0.05 * ew;
+      ud.armR.rotation.x = -0.35 - 0.16 * ew + Math.sin(pr * 18.0) * 0.075 * ew;
+      ud.armL.rotation.x = -0.35 - 0.10 * ew;
+    } else if(act.kind === 'stretch'){
+      // both arms swing right up past the head, body lifts a little
+      var es = Math.sin(Math.PI * Math.min(1, pr));
+      ud.armL.rotation.z = -2.0 * es;
+      ud.armR.rotation.z = 2.0 * es;
+      ud.armL.rotation.x = -0.35 - 0.80 * es;
+      ud.armR.rotation.x = -0.35 - 0.80 * es;
+      ud.headGroup.rotation.x = 0.30 - 0.38 * es;
+      ud.book.rotation.x = -0.5 + 0.40 * es;
+      p.position.y += 0.10 * es;
+    } else if(act.kind === 'look'){
+      // head fully up, held there a moment, slight glance to the side
+      var el2 = pubEnv(pr, 0.20, 0.70);
+      ud.headGroup.rotation.x = 0.30 - 0.52 * el2;
+      ud.headGroup.rotation.y = 0.35 * el2;
+    } else if(act.kind === 'drink'){
+      // the cup on the table rises to the face, pauses, goes back down
+      var ed = pubEnv(pr, 0.25, 0.72);
+      ud.armR.rotation.x = -0.35 - 1.25 * ed;
+      ud.armR.rotation.z = 0.35 * ed;
+      ud.headGroup.rotation.x = 0.30 - 0.16 * ed;
+      var seat = ud.seat;
+      if(seat && seat.cup){
+        var r = seat.cupRest;
+        var tz = seat.z + seat.face * 0.30;
+        seat.cup.position.set(r.x + (seat.x - r.x) * ed * 0.6, r.y + 0.46 * ed, r.z + (tz - r.z) * ed);
+        seat.cup.rotation.x = -0.35 * ed;
+      }
+    } else {   // posture: sit up straight, then settle back a little
+      var ep = pubEnv(pr, 0.25, 0.75);
+      p.rotation.x = 0.13 * ep * (ud.seat ? ud.seat.face : -1);
+      ud.headGroup.rotation.x = 0.30 - 0.30 * ep;
+      ud.armL.rotation.x = -0.35 + 0.28 * ep;
+      ud.armR.rotation.x = -0.35 + 0.28 * ep;
+      ud.book.rotation.x = -0.5 + 0.35 * ep;
+    }
+  }
+  function pubSwap(){
+    var n = pubDemoCount();
+    var occ = [], emp = [];
+    pubSeats.forEach(function(s){ if(s.person) occ.push(s); else if(!s.userSeat) emp.push(s); });
+    var canLeave = n > 8, canJoin = n < 12 && emp.length > 0;
+    if(!canLeave && !canJoin) return;
+    var leave = canLeave && (!canJoin || Math.random() < 0.5);
+    if(leave) unseatDemo(occ[Math.floor(Math.random() * occ.length)]);
+    else seatJoin(emp[Math.floor(Math.random() * emp.length)]);
+    updatePubCrowd();
+  }
+  function updatePubLife(t, dt, motion){
+    if(!motion) return;
+    var i, seat, p, ud, target;
+    for(i = 0; i < pubSeats.length; i++){
+      seat = pubSeats[i];
+      target = seat.lampOn ? 0.9 : 0.06;
+      if(Math.abs(seat.lampLevel - target) > 0.005){
+        seat.lampLevel += (target - seat.lampLevel) * Math.min(1, dt * 2.0);
+        seat.lampShade.material.emissiveIntensity = seat.lampLevel;
+      }
+      p = seat.person;
+      if(!p) continue;
+      p.position.y = Math.sin(t * 1.1 + p.userData.phase) * 0.01;
+      ud = p.userData;
+      if(ud.act){
+        if(t - ud.act.t0 >= ud.act.dur){ pubRestPose(p); ud.act = null; ud.idleNext = t + 3.5 + Math.random() * 7; }
+        else pubApplyAct(p, ud.act, t);
+      } else if(t >= ud.idleNext){
+        pubStartAct(p, t);
+      }
+    }
+    if(t >= pubLife.lampNext){
+      pubLife.lampNext = t + 7 + Math.random() * 9;
+      var lit = [];
+      for(i = 0; i < pubSeats.length; i++) if(pubSeats[i].person) lit.push(pubSeats[i]);
+      if(lit.length){
+        var ls = lit[Math.floor(Math.random() * lit.length)];
+        ls.lampOn = !ls.lampOn;
+      }
+    }
+    if(t >= pubLife.swapNext){
+      pubLife.swapNext = t + 26 + Math.random() * 20;
+      pubSwap();
+    }
   }
   publicHooks.sitDefault = function(){
-    for(var i = 0; i < pubSeats.length; i++){ if(!pubSeats[i].occupied){ pubSit(i); return; } }
+    for(var i = 0; i < pubSeats.length; i++){ if(!pubSeats[i].occupied && !pubSeats[i].userSeat){ pubWalkToSeat(i); return; } }
   };
 
   // Plant in background corner
@@ -3045,13 +3919,32 @@
   var hallRunner = new THREE.Mesh(new THREE.PlaneGeometry(9.8,1.5), mat(0xd9a05a,0.95));
   hallRunner.rotation.x = -Math.PI/2; hallRunner.position.set(0,0.02,-2.55);
   hallRunner.receiveShadow = true; hallGroup.add(hallRunner);
-  var hallWall = box(17,9.8,0.2, 0xeedcae, 0,4.9,-4.4, 0.95); hallWall.castShadow = false; hallGroup.add(hallWall);
-  // a sunny window on the right side of the hall
-  var hallWin = new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.6), new THREE.MeshBasicMaterial({ color:0xffe6b3 }));
-  hallWin.position.set(6.7,3.2,-4.22); hallGroup.add(hallWin);
-  hallGroup.add(box(2.4,0.1,0.06, 0x8b5e3c, 6.7,4.55,-4.20));
-  hallGroup.add(box(2.4,0.1,0.06, 0x8b5e3c, 6.7,1.85,-4.20));
-  hallGroup.add(box(0.1,2.7,0.06, 0x8b5e3c, 6.7,3.2,-4.20));
+  var hallWall = box(25,12.4,0.2, 0xeedcae, 0,6.2,-4.4, 0.95); hallWall.castShadow = false; hallGroup.add(hallWall);
+  // windows with the same soft dusk view as the public hall, one on
+  // each side of the room boxes, plus a small round window up high —
+  // this floor is a whole room now, not boxes against a blank wall
+  [-7.9, 7.9].forEach(function(wx, wi){
+    var hw = new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.4), new THREE.MeshBasicMaterial({ map: pubDuskTexture(0.2 + wi * 0.3) }));
+    hw.position.set(wx, 3.2, -4.24); hallGroup.add(hw);
+    var hfb;
+    hfb = box(2.16,0.09,0.06, 0x8b5e3c, wx,4.44,-4.20); hfb.castShadow = false; hallGroup.add(hfb);
+    hfb = box(2.16,0.09,0.06, 0x8b5e3c, wx,1.96,-4.20); hfb.castShadow = false; hallGroup.add(hfb);
+    hfb = box(0.09,2.56,0.06, 0x8b5e3c, wx-1.04,3.2,-4.20); hfb.castShadow = false; hallGroup.add(hfb);
+    hfb = box(0.09,2.56,0.06, 0x8b5e3c, wx+1.04,3.2,-4.20); hfb.castShadow = false; hallGroup.add(hfb);
+    hfb = box(0.06,2.4,0.05, 0x8b5e3c, wx,3.2,-4.20); hfb.castShadow = false; hallGroup.add(hfb);
+  });
+  var hallRoundWin = new THREE.Mesh(new THREE.CircleGeometry(0.55, 28), new THREE.MeshBasicMaterial({ map: pubDuskTexture(0.55) }));
+  hallRoundWin.position.set(0, 10.85, -4.24); hallGroup.add(hallRoundWin);
+  var hallRoundRim = new THREE.Mesh(new THREE.TorusGeometry(0.57, 0.05, 8, 28), mat(0x8b5e3c, 0.8));
+  hallRoundRim.position.set(0, 10.85, -4.22); hallGroup.add(hallRoundRim);
+  // a shallow wooden base under the whole floor and side walls with a
+  // cornice, in the same tone as the public hall downstairs
+  var hallBase = box(21.5, 0.42, 13.5, 0x9a6f45, 0, -0.26, 0.6, 0.85); hallBase.castShadow = false; hallGroup.add(hallBase);
+  [-1, 1].forEach(function(sgn){
+    var hsw = box(0.2,7.5,11.5, 0xeedcae, sgn*9.7,3.75,0.4, 0.95); hsw.castShadow = false; hallGroup.add(hsw);
+    var hcor = box(0.3,0.16,11.5, 0xb98a58, sgn*9.7,7.55,0.4, 0.85); hcor.castShadow = false; hallGroup.add(hcor);
+    var hpil = box(0.36,12.4,0.36, 0xe6d2a4, sgn*9.7,6.2,-4.3, 0.95); hpil.castShadow = false; hallGroup.add(hpil);
+  });
 
   // The eight public rooms share ONE warm palette now — same cream walls,
   // same light-wood floor, same window light in every room, so the whole
@@ -3255,9 +4148,9 @@
   // green 朋友的房间 right beside it, then 202 — so the two special
   // rooms sit side by side in the middle of the ground floor; drag
   // up/down in the study room to scroll through all three rows.
-  var slotX = [-3.1, 0, 3.1];
-  var groundSlotX = [-4.35, -1.45, 1.45, 4.35];
-  var rowY = [0, 2.95, 5.9];
+  var slotX = [-3.9, 0, 3.9];
+  var groundSlotX = [-5.5, -1.85, 1.85, 5.5];
+  var rowY = [0, 3.3, 6.6];
   var rowNums = [['201', null, null, '202'], ['203','204','205'], ['206','207','208']];
   rowNums.forEach(function(row, ri){
     row.forEach(function(num, ci){
@@ -3319,14 +4212,14 @@
     var lampBall2 = new THREE.Mesh(new THREE.SphereGeometry(0.08,14,12), lampMat2);
     lampBall2.position.set(0,2.62,0.5); g.add(lampBall2);
     g.add(cyl(0.012,0.012,0.12, 0x4f7396, 0,2.56,0.45));
-    g.position.set(-1.45, 0, -4.16);
+    g.position.set(-1.85, 0, -4.16);
     g.userData.panelPivot = pivot;
     hallGroup.add(g);
     hallDoors.push(g);
     return g;
   })();
   var mineDoorRug = new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.8), mat(0x87aed0,0.95));
-  mineDoorRug.rotation.x = -Math.PI/2; mineDoorRug.position.set(-1.45,0.026,-3.5);
+  mineDoorRug.rotation.x = -Math.PI/2; mineDoorRug.position.set(-1.85,0.026,-3.5);
   mineDoorRug.receiveShadow = true; hallGroup.add(mineDoorRug);
   // Friend's room: a green door right beside mine on the ground floor.
   // In the real version this door only appears for someone who arrived
@@ -3384,29 +4277,29 @@
     var lampBall3 = new THREE.Mesh(new THREE.SphereGeometry(0.08,14,12), lampMat3);
     lampBall3.position.set(0,2.62,0.5); g.add(lampBall3);
     g.add(cyl(0.012,0.012,0.12, 0x557d50, 0,2.56,0.45));
-    g.position.set(1.45, 0, -4.16);
+    g.position.set(1.85, 0, -4.16);
     g.userData.panelPivot = pivot;
     hallGroup.add(g);
     hallDoors.push(g);
     return g;
   })();
   var friendDoorRug = new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.8), mat(0x9dc493,0.95));
-  friendDoorRug.rotation.x = -Math.PI/2; friendDoorRug.position.set(1.45,0.026,-3.5);
+  friendDoorRug.rotation.x = -Math.PI/2; friendDoorRug.position.set(1.85,0.026,-3.5);
   friendDoorRug.receiveShadow = true; hallGroup.add(friendDoorRug);
   // the dollhouse shell itself: one long shallow base under the ground
   // floor, two slim front pillars and a plain roof slab — the whole hall
   // reads as one little house, opened at the front
-  hallGroup.add(box(11.6,0.3,1.7, 0x8b5e3c, 0,-0.19,-3.5, 0.8));
-  hallGroup.add(box(0.22,8.9,0.22, 0x8b5e3c, -5.35,4.45,-3.25, 0.8));
-  hallGroup.add(box(0.22,8.9,0.22, 0x8b5e3c, 5.35,4.45,-3.25, 0.8));
-  hallGroup.add(box(11.6,0.2,1.7, 0xa5713f, 0,8.82,-3.55, 0.8));
+  hallGroup.add(box(15.6,0.3,1.7, 0x8b5e3c, 0,-0.19,-3.5, 0.8));
+  hallGroup.add(box(0.22,10.4,0.22, 0x8b5e3c, -7.35,5.2,-3.25, 0.8));
+  hallGroup.add(box(0.22,10.4,0.22, 0x8b5e3c, 7.35,5.2,-3.25, 0.8));
+  hallGroup.add(box(15.6,0.2,1.7, 0xa5713f, 0,9.85,-3.55, 0.8));
   // mezzanines the two upper rows stand on, each with a railing
-  [2.95, 5.9].forEach(function(fy){
-    hallGroup.add(box(10.6,0.16,1.2, 0xa5713f, 0, fy-0.08, -3.7, 0.8));
-    hallGroup.add(box(10.6,0.05,0.05, 0x8b5e3c, 0, fy+0.84, -3.16, 0.7));
-    for(var rp = 0; rp <= 12; rp++) hallGroup.add(box(0.05,0.82,0.05, 0x8b5e3c, -5.16 + rp*0.86, fy+0.43, -3.16, 0.7));
-    hallGroup.add(box(0.2, fy, 0.2, 0x8b5e3c, -5.2, fy/2, -3.7, 0.8));
-    hallGroup.add(box(0.2, fy, 0.2, 0x8b5e3c, 5.2, fy/2, -3.7, 0.8));
+  [3.3, 6.6].forEach(function(fy){
+    hallGroup.add(box(14.4,0.16,1.2, 0xa5713f, 0, fy-0.08, -3.7, 0.8));
+    hallGroup.add(box(14.4,0.05,0.05, 0x8b5e3c, 0, fy+0.84, -3.16, 0.7));
+    for(var rp = 0; rp <= 15; rp++) hallGroup.add(box(0.05,0.82,0.05, 0x8b5e3c, -6.9 + rp*0.92, fy+0.43, -3.16, 0.7));
+    hallGroup.add(box(0.2, fy, 0.2, 0x8b5e3c, -6.95, fy/2, -3.7, 0.8));
+    hallGroup.add(box(0.2, fy, 0.2, 0x8b5e3c, 6.95, fy/2, -3.7, 0.8));
   });
 
   // bookshelf on the left of the hall — a single unit, kept at the far
@@ -3435,12 +4328,12 @@
   // string lights across the top of the hall — one warm yellow for
   // every bulb now, no more rainbow
   var stringMats = [];
-  for(var bi = 0; bi <= 28; bi++){
-    var bx = -7 + bi * 0.5;
-    var bFrac = ((bx + 7) % 3.5) / 3.5;
+  for(var bi = 0; bi <= 35; bi++){
+    var bx = -8.75 + bi * 0.5;
+    var bFrac = ((bx + 8.75) % 3.5) / 3.5;
     var bMat = new THREE.MeshStandardMaterial({ color:0xfff2dd, emissive:0xffc36b, emissiveIntensity:0.9, roughness:0.4 });
     var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8), bMat);
-    bulb.position.set(bx, 8.7 - Math.sin(bFrac * Math.PI) * 0.45, -4.02);
+    bulb.position.set(bx, 10.6 - Math.sin(bFrac * Math.PI) * 0.45, -4.02);
     hallGroup.add(bulb);
     stringMats.push(bMat);
   }
@@ -3586,19 +4479,19 @@
   hallVase.position.set(-0.95, 0.99, 2.9);
   hallGroup.add(hallVase);
   var pendantMat = new THREE.MeshStandardMaterial({ color:0xffc98a, roughness:0.55, emissive:0xff9a3d, emissiveIntensity:0.7, side:THREE.DoubleSide });
-  // Three pendant lamps in one tidy row: evenly spaced, all at exactly
+  // Five pendant lamps in one tidy row: evenly spaced, all at exactly
   // the same height, hanging from a slim rail across the top front of
   // the dollhouse — above every room box, so they never cover a door
   // plate or a room name.
-  hallGroup.add(box(9.4,0.07,0.07, 0x6e4525, 0, 9.28, -2.45, 0.8));
-  [-3.12, 0, 3.12].forEach(function(px){
+  hallGroup.add(box(13.6,0.07,0.07, 0x6e4525, 0, 10.2, -2.45, 0.8));
+  [-6.24, -3.12, 0, 3.12, 6.24].forEach(function(px){
     var pg = new THREE.Group();
     pg.add(cyl(0.014,0.014,0.3, 0x6e4525, 0,0.28,0));
     var pShade = new THREE.Mesh(new THREE.ConeGeometry(0.3,0.26,24,1,true), pendantMat);
     pShade.position.y = 0; pShade.castShadow = true; pg.add(pShade);
     var pBulb = new THREE.Mesh(new THREE.SphereGeometry(0.07,12,10), new THREE.MeshBasicMaterial({ color:0xffe2ae }));
     pBulb.position.y = -0.11; pg.add(pBulb);
-    pg.position.set(px, 8.85, -2.45);
+    pg.position.set(px, 9.78, -2.45);
     hallGroup.add(pg);
   });
   function hallPicture(px, py, inner, hill){
@@ -3612,8 +4505,8 @@
     g.position.set(px, py, -4.27);
     hallGroup.add(g);
   }
-  hallPicture(-5.9, 4.85, 0xbcd3e8, 0x7a9a5a);
-  hallPicture(4.6, 4.85, 0xf6d9c2, 0xa85d7a);
+  hallPicture(-7.9, 5.3, 0xbcd3e8, 0x7a9a5a);
+  hallPicture(7.9, 5.3, 0xf6d9c2, 0xa85d7a);
   var hallShaftMat = new THREE.MeshBasicMaterial({ color:0xffdf9e, transparent:true, opacity:0.10, depthWrite:false, side:THREE.DoubleSide });
   var hallShaft = new THREE.Mesh(new THREE.PlaneGeometry(2.0,3.6), hallShaftMat);
   hallShaft.position.set(5.9,2.2,-3.1); hallShaft.rotation.set(0.45,0.35,0.5);
@@ -3628,6 +4521,22 @@
     hLeaf2.rotation.z = Math.cos(hp2*1.25)*0.5; hallPlant2.add(hLeaf2);
   }
   hallPlant2.position.set(5.7,0,-3.3); hallGroup.add(hallPlant2);
+  // two more plants filling out the widened floor: one by the left
+  // end of the room boxes, one against the right side wall
+  var hallPlant3 = new THREE.Group();
+  hallPlant3.add(cyl(0.15,0.12,0.3, 0xb85c38, 0,0.15,0));
+  for(var hp3 = 0; hp3 < 5; hp3++){
+    var hLeaf3 = sph(0.17, 0x6fa07a, Math.cos(hp3*1.25)*0.13, 0.52 + (hp3%2)*0.1, Math.sin(hp3*1.25)*0.13, 0.5,1.1,0.5);
+    hLeaf3.rotation.z = Math.cos(hp3*1.25)*0.5; hallPlant3.add(hLeaf3);
+  }
+  hallPlant3.position.set(-8.6,0,-3.2); hallGroup.add(hallPlant3);
+  var hallPlant4 = new THREE.Group();
+  hallPlant4.add(cyl(0.14,0.11,0.28, 0xb85c38, 0,0.14,0));
+  for(var hp4 = 0; hp4 < 5; hp4++){
+    var hLeaf4 = sph(0.16, 0x7fb08a, Math.cos(hp4*1.25)*0.12, 0.48 + (hp4%2)*0.1, Math.sin(hp4*1.25)*0.12, 0.5,1.1,0.5);
+    hLeaf4.rotation.z = Math.cos(hp4*1.25)*0.5; hallPlant4.add(hLeaf4);
+  }
+  hallPlant4.position.set(8.6,0,1.8); hallGroup.add(hallPlant4);
 
   // door swing while the hall fades out — a little "push the door" feel
   var doorAnim = null;
@@ -3697,6 +4606,199 @@
     else if(type === 'cat'){ triggerHallCat(); }
   }
 
+  /* ---------- 自习室里走动：和公共大厅同一套逻辑 ----------
+     你的人站在前台附近，点地面走过去；点房间先走到那间房的门口
+     再开门淡入（上层房间就走到它那一列的门口位置）；点书架、留言
+     墙、前台的猫，也先走到跟前再触发。路线同样是过道节点图 + A*
+     + 直线捷径平滑，绕开房间盒子、前台、书架、留言墙和绿植；
+     镜头只平移跟随，旋转和缩放归用户的手指。 */
+  var hallPerson = makePerson({ top:0x7fb08a, pants:0x5a6e8a, hair:0x3a2a20, bun:true, book:0xa8502f });
+  hallPerson.visible = false;
+  hallGroup.add(hallPerson);
+  var hallWalk = null;              // { path:[{x,z}…], i, onArrive }
+  var hallWalkPhase = 0;
+  var hallUserMode = 'stand';       // 'stand' | 'walk'
+  var hallFollow = { on:false, x:0, z:-0.9 };
+  var HALL_WALK_SPEED = 1.7;
+  var hallLegL = hallPerson.children[0];
+  var hallLegR = hallPerson.children[1];
+  function hallPoseStand(){
+    var ud = hallPerson.userData;
+    hallLegL.rotation.x = 0; hallLegR.rotation.x = 0;
+    ud.armL.rotation.set(0.06, 0, 0.05);
+    ud.armR.rotation.set(0.06, 0, -0.05);
+    ud.headGroup.rotation.set(0.06, 0, 0);
+    ud.book.visible = false;
+    hallPerson.position.y = 0;
+  }
+  function hallSpawnUser(){
+    hallWalk = null;
+    hallUserMode = 'stand';
+    hallFollow.on = false; hallFollow.x = 0; hallFollow.z = -0.9;
+    hallPerson.position.set(1.8, 0, 4.35);
+    hallPerson.rotation.set(0, Math.PI, 0);
+    hallPoseStand();
+    hallPerson.visible = true;
+  }
+  /* 障碍物（俯视矩形，已含身体余量）：整排房间盒子、前台、左侧
+     书架、前台旁和角落的绿植。留言墙贴在盒子排那一侧，已含在盒
+     子排矩形里，走到它跟前就是走到盒子排前面的过道。 */
+  var HALL_OBST = [
+    { x1:-7.3, x2:7.3, z1:-4.4, z2:-3.02 },
+    { x1:-1.62, x2:1.62, z1:2.32, z2:3.48 },
+    { x1:-8.75, x2:-6.35, z1:-2.35, z2:-0.15 },
+    { x1:-2.45, x2:-1.75, z1:2.25, z2:2.95 },
+    { x1:-8.95, x2:-8.25, z1:-3.55, z2:-2.85 },
+    { x1:8.25, x2:8.95, z1:1.45, z2:2.15 }
+  ];
+  function hallSegClear(x1, z1, x2, z2){
+    for(var i = 0; i < HALL_OBST.length; i++) if(pubSegHitsRect(x1, z1, x2, z2, HALL_OBST[i])) return false;
+    return true;
+  }
+  /* 过道节点图：四排横向过道（盒子前 / 中间 / 前台后 / 入口前）×
+     八列，连线时逐条验障，被前台和书架挡住的连线自动不存在 */
+  var HALL_NODES = [], HALL_EDGES = [];
+  function hallNode(x, z){ HALL_NODES.push({ x:x, z:z }); HALL_EDGES.push([]); return HALL_NODES.length - 1; }
+  function hallEdge(a, b){ HALL_EDGES[a].push(b); HALL_EDGES[b].push(a); }
+  (function(){
+    var XS = [-7.9, -5.6, -3.4, -1.2, 1.2, 3.4, 5.6, 7.9];
+    var ZS = [-2.55, 0.4, 1.8, 4.5];
+    var ids = [], r, c;
+    for(r = 0; r < ZS.length; r++){
+      ids.push([]);
+      for(c = 0; c < XS.length; c++) ids[r].push(hallNode(XS[c], ZS[r]));
+    }
+    for(r = 0; r < ZS.length; r++) for(c = 0; c < XS.length; c++){
+      if(c + 1 < XS.length && hallSegClear(XS[c], ZS[r], XS[c + 1], ZS[r])) hallEdge(ids[r][c], ids[r][c + 1]);
+      if(r + 1 < ZS.length && hallSegClear(XS[c], ZS[r], XS[c], ZS[r + 1])) hallEdge(ids[r][c], ids[r + 1][c]);
+    }
+  })();
+  function hallRoute(sx, sz, tx, tz){
+    if(hallSegClear(sx, sz, tx, tz)) return [{ x:tx, z:tz }];
+    var N = HALL_NODES.length, START = N, GOAL = N + 1, total = N + 2;
+    var gx = [], gz = [], adj = [], i, j;
+    for(i = 0; i < N; i++){ gx.push(HALL_NODES[i].x); gz.push(HALL_NODES[i].z); adj.push(HALL_EDGES[i].slice()); }
+    gx.push(sx, tx); gz.push(sz, tz); adj.push([], []);
+    for(i = 0; i < N; i++){
+      if(hallSegClear(sx, sz, gx[i], gz[i])){ adj[START].push(i); adj[i].push(START); }
+      if(hallSegClear(tx, tz, gx[i], gz[i])){ adj[GOAL].push(i); adj[i].push(GOAL); }
+    }
+    var gScore = [], fScore = [], came = [], closed = [];
+    for(i = 0; i < total; i++){ gScore.push(Infinity); fScore.push(Infinity); came.push(-1); closed.push(false); }
+    gScore[START] = 0; fScore[START] = Math.hypot(tx - sx, tz - sz);
+    var found = false;
+    while(true){
+      var cur = -1, best = Infinity;
+      for(i = 0; i < total; i++) if(!closed[i] && fScore[i] < best){ best = fScore[i]; cur = i; }
+      if(cur < 0) break;
+      if(cur === GOAL){ found = true; break; }
+      closed[cur] = true;
+      for(j = 0; j < adj[cur].length; j++){
+        var nb = adj[cur][j];
+        if(closed[nb]) continue;
+        var tg = gScore[cur] + Math.hypot(gx[nb] - gx[cur], gz[nb] - gz[cur]);
+        if(tg < gScore[nb]){ gScore[nb] = tg; fScore[nb] = tg + Math.hypot(gx[nb] - tx, gz[nb] - tz); came[nb] = cur; }
+      }
+    }
+    if(!found) return null;
+    var path = [], c = GOAL;
+    while(c !== -1){ path.push({ x:gx[c], z:gz[c] }); c = came[c]; }
+    path.reverse(); path.shift();
+    var smooth = [], anchor = { x:sx, z:sz }, k = 0;
+    while(k < path.length){
+      var far = k;
+      for(var m = path.length - 1; m > k; m--){ if(hallSegClear(anchor.x, anchor.z, path[m].x, path[m].z)){ far = m; break; } }
+      smooth.push(path[far]); anchor = path[far]; k = far + 1;
+    }
+    return smooth;
+  }
+  function hallClampTarget(x, z){
+    x = Math.max(-8.9, Math.min(8.9, x));
+    z = Math.max(-2.62, Math.min(5.6, z));
+    for(var i = 0; i < HALL_OBST.length; i++){
+      var r = HALL_OBST[i];
+      if(x > r.x1 && x < r.x2 && z > r.z1 && z < r.z2){
+        var pl = x - r.x1, pr = r.x2 - x, pt = z - r.z1, pb = r.z2 - z;
+        var m = Math.min(pl, pr, pt, pb);
+        if(m === pl) x = r.x1 - 0.05; else if(m === pr) x = r.x2 + 0.05;
+        else if(m === pt) z = r.z1 - 0.05; else z = r.z2 + 0.05;
+      }
+    }
+    x = Math.max(-8.9, Math.min(8.9, x));
+    z = Math.max(-2.62, Math.min(5.6, z));
+    return { x:x, z:z };
+  }
+  function hallStartWalk(tx, tz, onArrive){
+    var cl = hallClampTarget(tx, tz);
+    tx = cl.x; tz = cl.z;
+    var p = hallPerson.position;
+    if(Math.hypot(tx - p.x, tz - p.z) < 0.05){ if(onArrive) onArrive(); return; }
+    var path = hallRoute(p.x, p.z, tx, tz);
+    if(!path || !path.length) path = [{ x:tx, z:tz }];
+    hallWalk = { path:path, i:0, onArrive:onArrive || null };
+    hallUserMode = 'walk';
+    hallPoseStand();
+    hallFollow.on = true;
+  }
+  function hallWalkToGround(x, z){ hallStartWalk(x, z, null); }
+  /* 点房间：满房和朋友的房间照旧当场提示；其余先走到门口再进 */
+  function hallDoorTap(num){
+    hideTip();
+    if(num === 'FRIEND'){
+      showToast('朋友的房间需要通过邀约链接进来才会有，现在是演示样子');
+      return;
+    }
+    if(num !== 'MINE' && (ROOM_OCC[num] || 0) >= 2){
+      showToast('这间坐满了，换一间试试');
+      return;
+    }
+    var door = null;
+    hallDoors.forEach(function(d){ if(d.userData.roomNo === num) door = d; });
+    if(!door){ hallDoorAction(num); return; }
+    hallStartWalk(door.position.x, -2.5, function(){ hallDoorAction(num); });
+  }
+  function hallAngleLerp(a, b, k){
+    var d = (b - a) % (Math.PI * 2);
+    if(d > Math.PI) d -= Math.PI * 2;
+    if(d < -Math.PI) d += Math.PI * 2;
+    return a + d * k;
+  }
+  function updateHallWalk(dt){
+    if(hallFollow.on){
+      hallFollow.x = Math.max(-5.6, Math.min(5.6, hallPerson.position.x * 0.8));
+      hallFollow.z = Math.max(-1.9, Math.min(1.9, -0.35 + hallPerson.position.z * 0.45));
+    }
+    if(!hallWalk) return;
+    var p = hallPerson, wp = hallWalk.path[hallWalk.i];
+    var dx = wp.x - p.position.x, dz = wp.z - p.position.z;
+    var dist = Math.hypot(dx, dz);
+    var step = HALL_WALK_SPEED * dt;
+    if(dist <= step){
+      p.position.x = wp.x; p.position.z = wp.z;
+      hallWalk.i++;
+      if(hallWalk.i >= hallWalk.path.length){
+        var cb = hallWalk.onArrive; hallWalk = null;
+        hallPoseStand();
+        if(hallUserMode === 'walk') hallUserMode = 'stand';
+        if(cb) cb();
+        return;
+      }
+      wp = hallWalk.path[hallWalk.i];
+      dx = wp.x - p.position.x; dz = wp.z - p.position.z;
+    } else {
+      p.position.x += dx / dist * step;
+      p.position.z += dz / dist * step;
+    }
+    p.rotation.y = hallAngleLerp(p.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 10));
+    hallWalkPhase += dt * 8.2;
+    var sw = Math.sin(hallWalkPhase);
+    p.position.y = Math.abs(Math.cos(hallWalkPhase)) * 0.045;
+    var ud = p.userData;
+    ud.armL.rotation.x = 0.06 + sw * 0.5;
+    ud.armR.rotation.x = 0.06 - sw * 0.5;
+    ud.headGroup.rotation.x = 0.06 + Math.abs(sw) * 0.03;
+  }
+
   // Floating tags — a small labelled pill floats over every tappable thing,
   // so the entrances read at a glance. Tapping a tag taps the thing itself.
   // Tags always stay visible with their text; tapping never hides them.
@@ -3717,7 +4819,7 @@
     var tag = { type:type, el:el, anchor:anchor, phase: Math.random()*6, cond: cond || null, txtSpan: txt };
     el.addEventListener('click', function(){
       if(type === 'lamp') activateTap('lamp', lampGroup);
-      else if(type.indexOf('door:') === 0) hallDoorAction(type.slice(5));
+      else if(type.indexOf('door:') === 0) hallDoorTap(type.slice(5));
       else if(type === 'table') activateTap('table', currentFurniture);
       else if(type === 'shelf') activateTap('shelf', shelf2);
       else if(type === 'mail') activateTap('mail', mailbox);
@@ -3784,6 +4886,8 @@
   // (cat sits at 0.72, ~1.15, 2.9), visible only while catBubbleEnd
   // is in the future — set for ~2.4s on every cat tap
   catBubbleTag = makeStaticLabel('', makeAnchor(hallGroup, 1.3, 1.92, 2.9), hallTags, 'cat-bubble', function(){ return Date.now() < catBubbleEnd; });
+  // your 雅号 over your person in the study room, same as downstairs
+  myAliasLabels.push(makeStaticLabel('雅号 · ' + myAlias, makeAnchor(hallPerson, 0, 2.06, 0), hallTags, 'alias-label', function(){ return hallPerson.visible; }));
   makeTag('hshelf', '看书', makeAnchor(hallGroup, -7.55, 3.62, -1.25), hallTags);
   makeTag('hwall', '留言墙', makeAnchor(hallGroup, 6.75, 3.05, -3.9), hallTags);
   // 雅号 labels: yours over your person in the room / public hall / my room
@@ -3800,13 +4904,11 @@
   // public hall labels live in their own list
   var publicTags = [];
   myAliasLabels.push(makeStaticLabel('雅号 · ' + myAlias, makeAnchor(publicPerson, 0, 2.06, 0), publicTags, 'alias-label', function(){ return publicPerson.visible; }));
-  pubDemoPersons.forEach(function(dp){
-    makeStaticLabel(dp.userData.demoAlias, makeAnchor(dp, 0, 2.02, 0), publicTags, 'demo-alias');
-  });
-  // empty-seat hint labels in the public hall
-  pubSeats.forEach(function(seat, si){
-    if(seat.occupied) return;
-    makeStaticLabel('空座位 · 点这里坐', makeAnchor(publicGroup, seat.x, 1.15, seat.z), publicTags, 'demo-alias', function(){ return !publicHooks.seated; });
+  // one alias label per seat, shown only while someone is seated there;
+  // empty seats carry no label at all — just the orange cushion, which
+  // stays tappable to sit down
+  pubSeats.forEach(function(seat){
+    seat.aliasTag = makeStaticLabel(seat.alias || '', makeAnchor(publicGroup, seat.x, 2.02, seat.z), publicTags, 'demo-alias', function(){ return !!seat.person; });
   });
   function hideTagList(list){
     for(var i = 0; i < list.length; i++) list[i].el.style.display = 'none';
@@ -4064,6 +5166,7 @@
   };
   hallHooks.enter = function(){
     applySceneVisibility();
+    hallWalk = null;                            // leaving the study room cancels any walk
     targetTheta = 0.55; spherical.phi = 0.98;   // layer 2: gentle top-down into the little box
   };
   hallHooks.exit = function(){
@@ -4071,7 +5174,9 @@
     restoreAmbience();
     resetHallDoors();
     hallScrollY = 0;
+    hallZoom = 1; hallZoomGoal = 1;
     targetTheta = 0; spherical.phi = 0.94;      // study room: dollhouse view, slightly from above
+    hallSpawnUser();                            // …and you are standing by the front desk again
   };
   mineHooks.enter = function(){
     applySceneVisibility();
@@ -4085,14 +5190,23 @@
   publicHooks.enter = function(){
     applySceneVisibility();
     targetTheta = 0; spherical.phi = 0.98;      // wide, slightly-from-above hall view
+    pubZoom = 1; pubZoomGoal = 1;               // …at the home distance
+    pubSpawnUser();                             // …and you are standing by the entrance again
   };
   publicHooks.exit = function(){
+    pubWalk = null;
+    pubUserMode = 'stand';
+    pubFollow.on = false;
     publicPerson.visible = false;
     publicHooks.seated = false;
+    if(pubUserSeat){ pubUserSeat.userSeat = false; pubUserSeat = null; }
+    setPubAmb(false);
+    pubSyncStandBtn();
+    updatePubCrowd();
     var ct = document.getElementById('pubCardTitle');
     var cx = document.getElementById('pubCardText');
     if(ct) ct.textContent = '找个空座位坐下';
-    if(cx) cx.textContent = '长桌旁亮着小灯的空位都能坐。坐下后你的小人会出现，头顶是你的雅号。';
+    if(cx) cx.textContent = '你的小人正从大门口走进来，头顶是你的雅号，会自己走到入口地毯上停下。之后点大厅的地面她会走过去，点长桌旁的空座位，她会走过去坐下；点门口方向，她还能走回门洞口站住。';
   };
   worldHooks.sit = function(){
     if(curLayer !== 'world' || seated) return;
@@ -4138,16 +5252,46 @@
     raycaster.setFromCamera(pointer, camera);
     if(curLayer === 'hall'){
       var hhits = raycaster.intersectObjects(hallTapRoots, true);
-      if(!hhits.length) return;
-      var hroot = findTapRoot(hhits[0].object);
-      if(hroot) activateHallTap(hroot.userData.tapType, hroot);
+      if(hhits.length){
+        var hroot = findTapRoot(hhits[0].object);
+        if(hroot){
+          var ht = hroot.userData.tapType;
+          // walk over first, then the usual action fires on arrival
+          if(ht === 'door') hallDoorTap(hroot.userData.roomNo);
+          else if(ht === 'shelf'){ hideTip(); hallStartWalk(-6.5, -1.2, function(){ activateHallTap('shelf', hallShelf2); }); }
+          else if(ht === 'wall'){ hideTip(); hallStartWalk(6.6, -2.55, function(){ activateHallTap('wall', hallWallGroup); }); }
+          else if(ht === 'cat'){ hideTip(); hallStartWalk(0.85, 1.85, function(){ activateHallTap('cat', hallCat); }); }
+          return;
+        }
+      }
+      // no object tapped: a tap on the floor walks your person there
+      var hfhits = raycaster.intersectObject(hallFloor);
+      if(hfhits.length){
+        hideTip();
+        var htp = hallClampTarget(hfhits[0].point.x, hfhits[0].point.z);
+        hallWalkToGround(htp.x, htp.z);
+      }
       return;
     }
     if(curLayer === 'public'){
       var phits = raycaster.intersectObjects(pubTapRoots, true);
-      if(!phits.length) return;
-      var proot = findTapRoot(phits[0].object);
-      if(proot && proot.userData.tapType === 'pubseat'){ hideTip(); pubSit(proot.userData.seatIdx); }
+      if(phits.length){
+        var proot = findTapRoot(phits[0].object);
+        if(proot && proot.userData.tapType === 'pubseat'){
+          hideTip();
+          if(!publicHooks.seated) pubWalkToSeat(proot.userData.seatIdx);
+          return;
+        }
+      }
+      // no cushion tapped: a tap on the floor walks your person there
+      if(!publicHooks.seated){
+        var fhits = raycaster.intersectObject(pubFloor);
+        if(fhits.length){
+          hideTip();
+          var tp = pubClampTarget(fhits[0].point.x, fhits[0].point.z);
+          pubWalkToGround(tp.x, tp.z);
+        }
+      }
       return;
     }
     if(curLayer === 'mine'){
@@ -4188,10 +5332,17 @@
     activateTap(root.userData.tapType, root);
   }
 
-  // Drag to orbit (limited, eases back to center)
+  // Drag to orbit. The other layers keep the original limited orbit
+  // that eases back to centre after a while; the public hall keeps the
+  // angle you leave it at, tilts a little further, and adds pinch /
+  // wheel zoom. A short tap still taps (seat, tag, …) — only a real
+  // drag turns the camera, and a pinch never ends in a tap.
   var dragging=false, lastX=0, lastY=0, downX=0, downY=0, downT=0;
   var el = renderer.domElement;
   el.style.cursor='grab';
+  var activePointers = {};   // pointerId -> [x, y] in page coordinates
+  var pinchState = null;     // { d0, zoom0 } while two fingers are down in the public hall
+  var suppressTap = false;   // a pinch just ended: the lifting finger is not a tap
   // pointer events arrive in physical screen coordinates; when the page
   // is self-rotated (ROT), convert them into the page's landscape frame:
   // the CSS transform is rotate(90deg), so local = (screenY, width - screenX)
@@ -4199,37 +5350,90 @@
     if(!ROT) return [cx, cy];
     return [cy, window.innerWidth - cx];
   }
+  function pointerPair(){
+    var ks = Object.keys(activePointers);
+    if(ks.length < 2) return null;
+    return [activePointers[ks[0]], activePointers[ks[1]]];
+  }
   function onDown(e){
     var p0 = toLocal(e.clientX, e.clientY);
-    dragging=true; lastX=p0[0]; lastY=p0[1]; downX=p0[0]; downY=p0[1]; downT=Date.now();
+    activePointers[e.pointerId] = p0;
     el.setPointerCapture && el.setPointerCapture(e.pointerId);
+    if((curLayer === 'public' || curLayer === 'hall') && Object.keys(activePointers).length === 2){
+      var pair = pointerPair();
+      pinchState = { d0: Math.max(10, Math.hypot(pair[0][0]-pair[1][0], pair[0][1]-pair[1][1])), zoom0: (curLayer === 'public' ? pubZoomGoal : hallZoomGoal), layer: curLayer };
+      dragging = false;
+      suppressTap = true;
+      return;
+    }
+    if(Object.keys(activePointers).length > 1) return;
+    dragging=true; lastX=p0[0]; lastY=p0[1]; downX=p0[0]; downY=p0[1]; downT=Date.now();
   }
   function onMove(e){
-    if(!dragging) return;
     var pm = toLocal(e.clientX, e.clientY);
+    if(activePointers[e.pointerId]) activePointers[e.pointerId] = pm;
+    if(pinchState){
+      var pair = pointerPair();
+      if(pair){
+        var d = Math.hypot(pair[0][0]-pair[1][0], pair[0][1]-pair[1][1]);
+        if(d > 10){
+          var nz = Math.max(0.6, Math.min(1.45, pinchState.zoom0 * pinchState.d0 / d));
+          if(pinchState.layer === 'hall') hallZoomGoal = nz; else pubZoomGoal = nz;
+        }
+      }
+      return;
+    }
+    if(!dragging) return;
     var dx=pm[0]-lastX, dy=pm[1]-lastY; lastX=pm[0]; lastY=pm[1];
     targetTheta -= dx*0.005;
-    if(curLayer === 'hall' || curLayer === 'public') targetTheta = Math.max(-1.05, Math.min(1.05, targetTheta));
+    if(curLayer === 'public') targetTheta = Math.max(-1.2, Math.min(1.2, targetTheta));
+    else if(curLayer === 'hall') targetTheta = Math.max(-2.4, Math.min(2.4, targetTheta));   // study room: wide turn, nearly side-back
     else targetTheta = Math.max(-0.15, Math.min(1.25, targetTheta));
-    if(curLayer === 'hall'){
-      // in the study room a vertical drag scrolls the rows of rooms
-      hallScrollY = Math.max(0, Math.min(4.0, hallScrollY - dy*0.012));
+    if(curLayer === 'public'){
+      // both open floors: a vertical drag tilts the view a little —
+      // the study room no longer scrolls; rotation + zoom show all
+      // three rows of rooms instead
+      spherical.phi = Math.max(0.70, Math.min(1.32, spherical.phi - dy*0.0022));
+    } else if(curLayer === 'hall'){
+      spherical.phi = Math.max(0.62, Math.min(1.40, spherical.phi - dy*0.0022));   // study room: a little more tilt both ways
     } else {
       spherical.phi = Math.max(0.85, Math.min(1.28, spherical.phi - dy*0.002));
     }
   }
   function onUp(e){
-    dragging=false;
+    delete activePointers[e.pointerId];
+    if(pinchState){
+      if(Object.keys(activePointers).length < 2) pinchState = null;
+      dragging = false;
+      return;
+    }
+    if(suppressTap){
+      if(Object.keys(activePointers).length === 0) suppressTap = false;
+      dragging = false;
+      return;
+    }
+    if(!dragging) return;
+    dragging = false;
     var pu = toLocal(e.clientX, e.clientY);
     var dt=Date.now()-downT;
     var dist=Math.hypot(pu[0]-downX, pu[1]-downY);
     if(dt<350 && dist<10) handleTap(pu[0], pu[1]);
-    setTimeout(function(){ if(!dragging) targetTheta = ((curLayer === 'hall' || curLayer === 'public') ? 0 : 0.55); }, 1800);
+    if(curLayer !== 'public' && curLayer !== 'hall'){
+      setTimeout(function(){ if(!dragging) targetTheta = 0.55; }, 1800);
+    }
   }
   el.addEventListener('pointerdown', onDown);
   el.addEventListener('pointermove', onMove);
   el.addEventListener('pointerup', onUp);
-  el.addEventListener('pointercancel', function(){ dragging=false; });
+  el.addEventListener('pointercancel', function(e){ delete activePointers[e.pointerId]; pinchState = null; dragging = false; });
+  // wheel zoom in the two open floors (desktop / trackpad)
+  el.addEventListener('wheel', function(e){
+    if(curLayer !== 'public' && curLayer !== 'hall') return;
+    e.preventDefault();
+    var wz = (e.deltaY > 0 ? 0.09 : -0.09);
+    if(curLayer === 'hall') hallZoomGoal = Math.max(0.6, Math.min(1.45, hallZoomGoal + wz));
+    else pubZoomGoal = Math.max(0.6, Math.min(1.4, pubZoomGoal + wz));
+  }, { passive:false });
 
   function onResize(){
     // self-rotation (横屏 button on portrait-locked phones) counts as
@@ -4245,14 +5449,14 @@
       // the radius eases over in updateCamera, so rotating mid-session
       // (timer running, seated) just glides to the new framing
       lobbyRadius = 6.6;
-      hallRadius = 11.4;
-      publicRadius = 7.6;
+      hallRadius = 13.6;
+      publicRadius = 10.5;
       roomRadius = 5.4;
     } else {
       var narrow = VW() < 520;
       lobbyRadius = narrow ? 6.4 : 5.6;
-      hallRadius = narrow ? 10.8 : 9.6;
-      publicRadius = hallRadius;
+      hallRadius = narrow ? 13.4 : 12.2;
+      publicRadius = narrow ? 13.5 : 12.4;
       roomRadius = narrow ? 5.0 : 4.4;
     }
     camera.updateProjectionMatrix();
@@ -4341,9 +5545,10 @@
         hallCat.scale.y = 1.5 * (1 + Math.sin(t*1.6)*0.03);
         updateCatPose(dt, t);
       }
-      // fog sits further away in the hall, so the door wall stays clear
-      var fogNear = (curLayer === 'hall' || curLayer === 'public') ? 15 : 9;
-      var fogFar = (curLayer === 'hall' || curLayer === 'public') ? 26 : 18;
+      // fog sits further away in the hall, so the door wall stays clear;
+      // the bigger public hall pushes it further still
+      var fogNear = curLayer === 'public' ? 20 : (curLayer === 'hall' ? 18 : 9);
+      var fogFar = curLayer === 'public' ? 40 : (curLayer === 'hall' ? 36 : 18);
       scene.fog.near += (fogNear - scene.fog.near) * 0.05;
       scene.fog.far += (fogFar - scene.fog.far) * 0.05;
 
@@ -4356,8 +5561,8 @@
 
       // floating tags track their objects, per layer
       if(curLayer === 'world'){ hideTagList(hallTags); hideTagList(publicTags); hideTagList(mineTags); updateTagList(tags, t, true); }
-      else if(curLayer === 'hall'){ hideTagList(tags); hideTagList(publicTags); hideTagList(mineTags); updateTagList(hallTags, t, false); if(LAND) resolveTagOverlaps(hallTags); }
-      else if(curLayer === 'public'){ hideTagList(tags); hideTagList(hallTags); hideTagList(mineTags); updateTagList(publicTags, t, false); if(motion) publicPerson.position.y = publicPerson.visible ? Math.sin(t*1.1)*0.012 : 0; }
+      else if(curLayer === 'hall'){ hideTagList(tags); hideTagList(publicTags); hideTagList(mineTags); updateTagList(hallTags, t, false); if(LAND) resolveTagOverlaps(hallTags); if(motion && hallPerson.visible && !hallWalk) hallPerson.position.y = Math.sin(t*1.1 + 0.7)*0.012; updateHallWalk(dt); }
+      else if(curLayer === 'public'){ hideTagList(tags); hideTagList(hallTags); hideTagList(mineTags); updateTagList(publicTags, t, false); if(LAND) resolveTagOverlaps(publicTags); if(motion) publicPerson.position.y = publicPerson.visible ? Math.sin(t*1.1)*0.012 : 0; updatePubLife(t, dt, motion); updatePubWalk(dt); }
       else if(curLayer === 'mine'){ hideTagList(tags); hideTagList(hallTags); hideTagList(publicTags); updateTagList(mineTags, t, true); }
       else { hideTagList(tags); hideTagList(hallTags); hideTagList(publicTags); hideTagList(mineTags); }
       if(inRoom && motion){
