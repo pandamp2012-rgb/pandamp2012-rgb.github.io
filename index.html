@@ -62,18 +62,21 @@
     color:#2b2118;
     text-shadow:0 1px 8px rgba(255,250,243,.95), 0 0 2px rgba(255,250,243,.9);
   }
-  /* corner menu button — small, quiet */
+  /* corner menu button — dark pill labelled 菜单, same spot and tap
+     height as the old round "+" button */
   .corner-btn{
     position:fixed; top: calc(10px + env(safe-area-inset-top)); right:14px; z-index:7;
-    width:44px; height:44px; border-radius:999px;
-    border:1px solid rgba(232,217,195,.9);
-    background:rgba(255,250,243,.82);
-    backdrop-filter: blur(6px);
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer; box-shadow:0 4px 14px rgba(43,33,24,.14);
+    height:44px; padding:0 16px; border-radius:999px;
+    border:1px solid rgba(31,26,22,.92);
+    background:rgba(31,26,22,.92);
+    color:#fff7ec;
+    font-size:15px; font-weight:700; letter-spacing:.06em;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    cursor:pointer; box-shadow:0 4px 14px rgba(43,33,24,.24);
+    touch-action:manipulation;
   }
-  .corner-btn:active{ transform:scale(.94)}
-  .corner-btn svg{ display:block }
+  .corner-btn:active{ transform:scale(.96)}
+  .corner-btn svg{ display:block; flex:none }
   /* focus pill (only while a session runs) */
   .focus-pill{
     position:fixed; top: calc(54px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
@@ -220,10 +223,36 @@
   }
   .item-row .it{ flex:1; min-width:0 }
   .item-row .it b{ font-size:15px }
-  .item-row .it span{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.45 }
+  /* 说明文字只认 .desc 这个类：会员金标也是 span、就插在标题后面，
+     用泛选器 .it span 会把金标当成说明位（说明被写进金标、还不换行溢出） */
+  .item-row .it .desc{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.45 }
   .item-row .ip{ font-weight:800; font-size:15px; white-space:nowrap }
   .item-row .buy-btn{ width:auto; margin-top:0; padding:0 16px; flex:none }
+  /* 从商店「去布置 / 去换装」跳进来时，被定位到的那一行亮一下 */
+  .item-row.locate{ border-color:var(--accent); background:#fff6ea; box-shadow:0 0 0 2px var(--accent-soft) }
+  .book-row.locate{ border-color:var(--accent); background:#fff6ea; box-shadow:0 0 0 2px var(--accent-soft) }
   .price-tag{ font-size:11.5px; font-weight:700; color:#8a4a16; background:var(--accent-soft); border-radius:999px; padding:3px 9px; vertical-align:2px; margin-left:6px }
+  /* 会员专享：金色小标，凡是专享品出现的地方都带，和普通兑换品一眼分开 */
+  .member-badge{
+    display:inline-block; vertical-align:2px; margin-left:7px; padding:2.5px 8px;
+    border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.05em; line-height:1.35;
+    color:#fff8ea; background:linear-gradient(135deg,#c9962e,#a8741a);
+    box-shadow:0 1px 4px rgba(168,116,26,.35); white-space:nowrap;
+  }
+  .item-row.member-only, .book-row.member-only{ border-color:#d9a94f }
+  /* 会员卡下方常驻的权益说明：不用往下翻就知道会员含哪几件专享 */
+  .member-perks{
+    margin:10px 0 0; font-size:13px; line-height:1.6; color:#7d5a26;
+    background:#fdf3da; border:1px solid #e6cf8f; border-radius:12px; padding:9px 12px;
+  }
+  .member-perks b{ color:#8a5f14 }
+  /* 非会员点专享品「兑换」时，跳回会员区后亮起的这句话 */
+  .member-gate-note{
+    margin:10px 0 0; font-size:13.5px; font-weight:700; line-height:1.55; color:#7d4d0d;
+    background:#fbeecb; border:1.5px solid #c9962e; border-radius:12px; padding:10px 12px;
+  }
+  /* 被点名时会员卡闪一圈金光，让人一眼找到 */
+  .shop-grid.member-flash .plan{ border-color:#c9962e; background:#fff8e8; box-shadow:0 0 0 2px rgba(201,150,46,.5) }
   /* settings */
   .set-row{
     display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line);
@@ -249,6 +278,61 @@
   }
   .timer-sub{ text-align:center; font-size:14px; color:var(--ink-soft); margin:0 }
   .hidden{ display:none !important }
+  /* 留念卡：暖纸色卡面，像图书馆的借阅卡——细框、虚线账行、圆章 */
+  .mem-card{
+    position:relative; margin-top:4px;
+    background:linear-gradient(165deg, #fffaf0 0%, #fdf2dc 100%);
+    border:1.5px solid #e0cb9c; border-radius:14px;
+    padding:9px;
+    box-shadow:0 8px 22px rgba(122,84,16,.14);
+  }
+  .mem-frame{ border:1px solid #e9dab2; border-radius:9px; padding:15px 16px 13px }
+  .mem-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px }
+  .mem-brand{ display:block; font-size:11.5px; font-weight:700; letter-spacing:.32em; color:#a5813f }
+  .mem-title{ margin:7px 0 0; font-size:21px; font-weight:800; letter-spacing:.1em; color:var(--ink); line-height:1.25 }
+  .mem-stamp{
+    flex:none; width:72px; height:72px; border-radius:50%;
+    border:2px solid rgba(198,94,36,.72); color:#bc5a22;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-size:11.5px; font-weight:700; line-height:1.3; text-align:center;
+    transform:rotate(-9deg); background:rgba(255,250,240,.5);
+  }
+  .mem-stamp b{ font-size:19px; font-weight:800; line-height:1.15 }
+  .mem-rows{ margin-top:10px }
+  .mem-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+    padding:7px 1px;
+    border-bottom:1px dashed #dfc99e; font-size:14px; line-height:1.5;
+  }
+  .mem-row:last-child{ border-bottom:none }
+  .mem-row span{ flex:none; color:var(--ink-soft); letter-spacing:.14em; font-size:13px }
+  .mem-row b{ font-weight:700; text-align:right }
+  /* 金边款：兑换了「金边留念卡」之后，每张卡自动换上的样子 */
+  .mem-card.gold{
+    border:2px solid #c9962e;
+    background:linear-gradient(165deg, #fffaf0 0%, #fbeecb 100%);
+    box-shadow:0 8px 26px rgba(201,150,46,.30);
+  }
+  .mem-card.gold .mem-frame{ border-color:#dcba63 }
+  .mem-card.gold .mem-brand{ color:#b8860b }
+  .mem-card.gold .mem-title{ color:#96700f }
+  .mem-card.gold .mem-title::before{ content:'◆'; font-size:12px; color:#c9962e; margin-right:8px; vertical-align:3px }
+  .mem-card.gold .mem-stamp{ border-color:rgba(201,150,46,.9); color:#96700f }
+  .mem-card.gold .mem-row{ border-bottom-color:#e3cb8d }
+  /* 留念册列表行 */
+  .album-row{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin-top:10px; cursor:pointer; color:var(--ink);
+  }
+  .album-row .at{ flex:1; min-width:0 }
+  .album-row .at b{ font-size:15px }
+  .album-row .at span{ display:block; font-size:13px; color:var(--ink-soft); margin-top:2px; line-height:1.45 }
+  .album-row.gold{ border-color:#d9b45c; background:#fffaf0 }
+  .album-row .chev{ flex:none; color:#c3ab7d; font-size:20px; line-height:1 }
+  /* 房间面板里的留念卡：让开右上角的「收起」钮，标题样式和大厅那张一致 */
+  .room-card .mem-card{ margin-top:34px }
+  .room-card .mem-title{ font-size:21px; text-align:left; padding:0 }
   /* knowledge */
   .know-card{
     margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 15px;
@@ -262,6 +346,11 @@
     opacity:0; pointer-events:none; transition:.2s; z-index:30; white-space:nowrap; max-width:92vw;
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .toast.actionable{ pointer-events:auto; white-space:normal; text-align:center; line-height:1.5 }
+  .toast .toast-act{
+    margin-left:10px; background:var(--accent); color:#fff7ec; border:none; border-radius:999px;
+    padding:5px 13px; font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
   .fx-star{
     position:fixed; top:-44px; z-index:29; pointer-events:none;
     color:var(--gold); text-shadow:0 2px 10px rgba(233,161,59,.55);
@@ -444,11 +533,30 @@
   .cover{ flex:none; width:40px; height:56px; border-radius:5px 8px 8px 5px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:17px; box-shadow:inset 4px 0 0 rgba(0,0,0,.14) }
   .book-row .bt{ flex:1; min-width:0 }
   .book-row .bt b{ font-size:15px }
-  .book-row .bt span{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.45 }
+  .book-row .bt .desc{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.45 }
   .book-row .ip{ font-weight:800; font-size:15px; white-space:nowrap }
   .book-row .buy-btn{ width:auto; margin-top:0; padding:0 16px; flex:none }
   .read-btn{ flex:none; min-height:40px; padding:0 15px; border:none; border-radius:999px; background:var(--green); color:#fff; font-size:14px; font-weight:700; cursor:pointer }
-  .reader-body p{ margin:0 0 12px; font-size:15.5px; line-height:1.85; color:var(--ink) }
+  .reader-body p{ margin:0 0 12px; font-size:15.5px; line-height:1.85; color:var(--ink); border-radius:8px; transition:background .45s ease, box-shadow .45s ease }
+  /* 续读时落到的那一段，短暂亮一下，让人一眼找到 */
+  .reader-body p.flash{ background:#fdf0d5; box-shadow:0 0 0 7px #fdf0d5 }
+  /* 阅读进度：书架行里的小标（读到哪 / 已读完），和阅读页顶部的续读提示条 */
+  .book-row .bt span.prog-chip{
+    display:inline-block; margin-top:6px; margin-right:6px; padding:2px 9px; border-radius:999px;
+    background:#e7efdd; color:#4d6b2f; font-size:12px; font-weight:700; line-height:1.5;
+  }
+  .book-row .bt span.prog-chip.done{ background:#fdf3da; color:#8a5f14 }
+  .resume-bar{
+    display:flex; align-items:center; gap:10px; margin-top:12px;
+    background:#fdf3da; border:1px solid #e6cf8f; border-radius:12px; padding:9px 12px;
+    font-size:13.5px; font-weight:700; color:#7d5a26; line-height:1.5;
+  }
+  .resume-bar span{ flex:1; min-width:0 }
+  .resume-bar button{
+    flex:none; min-height:34px; padding:0 13px; border-radius:999px;
+    border:1.5px solid #c9962e; background:#fff; color:#8a5f14;
+    font-size:13px; font-weight:700; cursor:pointer;
+  }
   .swatch{ flex:none; width:34px; height:34px; border-radius:999px; border:2px solid #fff; box-shadow:0 0 0 1.5px var(--line) }
   @media (prefers-reduced-motion: reduce){
     .sheet,.scrim,.toast,.tap-tip,.bar > div,#labels,#sceneFade{transition:none}
@@ -491,6 +599,22 @@
        in JS), so the three rows of names stop swallowing each other */
     .tag.room-name{ font-size:13.5px; padding:7px 11px }
     .tag.room-name.mine, .tag.room-name.friend{ font-size:15px; padding:8px 13px }
+    /* the panel column starts right under the menu button, exactly
+       where the 竖屏 toggle sits in portrait — move the toggle to the
+       bottom-left corner of the scene so the panel can never cover it */
+    .rot-btn{ top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); right:auto; left:14px }
+    /* the short landscape height starves the panel: tighten its
+       rhythm so the whole card — including the primary buttons —
+       fits without scrolling the column */
+    .room-panel{ gap:8px }
+    .room-card{ padding:10px 12px 9px; border-radius:16px }
+    .room-card h3{ font-size:15px }
+    .room-card p{ font-size:12.5px; line-height:1.5; margin-top:4px }
+    .room-chips{ margin-top:6px }
+    .room-chips .chip{ min-height:40px }
+    .room-tools .tool-btn{ min-height:40px }
+    .room-actions .btn-primary, .room-actions .btn-dark, .room-actions .btn-ghost{ min-height:44px }
+    .btn-study{ min-height:48px; font-size:16px }
   }
   /* ---------- in-page 横屏 button + self-rotation ----------
      Some phones / in-app browsers keep the viewport portrait no matter
@@ -554,6 +678,19 @@
   body.rot90 .hall-hint{ top:calc(8px + env(safe-area-inset-top)) }
   body.rot90 .tag.room-name{ font-size:13.5px; padding:7px 11px }
   body.rot90 .tag.room-name.mine, body.rot90 .tag.room-name.friend{ font-size:15px; padding:8px 13px }
+  /* same two fixes as the landscape media block above: the 竖屏
+     toggle moves to the bottom-left so the panel column never covers
+     it, and the panel tightens so everything fits the short height */
+  body.rot90 .rot-btn{ top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); right:auto; left:14px }
+  body.rot90 .room-panel{ gap:8px }
+  body.rot90 .room-card{ padding:10px 12px 9px; border-radius:16px }
+  body.rot90 .room-card h3{ font-size:15px }
+  body.rot90 .room-card p{ font-size:12.5px; line-height:1.5; margin-top:4px }
+  body.rot90 .room-chips{ margin-top:6px }
+  body.rot90 .room-chips .chip{ min-height:40px }
+  body.rot90 .room-tools .tool-btn{ min-height:40px }
+  body.rot90 .room-actions .btn-primary, body.rot90 .room-actions .btn-dark, body.rot90 .room-actions .btn-ghost{ min-height:44px }
+  body.rot90 .btn-study{ min-height:48px; font-size:16px }
 </style>
 </head>
 <body class="layer-public in-public">
@@ -574,9 +711,10 @@
 <button class="back-hall-btn" id="backToHallBtn" type="button">← 回自习室</button>
 
 <button class="corner-btn" id="menuBtn" type="button" aria-label="打开菜单">
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <path d="M10 4v12M4 10h12" stroke="#2b2118" stroke-width="2.4" stroke-linecap="round"/>
+  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="#fff7ec" stroke-width="2.2" stroke-linecap="round"/>
   </svg>
+  <span>菜单</span>
 </button>
 
 <button class="rot-btn" id="rotBtn" type="button" aria-pressed="false" aria-label="切换横屏显示">
@@ -647,11 +785,18 @@
     <span style="color:var(--ink-soft)">进馆时系统随机送你的书斋雅号，顶在你小人头上。雅号只存在这台设备的浏览器里，换设备会重新分配。</span>
   </div>
   <div class="menu-list">
+    <div class="label" style="margin-top:16px">我的空间</div>
     <button class="menu-row" type="button" id="mineMenuRow">
       <span class="mdot" style="background:#5b84a8" aria-hidden="true"></span>
       <span class="mt"><b>我的房间</b><span>你的专属房间，换装、布置空间、增添书籍都在里面</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </button>
+    <button class="menu-row" type="button" id="albumMenuRow">
+      <span class="mdot" style="background:#c9962e" aria-hidden="true"></span>
+      <span class="mt"><b>留念册</b><span>坐满一轮的留念卡都收在这里，点一张能重新打开看</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+    <div class="label">一起养馆</div>
     <button class="menu-row" type="button" data-open="growthSheet">
       <span class="mdot" style="background:var(--gold)" aria-hidden="true"></span>
       <span class="mt"><b>成长</b><span>这间馆的升级路线图，每级解锁什么都写好了</span></span>
@@ -667,6 +812,7 @@
       <span class="mt"><b>邀约</b><span>约朋友今晚一起坐，文案自动写好</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </button>
+    <div class="label">偏好</div>
     <button class="menu-row" type="button" data-open="settingsSheet">
       <span class="mdot" style="background:#8a6a4a" aria-hidden="true"></span>
       <span class="mt"><b>设置</b><span>雨声、画面动效</span></span>
@@ -674,7 +820,28 @@
     </button>
   </div>
   <div class="sheet-actions">
-    <button class="btn-ghost" data-close type="button" style="flex:1">回到图书馆</button>
+    <button class="btn-ghost" data-close type="button" style="flex:1">回图书馆</button>
+  </div>
+</section>
+
+<!-- 留念册 -->
+<section class="sheet" id="albumSheet" aria-hidden="true" aria-label="留念册">
+  <div class="grab" aria-hidden="true"></div>
+  <h2>留念册</h2>
+  <p class="sub">每坐满一轮，就有一张留念卡收进这里，按日期排着。点一张，重新打开看大卡。留念册只存在这台设备的浏览器里。</p>
+  <div id="albumList"></div>
+  <p class="sub" id="albumEmpty" style="margin-top:14px">还没有留念卡。去坐满一轮，第一张卡就会收进这里。</p>
+  <div class="sheet-actions">
+    <button class="btn-ghost" data-close type="button" style="flex:1">回图书馆</button>
+  </div>
+</section>
+
+<!-- 留念卡大卡（从留念册点开） -->
+<section class="sheet" id="cardSheet" aria-hidden="true" aria-label="留念卡">
+  <div class="grab" aria-hidden="true"></div>
+  <div id="albumCardWrap"></div>
+  <div class="sheet-actions">
+    <button class="btn-ghost" data-close type="button" style="flex:1">合上卡</button>
   </div>
 </section>
 
@@ -682,7 +849,7 @@
 <section class="sheet" id="growthSheet" aria-hidden="true" aria-label="成长">
   <div class="grab" aria-hidden="true"></div>
   <h2>一起把这间馆养大</h2>
-  <p class="sub">坐下专注就能攒成长值。坐得越久，馆里添的东西越多，糯米也跟着长大。</p>
+  <p class="sub">成长值只有两个来源：坐满一轮、邀朋友成功。攒下的成长值只能在商店里兑换东西，不能买、不能折现、不能转给别人。馆里添的东西越多，糯米也跟着长大。</p>
   <div class="growth-line">
     <strong id="growthTitle">Lv.1 小小书房</strong><br>
     <span id="growthText" style="color:var(--ink-soft)">成长值 0 · 离下一级还差 30</span>
@@ -698,11 +865,12 @@
 <!-- 商店 -->
 <section class="sheet" id="shopSheet" aria-hidden="true" aria-label="商店">
   <div class="grab" aria-hidden="true"></div>
-  <h2>商店<span class="price-tag">示例价</span></h2>
-  <p class="sub">会员能解锁全部主题和装饰。下面是示例价格，正式定价你说了算。</p>
+  <h2>商店</h2>
+  <p class="sub">东西只分两种：标成长值的，点「兑换」就拿到手；会员标 ¥，点「开通」。成长值靠坐满一轮和邀朋友攒，只能兑换，不能买、不能折现。带金色「会员专享」标的，只有会员能兑换，价格还是原来的成长值价。</p>
 
-  <div class="label">会员</div>
-  <div class="shop-grid">
+  <div class="label" id="shopMemberLabel">会员</div>
+  <p class="member-gate-note hidden" id="memberGateNote">这是会员专享，开通会员后就能兑换。</p>
+  <div class="shop-grid" id="shopPlans">
     <div class="plan">
       <div class="pn">月卡</div>
       <div class="pp">¥18<small>/月</small></div>
@@ -722,74 +890,21 @@
       <button class="buy-btn" type="button">开通</button>
     </div>
   </div>
+  <p class="member-perks"><b>会员权益含专享兑换：</b>星空投影、月光台灯、藏青大衣、《故宫的门道》——这 4 件带「会员专享」金标，只有会员能用成长值兑换，价格和原来一样。</p>
 
   <div class="label">给馆里添点东西</div>
-  <div class="item-row">
-    <div class="it"><b>月光台灯</b><span>夜里坐下时，桌上多一盏暖光</span></div>
-    <div class="ip">¥12</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="item-row">
-    <div class="it"><b>糯米的小鱼干</b><span>喂给馆长，它会更爱蹭你</span></div>
-    <div class="ip">¥6</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="item-row">
-    <div class="it"><b>金边留念卡</b><span>每次坐完的留念卡换成金边款</span></div>
-    <div class="ip">¥6</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="item-row">
-    <div class="it"><b>窗边花架</b><span>窗边多一架花，春天一直都在</span></div>
-    <div class="ip">¥20</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="item-row">
-    <div class="it"><b>星空投影</b><span>闭馆前抬头，能看到满天星星</span></div>
-    <div class="ip">¥30</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
+  <p class="sub" style="margin-top:2px">成长值余额：<strong class="xpBalance">0</strong>。下面的道具、衣服和书都只标成长值，点一次「兑换」就拿到手，不用再确认。</p>
+  <div id="shopDecorList"></div>
+  <div id="shopExtraList"></div>
 
-  <div class="label">给书架添新书</div>
-  <div class="book-row">
-    <span class="cover" style="background:#a85d7a" aria-hidden="true">山</span>
-    <div class="bt"><b>山外山：江南园林散步</b><span>跟着一位老园丁，走完苏州九座园林的清晨。</span></div>
-    <div class="ip">¥16</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="book-row">
-    <span class="cover" style="background:#7a9a5a" aria-hidden="true">信</span>
-    <div class="bt"><b>字里行间：中国人的书信</b><span>从家书抵万金，到最后一封手写的信。</span></div>
-    <div class="ip">¥19</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="book-row">
-    <span class="cover" style="background:#bf6236" aria-hidden="true">味</span>
-    <div class="bt"><b>一城一味：老城小吃图鉴</b><span>二十四座老城，一百二十种趁热吃的小吃。</span></div>
-    <div class="ip">¥22</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="book-row">
-    <span class="cover" style="background:#9a4a3a" aria-hidden="true">宫</span>
-    <div class="bt"><b>故宫的门道：老建筑里的小讲究</b><span>门钉几排、屋脊几只小兽，老建筑的规矩，一次讲清。</span></div>
-    <div class="ip">¥24</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="book-row">
-    <span class="cover" style="background:#5f7d5a" aria-hidden="true">节</span>
-    <div class="bt"><b>二十四节气手账</b><span>每个节气一页：吃什么、看什么、做什么，跟着天时过日子。</span></div>
-    <div class="ip">¥18</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
-  <div class="book-row">
-    <span class="cover" style="background:#4a6a8a" aria-hidden="true">家</span>
-    <div class="bt"><b>汉字里的家</b><span>从「家」字的屋顶到「安」字的女，汉字里藏着中国人的安顿。</span></div>
-    <div class="ip">¥21</div>
-    <button class="buy-btn" type="button">购买</button>
-  </div>
+  <div class="label">给自己添件衣服</div>
+  <div id="shopSkinList"></div>
+
+  <div class="label" id="shopBooksLabel">给书架添新书</div>
+  <div id="shopBookList"></div>
 
   <div class="sheet-actions">
-    <button class="btn-ghost" data-close type="button" style="flex:1">先逛逛，回到图书馆</button>
+    <button class="btn-ghost" data-close type="button" style="flex:1">先逛逛，回图书馆</button>
   </div>
 </section>
 
@@ -819,7 +934,7 @@
 <section class="sheet" id="skinSheet" aria-hidden="true" aria-label="换装">
   <div class="grab" aria-hidden="true"></div>
   <h2>换装</h2>
-  <p class="sub">刚来的时候大家都穿统一款。这几套是免费皮肤，随时换，点一下就穿上。</p>
+  <p class="sub">前面 4 套免费，随时换，点一下就穿上；后面 3 套进阶款在商店里用成长值兑换，点条目上的「去商店兑换」就直接跳到商店里那一件，兑完回来随时穿。成长值余额：<strong class="xpBalance">0</strong></p>
   <div id="skinList"></div>
   <div class="sheet-actions">
     <button class="btn-ghost" data-close type="button" style="flex:1">完成</button>
@@ -830,7 +945,7 @@
 <section class="sheet" id="decorSheet" aria-hidden="true" aria-label="布置空间">
   <div class="grab" aria-hidden="true"></div>
   <h2>布置空间</h2>
-  <p class="sub">这几件是起始道具，点「摆出来」就放进你的房间，点「收起来」就拿走。以后还能在商店添更多。</p>
+  <p class="sub">免费的 4 件随时摆；其余在商店里用成长值兑换，点条目上的「去商店兑换」就直接跳到商店里那一件，兑完回来摆，一直是你的。成长值余额：<strong class="xpBalance">0</strong>。点「摆出来」就放进你的房间，点「收起来」就拿走。打开这页时，房间里亮起的橙圈就是每件道具能摆的位置；先按住按钮别松手，它要去的位置会亮得更明显。</p>
   <div id="decorList"></div>
   <div class="note">布置会存在这台设备的浏览器里，换设备、或者清掉浏览器数据就没了。正式版会存到云端，换手机打开，还是你布置的样子。</div>
   <div class="sheet-actions">
@@ -865,11 +980,10 @@
     </div>
   </div>
   <div id="focusDone" class="hidden">
-    <h2 style="text-align:center">这一轮坐满了</h2>
-    <p class="timer-sub" id="doneText" style="margin-top:10px">成长值 +25，这间馆又长大了一点。</p>
+    <div id="doneCardWrap"></div>
     <div class="sheet-actions">
       <button class="btn-primary" id="focusAgainBtn" type="button">再坐一轮</button>
-      <button class="btn-ghost" data-close type="button">回到图书馆</button>
+      <button class="btn-ghost" data-close type="button">回图书馆</button>
     </div>
   </div>
 </section>
@@ -878,7 +992,7 @@
 <section class="sheet" id="booksSheet" aria-hidden="true" aria-label="书架">
   <div class="grab" aria-hidden="true"></div>
   <h2>书架</h2>
-  <p class="sub">架上放了六本公版经典：有全本、选录，也有选段，书名后都标着。点开就能读，慢慢往下翻。读完想添新的，去商店看看。</p>
+  <p class="sub">架上放了六本公版经典：有全本、选录，也有选段，书名后都标着。点开就能读，慢慢往下翻。在商店用成长值兑换的书，会出现在下面的「我兑换的书」里，点开就能读。</p>
   <div class="label" style="margin-top:14px">今日涨知识</div>
   <div class="know-card" style="margin-top:8px">
     <h3 id="knowTitle"></h3>
@@ -887,33 +1001,37 @@
   <div class="label">免费读 · 公版经典</div>
   <div class="book-row">
     <span class="cover" style="background:#d96c33" aria-hidden="true">诗</span>
-    <div class="bt"><b>唐诗三百首（选录）</b><span>唐 · 李白、杜甫、王维等。通行本约三百一十首，此处收录二百五十七首，每首完整，原文照录。</span></div>
+    <div class="bt"><b>唐诗三百首（选录）</b><span class="desc">唐 · 李白、杜甫、王维等。通行本约三百一十首，此处收录二百五十七首，每首完整，原文照录。</span></div>
     <button class="read-btn" type="button" data-book="tangshi">阅读</button>
   </div>
   <div class="book-row">
     <span class="cover" style="background:#6fa07a" aria-hidden="true">论</span>
-    <div class="bt"><b>论语（全本）</b><span>先秦 · 孔子与弟子言行录。二十篇全文，原文照录。</span></div>
+    <div class="bt"><b>论语（全本）</b><span class="desc">先秦 · 孔子与弟子言行录。二十篇全文，原文照录。</span></div>
     <button class="read-btn" type="button" data-book="lunyu">阅读</button>
   </div>
   <div class="book-row">
     <span class="cover" style="background:#a03a3a" aria-hidden="true">梦</span>
-    <div class="bt"><b>红楼梦（选段）</b><span>清 · 曹雪芹。开篇诗与第一回选段，原文照录。</span></div>
+    <div class="bt"><b>红楼梦（选段）</b><span class="desc">清 · 曹雪芹。开篇诗与第一回选段，原文照录。</span></div>
     <button class="read-btn" type="button" data-book="honglou">阅读</button>
   </div>
   <div class="book-row">
     <span class="cover" style="background:#4a7a9a" aria-hidden="true">斋</span>
-    <div class="bt"><b>聊斋志异（选段）</b><span>清 · 蒲松龄。《聂小倩》开篇与选段，原文照录。</span></div>
+    <div class="bt"><b>聊斋志异（选段）</b><span class="desc">清 · 蒲松龄。《聂小倩》开篇与选段，原文照录。</span></div>
     <button class="read-btn" type="button" data-book="liaozhai">阅读</button>
   </div>
   <div class="book-row">
     <span class="cover" style="background:#687a8a" aria-hidden="true">词</span>
-    <div class="bt"><b>人间词话（选录）</b><span>近代 · 王国维。全书六十四则，此处选录三十五则核心篇目，原文照录。</span></div>
+    <div class="bt"><b>人间词话（选录）</b><span class="desc">近代 · 王国维。全书六十四则，此处选录三十五则核心篇目，原文照录。</span></div>
     <button class="read-btn" type="button" data-book="renjian">阅读</button>
   </div>
   <div class="book-row">
     <span class="cover" style="background:#b7793f" aria-hidden="true">史</span>
-    <div class="bt"><b>史记（选段）</b><span>汉 · 司马迁。《伯夷列传》《项羽本纪》选段，原文照录。</span></div>
+    <div class="bt"><b>史记（选段）</b><span class="desc">汉 · 司马迁。《伯夷列传》《项羽本纪》选段，原文照录。</span></div>
     <button class="read-btn" type="button" data-book="shiji">阅读</button>
+  </div>
+  <div id="myBooksWrap" class="hidden">
+    <div class="label">我兑换的书</div>
+    <div id="myBooksList"></div>
   </div>
   <div class="sheet-actions">
     <button class="btn-dark" type="button" data-open="shopSheet">去商店添新书</button>
@@ -926,6 +1044,10 @@
   <div class="grab" aria-hidden="true"></div>
   <h2 id="readerTitle">唐诗三百首（选录）</h2>
   <p class="sub" id="readerSub">公版经典 · 免费读</p>
+  <div class="resume-bar hidden" id="resumeBar">
+    <span id="resumeText">上次读到这里</span>
+    <button id="restartBtn" type="button">从头读</button>
+  </div>
   <div class="reader-body" id="readerBody" style="margin-top:14px"></div>
   <div class="sheet-actions">
     <button class="btn-ghost" data-close type="button" style="flex:1">合上书</button>
@@ -972,8 +1094,7 @@
     </div>
     <div class="room-card hidden" id="roomDoneCard">
       <button class="collapse-btn" type="button" data-collapse="focusRoomUI" aria-label="收起底部面板">收起 ▾</button>
-      <h3>这一轮坐满了 🎉</h3>
-      <p id="roomDoneText">成长值 +25，这间馆又长大了一点。</p>
+      <div id="roomDoneCardWrap"></div>
       <div class="room-actions" style="margin-top:12px">
         <button class="btn-primary" id="roomAgainBtn" type="button">再坐一轮</button>
         <button class="btn-ghost" id="roomDoneBackBtn" type="button">回图书馆</button>
@@ -1092,15 +1213,42 @@
   var toastTimer = null;
   function showToast(msg){
     toast.textContent = msg;
+    toast.classList.remove('actionable');
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+  /* 带一个可点按钮的提示：商店里兑换成功后，用它把人送回房间去用 */
+  function showActionToast(msg, label, fn){
+    toast.textContent = msg;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'toast-act'; b.textContent = label;
+    b.addEventListener('click', function(){
+      toast.classList.remove('show'); toast.classList.remove('actionable');
+      fn();
+    });
+    toast.appendChild(b);
+    toast.classList.add('actionable');
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); toast.classList.remove('actionable'); }, 4500);
   }
 
   /* ---------- sheets manager ---------- */
   var scrim = document.getElementById('scrim');
   var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet'));
+  /* 布置模式 state, read by the 3D code below: while the 布置空间
+     sheet is open, my room shows a glowing marker on every decor
+     spot. decorFocusKey is the item whose list row is being pressed /
+     hovered / focused (its spot pulses stronger); decorFlashKey is
+     the item just placed (its spot pulses once so the eye finds it). */
+  var decorModeOn = false;
+  var decorFocusKey = null;
+  var decorFlashKey = null;
+  var decorFlashFrames = 0;
   function openSheet(id){
+    // 离开阅读页去别的面板之前，先把这本书的进度存一次
+    if(id !== 'readerSheet' && typeof saveProgressNow === 'function') saveProgressNow();
     sheets.forEach(function(sh){
       var on = sh.id === id;
       sh.classList.toggle('open', on);
@@ -1108,12 +1256,18 @@
     });
     scrim.classList.add('open');
     document.body.classList.add('sheet-open');
+    decorModeOn = (id === 'decorSheet');
+    if(!decorModeOn) decorFocusKey = null;
     hideTip();
   }
   function closeSheets(){
+    // 合上书的时候也存一次进度（saveProgressNow 是后面定义的函数声明，会提升）
+    if(typeof saveProgressNow === 'function') saveProgressNow();
     sheets.forEach(function(sh){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); });
     scrim.classList.remove('open');
     document.body.classList.remove('sheet-open');
+    decorModeOn = false;
+    decorFocusKey = null;
   }
   scrim.addEventListener('click', closeSheets);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheets(); });
@@ -1139,11 +1293,24 @@
   function setSelfRot(on){
     window.__ROT90 = on;
     document.body.classList.toggle('rot90', on);
+    if(on) sizeRotBody();
+    else { document.body.style.width = ''; document.body.style.height = ''; }
     rotBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     rotBtnText.textContent = on ? '竖屏' : '横屏';
     // let the 3D script re-measure with the swapped viewport
     window.dispatchEvent(new Event('resize'));
     setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80);
+  }
+  // the rotated body must be EXACTLY the viewport with its axes
+  // swapped. The CSS uses dvh/dvw, but some in-app browsers resolve
+  // those units loosely (or not at all), which leaves the rotated
+  // page a size off from the screen — content squeezed into a band
+  // or shifted partly off-screen. Pin the size in pixels from the
+  // real viewport instead, and re-pin it whenever the viewport moves.
+  function sizeRotBody(){
+    if(!document.body.classList.contains('rot90')) return;
+    document.body.style.width = window.innerHeight + 'px';
+    document.body.style.height = window.innerWidth + 'px';
   }
   function tryNativeLandscape(done){
     var root = document.documentElement;
@@ -1181,11 +1348,26 @@
       showToast('已切成横屏显示，把手机横过来拿');
     });
   });
-  window.addEventListener('resize', function(){
+  function dropSelfRotIfRealLandscape(){
     // the viewport really turned landscape: self-rotation is no longer
     // needed (and would double-rotate the page), so hand control back
     if(window.__ROT90 && window.innerWidth > window.innerHeight) setSelfRot(false);
+  }
+  window.addEventListener('resize', function(){
+    dropSelfRotIfRealLandscape();
+    sizeRotBody();
   });
+  // some in-app browsers rotate without a usable resize event, or
+  // report the new size late: re-check on orientationchange, shortly
+  // after it, and on a slow heartbeat while self-rotation is on — a
+  // page still self-rotated inside a truly landscape viewport is
+  // exactly the double rotation that squeezes everything sideways
+  window.addEventListener('orientationchange', function(){
+    dropSelfRotIfRealLandscape();
+    setTimeout(function(){ dropSelfRotIfRealLandscape(); sizeRotBody(); }, 250);
+    setTimeout(function(){ dropSelfRotIfRealLandscape(); sizeRotBody(); }, 700);
+  });
+  setInterval(function(){ if(window.__ROT90){ dropSelfRotIfRealLandscape(); sizeRotBody(); } }, 1000);
 
   /* ---------- tap tip ---------- */
   var tapTip = document.getElementById('tapTip');
@@ -1277,7 +1459,7 @@
   var know = KNOW[dayIdx % KNOW.length];
   document.getElementById('knowTitle').textContent = know.t;
   document.getElementById('knowBody').textContent = know.b;
-  function openKnowledge(){ openSheet('booksSheet'); }
+  function openKnowledge(){ renderMyBooks(); openSheet('booksSheet'); }
 
   /* ---------- growth ---------- */
   var LEVELS = [
@@ -1289,6 +1471,8 @@
     { lv:6, name:'星空阅览室', need:360, unlock:'屋顶能看星星了——两个人一起养大的馆' }
   ];
   var xp = 0;
+  try{ var savedXP = parseInt(window.localStorage.getItem('srtg-xp-v1') || '0', 10); if(savedXP > 0) xp = savedXP; }catch(e){}
+  function saveXP(){ try{ window.localStorage.setItem('srtg-xp-v1', String(xp)); }catch(e){} }
   function levelFor(v){
     var cur = LEVELS[0], next = null;
     for(var i = 0; i < LEVELS.length; i++){
@@ -1313,6 +1497,7 @@
       if(x) x.textContent = text;
       if(b) b.style.width = pct + '%';
     });
+    document.querySelectorAll('.xpBalance').forEach(function(el){ el.textContent = xp; });
     var list = document.getElementById('levelList');
     list.innerHTML = '';
     LEVELS.forEach(function(L){
@@ -1349,6 +1534,7 @@
   function addXP(n){
     var before = levelFor(xp).cur.lv;
     xp += n;
+    saveXP();
     renderGrowth();
     var after = levelFor(xp).cur.lv;
     if(after > before){
@@ -1360,7 +1546,23 @@
   /* ---------- shop ---------- */
   document.getElementById('shopSheet').addEventListener('click', function(e){
     var btn = e.target.closest('.buy-btn'); if(!btn) return;
+    if(btn.getAttribute('data-owned')) return;
+    var xid = btn.getAttribute('data-exchange');
+    if(xid){
+      var cat = SHOP_CATALOG[xid];
+      if(cat) tryExchange(xid, cat.xp, cat.name);
+      return;
+    }
     showToast('体验版暂未开通支付，先逛逛就好');
+  });
+  /* from the bookshelf's 「去商店添新书」, land on the shop's books
+     section instead of the top of the sheet */
+  var shopBooksBtn = document.querySelector('#booksSheet [data-open="shopSheet"]');
+  if(shopBooksBtn) shopBooksBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var l = document.getElementById('shopBooksLabel');
+      if(l) l.scrollIntoView({ block:'start' });
+    }, 480);
   });
 
   /* ---------- settings: rain sound (WebAudio noise) + motion ---------- */
@@ -1601,6 +1803,123 @@
     focus.intId = setInterval(tick, 500);
     setTimeout(closeSheets, 650);
   }
+  /* ---------- 留念卡：坐满一轮才有，卡面记着在哪、坐了多久、和谁
+     一起；兑换过「金边留念卡」的人，卡自动换成金边款。每张卡都
+     存进本机留念册（localStorage，和雅号、成长值同一套存法） ---- */
+  var CARDS_KEY = 'srtg-cards-v1';
+  function loadCards(){
+    try{
+      var a = JSON.parse(window.localStorage.getItem(CARDS_KEY) || '[]');
+      return Object.prototype.toString.call(a) === '[object Array]' ? a : [];
+    }catch(e){ return []; }
+  }
+  function saveCardRecord(rec){
+    try{
+      var a = loadCards();
+      a.unshift(rec);
+      window.localStorage.setItem(CARDS_KEY, JSON.stringify(a));
+    }catch(e){ /* 存不了也没关系，这一张照样看得到 */ }
+  }
+  function fmtCardDate(d){
+    return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+  }
+  function durText(mins){
+    return mins === 1 ? '1 分钟 · 先试试' : mins + ' 分钟';
+  }
+  /* 自习室里陪坐的那位演示客人没有单独的名字牌，雅号就从大厅
+     客人的雅号池里按房间号固定取一个，和厅里是同一批人 */
+  function roomCompanionAlias(num){
+    var pool = PUB_DEMO_ALIASES.filter(function(a){ return a !== myAlias; });
+    if(!pool.length) return '';
+    var idx = (parseInt(num, 10) || 0) % pool.length;
+    return pool[idx];
+  }
+  function cardContext(){
+    if(curLayer === 'mine'){
+      return { place:'我的房间', withText:'一个人，安安静静地坐' };
+    }
+    if(curLayer === 'world' || curLayer === 'room' || inRoom){
+      var num = curRoomNum;
+      var th = num ? ROOM_THEMES[num] : null;
+      var place = num ? (num + ' 室' + (th ? ' · ' + th.name : '')) : '专注房间';
+      var occ = num ? (ROOM_OCC[num] || 0) : 1;
+      var withText = '一个人，安安静静地坐';
+      if(occ >= 1){
+        var ca = num ? roomCompanionAlias(num) : '';
+        withText = ca ? ('和「' + ca + '」一起坐') : '和一位朋友一起坐';
+      }
+      return { place:place, withText:withText };
+    }
+    return { place:'公共大厅', withText:'今晚有 ' + pubDemoCount() + ' 个人陪你坐' };
+  }
+  function buildCardRecord(gained){
+    var ctx = cardContext();
+    return {
+      date: fmtCardDate(new Date()),
+      place: ctx.place,
+      withText: ctx.withText,
+      mins: focus.totalMin,
+      xp: gained,
+      alias: myAlias,
+      gold: !!mineState.owned['goldcard']
+    };
+  }
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function cardHTML(rec){
+    return '<div class="mem-card' + (rec.gold ? ' gold' : '') + '"><div class="mem-frame">' +
+      '<div class="mem-top"><div>' +
+      '<span class="mem-brand">私人图书馆 · 留念卡</span>' +
+      '<h3 class="mem-title">这一轮坐满了</h3>' +
+      '</div>' +
+      '<div class="mem-stamp" aria-hidden="true"><span>成长值</span><b>+' + rec.xp + '</b></div>' +
+      '</div>' +
+      '<div class="mem-rows">' +
+      '<div class="mem-row"><span>日期</span><b>' + escHtml(rec.date) + '</b></div>' +
+      '<div class="mem-row"><span>座位</span><b>' + escHtml(rec.place) + '</b></div>' +
+      '<div class="mem-row"><span>时长</span><b>' + escHtml(durText(rec.mins)) + '</b></div>' +
+      '<div class="mem-row"><span>同伴</span><b>' + escHtml(rec.withText) + '</b></div>' +
+      '<div class="mem-row"><span>雅号</span><b>' + escHtml(rec.alias) + '</b></div>' +
+      '</div>' +
+      '</div></div>';
+  }
+  function renderDoneCards(rec){
+    var html = cardHTML(rec);
+    var a = document.getElementById('doneCardWrap');
+    if(a) a.innerHTML = html;
+    var b = document.getElementById('roomDoneCardWrap');
+    if(b) b.innerHTML = html;
+  }
+  /* ---------- 留念册：菜单里打开，按日期列出存过的卡 ---------- */
+  function renderAlbum(){
+    var list = document.getElementById('albumList');
+    var empty = document.getElementById('albumEmpty');
+    if(!list) return;
+    var cards = loadCards();
+    list.innerHTML = '';
+    if(empty) empty.style.display = cards.length ? 'none' : '';
+    cards.forEach(function(rec, i){
+      var row = document.createElement('button');
+      row.className = 'album-row' + (rec.gold ? ' gold' : '');
+      row.type = 'button';
+      row.innerHTML = '<span class="at"><b></b><span></span></span><span class="chev" aria-hidden="true">›</span>';
+      row.querySelector('b').textContent = rec.date;
+      row.querySelector('.at span').textContent = rec.place + ' · 坐了 ' + durText(rec.mins) + ' · 成长值 +' + rec.xp;
+      row.addEventListener('click', function(){
+        var wrap = document.getElementById('albumCardWrap');
+        if(wrap) wrap.innerHTML = cardHTML(rec);
+        openSheet('cardSheet');
+      });
+      list.appendChild(row);
+    });
+  }
+  var albumMenuRow = document.getElementById('albumMenuRow');
+  if(albumMenuRow) albumMenuRow.addEventListener('click', function(){
+    renderAlbum();
+    openSheet('albumSheet');
+  });
+
   function finishFocus(completed){
     clearInterval(focus.intId);
     focus.running = false; focus.paused = false;
@@ -1612,8 +1931,10 @@
       focusRoomUI.classList.remove('collapsed');
       var pubUIEl = document.getElementById('publicUI');
       if(pubUIEl) pubUIEl.classList.remove('collapsed');
-      document.getElementById('doneText').textContent = '坐满了 ' + focus.totalMin + ' 分钟，成长值 +' + gained + '。这间馆又长大了一点。';
-      document.getElementById('roomDoneText').textContent = '坐满了 ' + focus.totalMin + ' 分钟，成长值 +' + gained + '。点「回图书馆」回到大厅看看。';
+      /* 坐满了才出留念卡、才存进留念册；提前结束走下面那条，不出卡 */
+      var cardRec = buildCardRecord(gained);
+      saveCardRecord(cardRec);
+      renderDoneCards(cardRec);
       showFocusPanel('done');
       showRoomPanel('done');
       roomTimerSub.textContent = '坐满啦，辛苦了';
@@ -1811,21 +2132,37 @@
     { id:'plain',  name:'统一款 · 墨绿', desc:'刚来的时候，大家都穿这一套', top:0x7fb08a, hair:0x3a2a20, bun:true },
     { id:'sunset', name:'晚霞橘', desc:'暖暖的橘色，像傍晚的光', top:0xe67e4a, hair:0x1f1812, bun:false },
     { id:'lake',   name:'湖水蓝', desc:'安安静静的蓝色', top:0x5a8ab0, hair:0x4a3220, bun:true },
-    { id:'cream',  name:'奶油黄', desc:'软乎乎的奶黄色', top:0xe9c46a, hair:0x2a1c12, bun:false }
+    { id:'cream',  name:'奶油黄', desc:'软乎乎的奶黄色', top:0xe9c46a, hair:0x2a1c12, bun:false },
+    { id:'sweater', name:'墨绿毛衣', desc:'软乎乎的深绿毛衣，坐久了也不冷', top:0x4a6b4f, hair:0x2a1c12, bun:true, xp:60, price:18 },
+    { id:'coat',   name:'藏青大衣', desc:'利落的藏青大衣，像要去赴一场约', top:0x2e4055, hair:0x1f1812, bun:false, xp:80, price:24, memberOnly:true },
+    { id:'knit',   name:'米白针织＋围巾', desc:'米白针织衫，配一条焦糖色围巾', top:0xf0e6d2, hair:0x4a3220, bun:true, xp:70, price:20, scarf:0xc96f4a }
   ];
+  /* one decor list for the whole room: the first four are free, the
+     rest unlock with 成长值 (xp) — the shop sells exactly this list,
+     so what you exchange there is what you place here */
   var DECOR_ITEMS = [
     { id:'plant', name:'窗边绿植', desc:'一盆绿油油的叶子，房间一下就有了生气' },
-    { id:'lamp',  name:'暖光台灯', desc:'摆在桌角，夜里坐下时多一团暖光' },
+    { id:'lamp',  name:'暖光台灯', desc:'摆在书架旁的边几上，夜里坐下时多一团暖光' },
     { id:'rug',   name:'圆形地毯', desc:'铺在桌子下面，踩上去软软的' },
-    { id:'art',   name:'墙上挂画', desc:'一幅小小的山水，抬头就能看见' }
+    { id:'art',   name:'墙上挂画', desc:'一幅小小的山水，抬头就能看见' },
+    { id:'candle', name:'香薰蜡烛', desc:'边几上一支小蜡烛，淡淡的暖光', xp:20, price:6 },
+    { id:'tea',   name:'茶具一套', desc:'桌上一套小茶具，壶里总温着茶', xp:30, price:9 },
+    { id:'stack', name:'一摞书＋小书架', desc:'书架旁再添一座小书架，书越攒越多', xp:40, price:12 },
+    { id:'moonlamp', name:'月光台灯', desc:'桌上一团月光，夜里坐下时亮着', xp:40, price:12, memberOnly:true },
+    { id:'clock', name:'墙面挂钟', desc:'墙上挂只钟，抬头就知道几点了', xp:50, price:15 },
+    { id:'curtain', name:'窗帘', desc:'给窗户添两幅帘子，傍晚的光柔和下来', xp:60, price:18 },
+    { id:'flower', name:'窗边花架', desc:'窗边多一架花，春天一直都在', xp:70, price:20 },
+    { id:'sofa',  name:'单人小沙发', desc:'墙边一把小沙发，坐累了窝一会儿', xp:100, price:30 },
+    { id:'stars', name:'星空投影', desc:'小投影仪把星星打在天花板上，闭馆前抬头能看到', xp:100, price:30, memberOnly:true }
   ];
   var MINE_KEY = 'srtg-mine-v1';
-  var mineState = { skin:'plain', decor:{ plant:false, lamp:false, rug:false, art:false } };
+  var mineState = { skin:'plain', owned:{}, decor:{ plant:false, lamp:false, rug:false, art:false, candle:false, tea:false, stack:false, moonlamp:false, clock:false, curtain:false, flower:false, sofa:false, stars:false } };
   try{
     var savedMine = JSON.parse(window.localStorage.getItem(MINE_KEY) || 'null');
     if(savedMine){
       if(typeof savedMine.skin === 'string') mineState.skin = savedMine.skin;
       if(savedMine.decor) Object.keys(mineState.decor).forEach(function(k){ mineState.decor[k] = !!savedMine.decor[k]; });
+      if(savedMine.owned) Object.keys(savedMine.owned).forEach(function(k){ mineState.owned[k] = !!savedMine.owned[k]; });
     }
   }catch(e){ /* 存不了也没关系，布置在本次打开里照样有效 */ }
   function saveMine(){ try{ window.localStorage.setItem(MINE_KEY, JSON.stringify(mineState)); }catch(e){} }
@@ -1840,12 +2177,282 @@
     p.armRMesh.material.color.setHex(sk.top);
     p.hairCap.material.color.setHex(sk.hair);
     if(p.bun) p.bun.visible = !!sk.bun;
+    if(p.scarfGroup){
+      p.scarfGroup.visible = !!sk.scarf;
+      if(sk.scarf) p.scarfMat.color.setHex(sk.scarf);
+    }
+  }
+  function decorUnlocked(id){
+    var it = null;
+    DECOR_ITEMS.forEach(function(d){ if(d.id === id) it = d; });
+    return !it || !it.xp || !!mineState.owned[id];
   }
   function applyDecorVisual(){
     Object.keys(mineDecorMeshes).forEach(function(k){
-      mineDecorMeshes[k].visible = !!mineState.decor[k];
+      mineDecorMeshes[k].visible = !!mineState.decor[k] && decorUnlocked(k);
     });
   }
+  /* ---------- 成长值兑换：商店、布置、换装共用同一条线 ---------- */
+  var SHOP_CATALOG = {};
+  DECOR_ITEMS.forEach(function(d){ if(d.xp) SHOP_CATALOG[d.id] = { name:d.name, xp:d.xp, price:d.price, kind:'decor', memberOnly:!!d.memberOnly }; });
+  SKINS.forEach(function(s){ if(s.xp) SHOP_CATALOG[s.id] = { name:s.name, xp:s.xp, price:s.price, kind:'skin', memberOnly:!!s.memberOnly }; });
+  /* 糯米的小鱼干、金边留念卡：和道具、衣服、书一样，都是只标成长值、
+     点一次「兑换」就拿到手的兑换品，说明文字保持原样 */
+  var EXTRA_ITEMS = [
+    { id:'fish', name:'糯米的小鱼干', desc:'喂给馆长，它会更爱蹭你', xp:20 },
+    { id:'goldcard', name:'金边留念卡', desc:'每次坐完的留念卡换成金边款', xp:20 }
+  ];
+  EXTRA_ITEMS.forEach(function(x){ SHOP_CATALOG[x.id] = { name:x.name, xp:x.xp, kind:'extra' }; });
+  /* 商店里能添的新书：全部归入兑换品，只标成长值。兑换后上「我的
+     房间」的书架，在「增添书籍」里点开读（和免费书同一套阅读），
+     拥有状态跟其它兑换品一样存在 mineState.owned 里、存本机 */
+  var SHOP_BOOKS = [
+    { id:'book-shan', mark:'山', color:'#a85d7a', title:'山外山：江南园林散步', xp:50,
+      desc:'跟着一位老园丁，走完苏州九座园林的清晨。',
+      sub:'馆里兑换的书 · 已上你的书架',
+      paras:[
+        '苏州的园林，要赶清晨去。天刚亮，园丁先开园门，扫落叶的声音比鸟叫还早。拙政园的水面上浮着一层薄雾，荷叶还没醒，锦鲤在桥洞下面慢慢摆尾。老园丁说，园子不是造给人看的，是造给人「待」的——待得住，才看得见。',
+        '留园的长廊拐了七个弯，每拐一次，眼前的景就换一幅：先是湖石，再是修竹，最后是一整面平静的水。这叫步移景异。造园的人把一生的耐心都用在这些弯上了，他知道客人走得慢，才看得细。',
+        '狮子林的假山像一座小迷宫，乾隆皇帝当年在里面转了两个时辰才出来，还题了「真趣」两个字。老园丁说，山不在高，绕得住人就行。读书也一样，一本好书，就是一座绕得住人的假山。',
+        '九座园林走完，天也亮透了。老园丁在门房泡了一壶碧螺春，说：园子是古人留给后人的慢，你们年轻人啊，也要给自己留一座。哪怕只是一张书桌、一盏灯、一架书。'
+      ] },
+    { id:'book-xin', mark:'信', color:'#7a9a5a', title:'字里行间：中国人的书信', xp:55,
+      desc:'从家书抵万金，到最后一封手写的信。',
+      sub:'馆里兑换的书 · 已上你的书架',
+      paras:[
+        '杜甫写「家书抵万金」的时候，长安正在打仗。一封信要走三个月，翻秦岭、过栈道，送信的人换了四拨。信到了，纸都磨毛了边，可就是这几个字，让一个离家的人在异乡的夜里坐得住。',
+        '古人写信讲究：抬头要空一格，提到对方的名字要另起一行，叫「抬头」，是把敬意留出空白。信尾不说「再见」，说「顺颂时祺」「秋安」，把四季都问候到了，才算一封信写圆满。',
+        '后来有了电报，按字收费，于是惜字如金：「母病速归」四个字，就是一家人最慌张的时刻。再后来是电话、是短信、是随时能发的消息。信消失了，可那种「把话想好了再说」的郑重，也跟着淡了。',
+        '这本书收了许多普通人的信：父亲写给上大学的女儿的，丈夫写给下乡妻子的，老同学五十年后重逢写的第一封。都不长，字迹有的工整有的潦草，可每一封，都是一个人把心掏出来、叠好、装进信封的样子。'
+      ] },
+    { id:'book-wei', mark:'味', color:'#bf6236', title:'一城一味：老城小吃图鉴', xp:65,
+      desc:'二十四座老城，一百二十种趁热吃的小吃。',
+      sub:'馆里兑换的书 · 已上你的书架',
+      paras:[
+        '西安的清晨是从一碗羊肉泡馍开始的。馍要自己掰，掰得越碎，汤汁裹得越匀。老吃家说，掰馍这半个钟头不是等吃，是把心先坐下来——急脾气的人，吃不了这碗馍。',
+        '苏州人吃面，讲究「过桥」：面从大锅里挑出来，先在温水里一焯，去掉碱气，再进碗。汤要清，面要滑，浇头随季节走：春天是三虾，秋天是秃黄油。一碗面里，藏着一座城的日历。',
+        '长沙的夜市十一点才真正醒。臭豆腐在油锅里鼓起来，戳个洞，灌一勺辣椒蒜汁，站在路边吃得满头汗。摊主说，他的摊子摆了三十年，吃客从穿开裆裤到抱孙子，一代一代，没断过。',
+        '这本书走完二十四座老城，最后发现：小吃从来不只是吃。它是一个人离开家以后，最先想起的东西；也是回到家以后，第一件要去确认的东西——还在，就好。'
+      ] },
+    { id:'book-gong', mark:'宫', color:'#9a4a3a', title:'故宫的门道：老建筑里的小讲究', xp:70, memberOnly:true,
+      desc:'门钉几排、屋脊几只小兽，老建筑的规矩，一次讲清。',
+      sub:'馆里兑换的书 · 已上你的书架',
+      paras:[
+        '故宫的大门上，门钉是九排九列，八十一颗。九是阳数之极，只有皇帝的门才配得上。亲王的门钉立刻降成七排七列，往下五排、两排，一颗颗数下去，就是一部写在门上的等级秩序。推门之前，先读懂门。',
+        '太和殿的屋脊上，蹲着十只小兽，是全紫禁城独一份。仙人骑凤打头，后面龙、凤、狮子、天马、海马一字排开。小兽不只是装饰：脊瓦的接缝怕漏雨，钉子钉下去，再用小兽把钉帽盖住——讲究和实用，原本就是一回事。',
+        '三大殿建在一座三层的汉白玉台基上，台基边缘探出许多龙头，那是排水口。下大雨的时候，一千多个龙头一起吐水，叫「千龙吐水」。六百年前的工匠，把一场雨也设计成了景致。',
+        '老建筑的规矩，说到底是把日子过得有章法：门有门的数，路有路的序，连影壁上的一块砖雕，都在提醒进门的人——慢一点，正一点。这本书把这些门道一条条讲给你听，下次再走进老院子，你就是半个内行了。'
+      ] },
+    { id:'book-jie', mark:'节', color:'#5f7d5a', title:'二十四节气手账', xp:55,
+      desc:'每个节气一页：吃什么、看什么、做什么，跟着天时过日子。',
+      sub:'馆里兑换的书 · 已上你的书架',
+      paras:[
+        '立春那天，老辈人要吃一口春饼卷合菜，叫「咬春」。咬的不是饼，是把一冬天的沉闷咬开一个口子。这一页手账提醒你：去看看柳树梢，绿意总是先从最细的枝条开始。',
+        '清明前后，茶山上最忙。明前茶贵如金，采茶的人天不亮就上山，指尖翻飞，一天采下几万个芽头。这一页写着：泡一杯新茶，不加糖，不配点心，先闻香，再看汤色，把春天喝完整。',
+        '大暑是一年里最热的十五天，也是万物长得最疯的时候。老话说「大暑无酷热，五谷多不结」——热，庄稼才肯灌浆。这一页劝你别总躲着夏天：出一身透汗，喝一碗温热的绿豆汤，傍晚去河边走走。',
+        '冬至大如年。北方吃饺子，南方吃汤圆，天南海北，都在这一天把「团圆」吃进肚子里。这一页留了空白，给你记下今年冬至和谁一起过——手账的意义，就是把天时过成自己的日子。'
+      ] },
+    { id:'book-jia', mark:'家', color:'#4a6a8a', title:'汉字里的家', xp:60,
+      desc:'从「家」字的屋顶到「安」字的女，汉字里藏着中国人的安顿。',
+      sub:'馆里兑换的书 · 已上你的书架',
+      paras:[
+        '「家」字，上面是屋顶，下面是一头猪。在农耕的年月里，屋檐下有粮、有牲口，人就安定了。甲骨文里的「家」，屋顶画得又高又大——三千年前的中国人，对家的想象和我们今天没有两样：一个能遮风挡雨的地方。',
+        '「安」字，屋顶下坐着一位女子，家里就安了。古人造这个字的时候，把「安顿」看得很具体：不是金银满箱，是有人在灯下等你，是推开门，饭是热的，话是暖的。',
+        '「归」字，繁体写作「歸」，右边是一把扫帚。旧时女子出嫁叫「于归」，妇人回娘家，兄弟拿着扫帚在门口迎——扫去一路风尘，人就到家了。一个字里，藏着中国人迎亲人进门的全部温柔。',
+        '这本书挑了三十个和「家」有关的字，一个字一个故事。读完你会发现：汉字不只是符号，它是中国人几千年安顿生活的备忘录。每个字，都是一间小小的、亮着灯的屋子。'
+      ] }
+  ];
+  SHOP_BOOKS.forEach(function(b){ SHOP_CATALOG[b.id] = { name:b.title, xp:b.xp, kind:'book', memberOnly:!!b.memberOnly }; });
+  /* ---------- 会员专享：4 件带金标的兑换品 ----------
+     星空投影、月光台灯（道具）、藏青大衣（衣服）、《故宫的门道》（书）。
+     规则只有一条：会员按原来的成长值价兑换，不打折；非会员点「兑换」
+     不兑换，直接回到商店顶部的会员区、高亮会员卡，配一句话说明。
+     体验版没有「已是会员」的状态（支付未开通，开通仍是原来的诚实
+     提示），所以这 4 件在体验版里就是展示＋标记，非会员兑不了，
+     不留后门。之前已经兑换到手的（旧存档）不受影响，照常拥有。 */
+  function isMemberOnly(id){ var c = SHOP_CATALOG[id]; return !!(c && c.memberOnly); }
+  function addMemberBadge(titleEl){
+    if(!titleEl || !titleEl.parentNode) return;
+    var badge = document.createElement('span');
+    badge.className = 'member-badge';
+    badge.textContent = '会员专享';
+    if(titleEl.nextSibling) titleEl.parentNode.insertBefore(badge, titleEl.nextSibling);
+    else titleEl.parentNode.appendChild(badge);
+  }
+  var memberFlashTimer = null;
+  function gateMemberItem(){
+    var note = document.getElementById('memberGateNote');
+    if(note) note.classList.remove('hidden');
+    var grid = document.getElementById('shopPlans');
+    if(grid){
+      grid.classList.add('member-flash');
+      clearTimeout(memberFlashTimer);
+      memberFlashTimer = setTimeout(function(){ grid.classList.remove('member-flash'); }, 3000);
+    }
+    var label = document.getElementById('shopMemberLabel');
+    if(label) setTimeout(function(){ try{ label.scrollIntoView({ block:'start' }); }catch(e){} }, 60);
+  }
+  function tryExchange(id, cost, name){
+    if(mineState.owned[id]) return true;
+    if(isMemberOnly(id)){ gateMemberItem(); return false; }
+    if(xp < cost){
+      showToast('成长值还差 ' + (cost - xp) + ' 才能兑换「' + name + '」，去坐满一轮就能攒到啦');
+      return false;
+    }
+    xp -= cost; saveXP(); renderGrowth();
+    mineState.owned[id] = true; saveMine();
+    renderShop(); renderDecorList(); renderSkinList(); renderMyBooks();
+    // 兑换只在商店里发生；成功后提示里带一个回程按钮，点一下就回
+    // 房间把刚兑换的这件摆出来 / 穿上，不用自己再找路
+    var cat = SHOP_CATALOG[id];
+    if(cat && cat.kind === 'decor'){
+      showActionToast('兑换成功！「' + name + '」已经是你的了', '去布置 →', function(){ goUseItem('decor', id); });
+    } else if(cat && cat.kind === 'skin'){
+      showActionToast('兑换成功！「' + name + '」已经是你的了', '去换装 →', function(){ goUseItem('skin', id); });
+    } else if(cat && cat.kind === 'book'){
+      showActionToast('兑换成功！「' + name + '」已经上你的书架了', '去读 →', function(){
+        renderMyBooks();
+        openSheet('booksSheet');
+        setTimeout(function(){ locateRow(document.getElementById('myBooksList'), id); }, 350);
+      });
+    } else {
+      showToast('兑换成功！「' + name + '」已经是你的了');
+    }
+    return true;
+  }
+  /* ---------- 商店 ↔ 我的房间：两边互相直达 ----------
+     和商店、布置、换装共用同一份 mineState / xp，没有第二份状态。
+     goUseItem：商店兑换成功后，提示里的「去布置 → / 去换装 →」把人
+     送回房间对应的面板，并定位到刚兑换的那件；
+     openShopAt：换装 / 布置面板里点未解锁条目的「去商店兑换 →」，
+     打开同一个商店面板，落到那件东西所在的位置（和买书从书架跳
+     商店是同一种走法）。 */
+  var locateTimer = null;
+  function locateRow(listEl, id){
+    if(!listEl || !id) return;
+    var row = listEl.querySelector('[data-item-id="' + id + '"]');
+    if(!row) return;
+    setTimeout(function(){ try{ row.scrollIntoView({ block:'center' }); }catch(e){} }, 80);
+    row.classList.add('locate');
+    clearTimeout(locateTimer);
+    locateTimer = setTimeout(function(){ row.classList.remove('locate'); }, 2800);
+  }
+  function goUseItem(kind, id){
+    var sheetId = kind === 'decor' ? 'decorSheet' : 'skinSheet';
+    function arrive(){
+      if(kind === 'decor'){
+        renderDecorList();
+        openSheet(sheetId);
+        decorFocusKey = id; // 房间里这件道具的位置也跟着亮起来
+        setTimeout(function(){ if(decorFocusKey === id) decorFocusKey = null; }, 2800);
+      } else {
+        renderSkinList();
+        openSheet(sheetId);
+      }
+      locateRow(document.getElementById(kind === 'decor' ? 'decorList' : 'skinList'), id);
+    }
+    if(curLayer === 'mine'){ arrive(); return; }
+    enterMineRoom();
+    setTimeout(arrive, 520);
+  }
+  function openShopAt(kind, id){
+    renderShop();
+    openSheet('shopSheet');
+    var listEl = document.getElementById(kind === 'decor' ? 'shopDecorList' : 'shopSkinList');
+    setTimeout(function(){ locateRow(listEl, id); }, 350);
+  }
+  function renderShop(){
+    function fill(el, items, kind){
+      if(!el) return;
+      el.innerHTML = '';
+      items.forEach(function(it){
+        var owned = !!mineState.owned[it.id];
+        var row = document.createElement('div');
+        row.className = 'item-row';
+        row.setAttribute('data-item-id', it.id);
+        row.innerHTML = (kind === 'skin' ? '<span class="swatch"></span>' : '') +
+          '<div class="it"><b></b><span class="desc"></span></div><div class="ip"></div>' +
+          (owned ? '<button class="buy-btn" type="button" style="opacity:.55" data-owned="1">已拥有</button>'
+                 : '<button class="buy-btn" type="button">兑换</button>');
+        if(kind === 'skin') row.querySelector('.swatch').style.background = hexCss(it.top);
+        row.querySelector('b').textContent = it.name;
+        if(it.memberOnly){ row.classList.add('member-only'); addMemberBadge(row.querySelector('b')); }
+        row.querySelector('.desc').textContent = it.desc + (kind === 'decor'
+          ? ' 兑换后可在「我的房间—布置空间」里摆出来。'
+          : kind === 'skin' ? ' 兑换后在「我的房间—换装」里随时穿。' : '');
+        row.querySelector('.ip').textContent = it.xp + ' 成长值';
+        var btn = row.querySelector('.buy-btn');
+        if(owned){
+          btn.addEventListener('click', function(){
+            showToast(kind === 'decor' ? '已经兑换过啦，去「我的房间—布置空间」里摆出来吧'
+              : kind === 'skin' ? '已经兑换过啦，去「我的房间—换装」里穿上吧'
+              : '已经兑换过啦');
+          });
+        } else {
+          btn.setAttribute('data-exchange', it.id);
+        }
+        el.appendChild(row);
+      });
+    }
+    fill(document.getElementById('shopDecorList'), DECOR_ITEMS.filter(function(d){ return !!d.xp; }), 'decor');
+    fill(document.getElementById('shopExtraList'), EXTRA_ITEMS, 'extra');
+    fill(document.getElementById('shopSkinList'), SKINS.filter(function(s){ return !!s.xp; }), 'skin');
+    renderShopBooks();
+  }
+  /* 商店里的书：只标成长值、一个「兑换」钮，点一次就上书架 */
+  function renderShopBooks(){
+    var el = document.getElementById('shopBookList');
+    if(!el) return;
+    el.innerHTML = '';
+    SHOP_BOOKS.forEach(function(b){
+      var owned = !!mineState.owned[b.id];
+      var row = document.createElement('div');
+      row.className = 'book-row';
+      row.setAttribute('data-item-id', b.id);
+      row.innerHTML = '<span class="cover" aria-hidden="true"></span><div class="bt"><b></b><span class="desc"></span></div><div class="ip"></div>' +
+        (owned ? '<button class="buy-btn" type="button" style="opacity:.55" data-owned="1">已拥有</button>'
+               : '<button class="buy-btn" type="button">兑换</button>');
+      var cover = row.querySelector('.cover');
+      cover.style.background = b.color;
+      cover.textContent = b.mark;
+      row.querySelector('b').textContent = b.title;
+      if(b.memberOnly){ row.classList.add('member-only'); addMemberBadge(row.querySelector('b')); }
+      row.querySelector('.desc').textContent = b.desc + ' 兑换后上「我的房间」的书架，在「增添书籍」里点开读。';
+      row.querySelector('.ip').textContent = b.xp + ' 成长值';
+      var btn = row.querySelector('.buy-btn');
+      if(owned){
+        btn.addEventListener('click', function(){ showToast('已经在你的书架上啦，去「我的房间—增添书籍」里读吧'); });
+      } else {
+        btn.setAttribute('data-exchange', b.id);
+      }
+      el.appendChild(row);
+    });
+  }
+  /* 「增添书籍」里的「我兑换的书」：和免费书同一套阅读，点开就读 */
+  function renderMyBooks(){
+    var wrap = document.getElementById('myBooksWrap');
+    var list = document.getElementById('myBooksList');
+    if(!wrap || !list) return;
+    var owned = SHOP_BOOKS.filter(function(b){ return !!mineState.owned[b.id]; });
+    wrap.classList.toggle('hidden', owned.length === 0);
+    list.innerHTML = '';
+    owned.forEach(function(b){
+      var row = document.createElement('div');
+      row.className = 'book-row';
+      row.setAttribute('data-item-id', b.id);
+      row.innerHTML = '<span class="cover" aria-hidden="true"></span><div class="bt"><b></b><span class="desc"></span></div><button class="read-btn" type="button">阅读</button>';
+      var cover = row.querySelector('.cover');
+      cover.style.background = b.color;
+      cover.textContent = b.mark;
+      row.querySelector('b').textContent = b.title;
+      if(b.memberOnly){ row.classList.add('member-only'); addMemberBadge(row.querySelector('b')); }
+      row.querySelector('.desc').textContent = b.desc;
+      row.querySelector('.read-btn').addEventListener('click', function(){ openReader(b.id); });
+      list.appendChild(row);
+    });
+    if(typeof refreshProgressLabels === 'function') refreshProgressLabels();
+  }
+  renderShop();
   function renderSkinList(){
     var list = document.getElementById('skinList');
     list.innerHTML = '';
@@ -1853,15 +2460,20 @@
       var wearing = mineState.skin === sk.id;
       var row = document.createElement('div');
       row.className = 'item-row';
-      row.innerHTML = '<span class="swatch"></span><div class="it"><b></b><span></span></div><button class="buy-btn" type="button"></button>';
+      row.setAttribute('data-item-id', sk.id);
+      row.innerHTML = '<span class="swatch"></span><div class="it"><b></b><span class="desc"></span></div><button class="buy-btn" type="button"></button>';
       row.querySelector('.swatch').style.background = hexCss(sk.top);
       row.querySelector('b').textContent = sk.name;
-      row.querySelector('.it span').textContent = sk.desc;
+      if(sk.memberOnly){ row.classList.add('member-only'); addMemberBadge(row.querySelector('b')); }
+      row.querySelector('.desc').textContent = sk.desc + (sk.xp ? ' · ' + sk.xp + ' 成长值' : '');
       var btn = row.querySelector('.buy-btn');
-      btn.textContent = wearing ? '穿着中' : '穿上';
+      var locked = !!sk.xp && !mineState.owned[sk.id];
+      btn.textContent = wearing ? '穿着中' : (locked ? '去商店兑换 →' : '穿上');
       if(wearing) btn.style.opacity = '.5';
       btn.addEventListener('click', function(){
         if(mineState.skin === sk.id) return;
+        // 兑换只在商店里做：面板里点未解锁的衣服，直接跳到商店里这一件
+        if(locked){ openShopAt('skin', sk.id); return; }
         mineState.skin = sk.id;
         saveMine(); applySkinVisual(); renderSkinList();
         showToast('换上了「' + sk.name + '」');
@@ -1874,15 +2486,32 @@
     list.innerHTML = '';
     DECOR_ITEMS.forEach(function(it){
       var placed = !!mineState.decor[it.id];
+      var locked = !!it.xp && !mineState.owned[it.id];
       var row = document.createElement('div');
       row.className = 'item-row';
-      row.innerHTML = '<div class="it"><b></b><span></span></div><button class="buy-btn" type="button"></button>';
+      row.setAttribute('data-item-id', it.id);
+      row.innerHTML = '<div class="it"><b></b><span class="desc"></span></div><button class="buy-btn" type="button"></button>';
       row.querySelector('b').textContent = it.name;
-      row.querySelector('.it span').textContent = it.desc;
+      if(it.memberOnly){ row.classList.add('member-only'); addMemberBadge(row.querySelector('b')); }
+      row.querySelector('.desc').textContent = it.desc + (it.xp ? ' · ' + it.xp + ' 成长值' : ' · 免费');
       var btn = row.querySelector('.buy-btn');
-      btn.textContent = placed ? '收起来' : '摆出来';
+      btn.textContent = locked ? '去商店兑换 →' : (placed ? '收起来' : '摆出来');
+      // pressing / hovering / focusing a row spotlights that item's
+      // spot in the room, so "where will this go?" answers itself
+      btn.addEventListener('pointerdown', function(){ decorFocusKey = it.id; });
+      btn.addEventListener('mouseenter', function(){ decorFocusKey = it.id; });
+      btn.addEventListener('focus', function(){ decorFocusKey = it.id; });
+      function clearDecorFocus(){ if(decorFocusKey === it.id) decorFocusKey = null; }
+      btn.addEventListener('pointerup', clearDecorFocus);
+      btn.addEventListener('pointercancel', clearDecorFocus);
+      btn.addEventListener('mouseleave', clearDecorFocus);
+      btn.addEventListener('blur', clearDecorFocus);
       btn.addEventListener('click', function(){
+        decorFocusKey = null;
+        // 兑换只在商店里做：面板里点未解锁的道具，直接跳到商店里这一件
+        if(locked){ openShopAt('decor', it.id); return; }
         mineState.decor[it.id] = !mineState.decor[it.id];
+        if(mineState.decor[it.id]){ decorFlashKey = it.id; decorFlashFrames = 90; }
         saveMine(); applyDecorVisual(); renderDecorList();
         showToast(mineState.decor[it.id] ? '「' + it.name + '」摆好了' : '「' + it.name + '」收起来了');
       });
@@ -2225,8 +2854,13 @@
       '《项羽本纪》：项籍少时，学书不成，去学剑，又不成。项梁怒之。籍曰：「书足以记名姓而已。剑一人敌，不足学，学万人敌。」于是项梁乃教籍兵法，籍大喜，略知其意，又不肯竟学。'
     ]}
   };
+  /* 商店兑换的书并入同一套阅读：openReader 按 id 查 BOOKS */
+  SHOP_BOOKS.forEach(function(b){ BOOKS[b.id] = { title:b.title, sub:b.sub, paras:b.paras }; });
   function openReader(id){
     var b = BOOKS[id]; if(!b) return;
+    // 换一本书之前，先把上一本的进度存好（同一阅读器，各存各的）
+    if(readerBookId && readerBookId !== id) saveProgressNow();
+    readerBookId = id;
     document.getElementById('readerTitle').textContent = b.title;
     document.getElementById('readerSub').textContent = b.sub || '公版经典 · 免费读';
     var body = document.getElementById('readerBody');
@@ -2237,10 +2871,178 @@
       body.appendChild(el);
     });
     openSheet('readerSheet');
+    // 有存下的进度就直接落到上次那一段，并亮出「上次读到这里」
+    var sheetEl = document.getElementById('readerSheet');
+    var pr = getProgress(id);
+    hideResumeBar();
+    if(pr && !pr.d && pr.p > 0 && pr.p < b.paras.length){
+      sheetEl.scrollTop = 0;
+      jumpToPara(pr.p);
+      showResumeBar('上次读到这里 · ' + chapterOf(b, pr.p));
+    } else {
+      sheetEl.scrollTop = 0;
+    }
   }
   document.querySelectorAll('[data-book]').forEach(function(btn){
     btn.addEventListener('click', function(){ openReader(btn.getAttribute('data-book')); });
   });
+
+  /* 当前打开的这本书（阅读进度按它记） */
+  var readerBookId = null;
+  /* 章节名：段落开头「……：」之前的那截就是篇名/篇章名（唐诗的
+     诗题、论语的篇名都是这个格式）；没有这种开头的书，按段数记 */
+  function chapterOf(book, idx){
+    var t = (book && book.paras[idx]) || '';
+    var m = t.match(/^([^：:]{1,24})[：:]/);
+    if(m && t.length > m[1].length + 8) return m[1];
+    return '第 ' + (idx + 1) + ' 段';
+  }
+  /* 现在读到哪一段：视口上沿往下一点，最先完整露头的那段 */
+  function currentParaIndex(){
+    var sheet = document.getElementById('readerSheet');
+    var body = document.getElementById('readerBody');
+    var ps = body.children;
+    if(!ps.length) return -1;
+    var line = sheet.getBoundingClientRect().top + 150;
+    var idx = 0;
+    for(var i = 0; i < ps.length; i++){
+      if(ps[i].getBoundingClientRect().top <= line) idx = i;
+      else break;
+    }
+    return idx;
+  }
+  function jumpToPara(idx){
+    var sheet = document.getElementById('readerSheet');
+    var p = document.getElementById('readerBody').children[idx];
+    if(!p) return;
+    setTimeout(function(){
+      sheet.scrollTop = Math.max(0, p.offsetTop - 28);
+      p.classList.remove('flash');
+      void p.offsetWidth;
+      p.classList.add('flash');
+      setTimeout(function(){ p.classList.remove('flash'); }, 2000);
+    }, 90);
+  }
+  /* ---------- 阅读进度：不用点任何按钮，读到哪儿自动记到哪儿 ----
+     每本书各存各的：读到第几段、读没读完。和雅号、留念册
+     一样只存本机 localStorage（srtg-progress-v1）。边读边存（滚动
+     时节流着存），合上书 / 切去别的面板时再存一次（见 openSheet、
+     closeSheets 里的钩子）；下次打开同一本书，直接落到上次那
+     一段，顶部亮一条「上次读到这里」，看一会儿或一翻页就消失，
+     条上有「从头读」可以回第一段。书架上每本书标出进度。 */
+  var PROGRESS_KEY = 'srtg-progress-v1';
+  function loadProgressMap(){
+    try{
+      var o = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) || '{}');
+      return (o && typeof o === 'object' && !Object.prototype.toString.call(o).match('Array')) ? o : {};
+    }catch(e){ return {}; }
+  }
+  function getProgress(id){
+    var pr = loadProgressMap()[id];
+    return (pr && typeof pr.p === 'number') ? pr : null;
+  }
+  function writeProgress(id, para, done){
+    try{
+      var map = loadProgressMap();
+      map[id] = { p: para, d: done ? 1 : 0, t: Date.now() };
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+    }catch(e){ /* 存不了就下次从头读，不打扰 */ }
+  }
+  /* 把当前正读的这本书存一次：位置取现成的 currentParaIndex；
+     滑到书末最后一段算读完 */
+  function saveProgressNow(){
+    var sheet = document.getElementById('readerSheet');
+    if(!sheet || !sheet.classList.contains('open')) return;
+    if(!readerBookId || !BOOKS[readerBookId]) return;
+    var idx = currentParaIndex();
+    if(idx < 0) return;
+    var total = BOOKS[readerBookId].paras.length;
+    var nearBottom = sheet.scrollTop + sheet.clientHeight >= sheet.scrollHeight - 80;
+    var done = nearBottom && idx >= total - 1;
+    // 读完的书重开后停在开头、还没往下读就合上，不把「已读完」冲掉；
+    // 真往下读了（idx 前进了）就照常改成在读
+    var prev = getProgress(readerBookId);
+    if(prev && prev.d && !done && idx <= 0){ refreshProgressLabels(); return; }
+    writeProgress(readerBookId, idx, done);
+    refreshProgressLabels();
+  }
+  /* 边读边存：滚动时最多每 400ms 存一次，停下来再补存一次 */
+  var progSaveAt = 0, progSaveTimer = null;
+  document.getElementById('readerSheet').addEventListener('scroll', function(){
+    // 续读提示条：自己翻起页来，就说明看到了，让它退场
+    if(resumeBarEl && !resumeBarEl.classList.contains('hidden') && Date.now() - resumeShownAt > 900){
+      hideResumeBar();
+    }
+    var now = Date.now();
+    if(now - progSaveAt >= 400){
+      progSaveAt = now;
+      saveProgressNow();
+    } else {
+      clearTimeout(progSaveTimer);
+      progSaveTimer = setTimeout(function(){ progSaveAt = Date.now(); saveProgressNow(); }, 450);
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) saveProgressNow();
+  });
+  /* 续读提示条：「上次读到这里」+「从头读」 */
+  var resumeBarEl = document.getElementById('resumeBar');
+  var resumeTextEl = document.getElementById('resumeText');
+  var resumeShownAt = 0, resumeHideTimer = null;
+  function showResumeBar(text){
+    if(!resumeBarEl) return;
+    resumeTextEl.textContent = text;
+    resumeBarEl.classList.remove('hidden');
+    resumeShownAt = Date.now();
+    clearTimeout(resumeHideTimer);
+    resumeHideTimer = setTimeout(hideResumeBar, 6000);
+  }
+  function hideResumeBar(){
+    if(resumeBarEl) resumeBarEl.classList.add('hidden');
+    clearTimeout(resumeHideTimer);
+  }
+  document.getElementById('restartBtn').addEventListener('click', function(){
+    if(!readerBookId) return;
+    writeProgress(readerBookId, 0, false);
+    refreshProgressLabels();
+    hideResumeBar();
+    document.getElementById('readerSheet').scrollTop = 0;
+    showToast('从头读啦');
+  });
+  /* 书架上的进度标：在读的写「读到 · 章节 · 约百分之几」，
+     读完的写「已读完」，没打开过的不标（和标签计数同一套走法，
+     免费书和兑换的书都覆盖） */
+  function progressLabel(id){
+    var pr = getProgress(id);
+    if(!pr) return '';
+    var b = BOOKS[id];
+    if(!b) return '';
+    if(pr.d) return '已读完';
+    if(!pr.p || pr.p <= 0) return '';
+    var pct = Math.min(99, Math.round(pr.p / b.paras.length * 100));
+    return '读到 · ' + chapterOf(b, pr.p) + ' · 约 ' + pct + '%';
+  }
+  function refreshProgressLabels(){
+    document.querySelectorAll('#booksSheet .book-row').forEach(function(row){
+      var rb = row.querySelector('[data-book]');
+      var id = rb ? rb.getAttribute('data-book') : row.getAttribute('data-item-id');
+      var label = id ? progressLabel(id) : '';
+      var chip = row.querySelector('.prog-chip');
+      if(label){
+        if(!chip){
+          chip = document.createElement('span');
+          chip.className = 'prog-chip';
+          row.querySelector('.bt').appendChild(chip);
+        }
+        chip.textContent = label;
+        chip.classList.toggle('done', label === '已读完');
+        chip.style.display = '';
+      } else if(chip){
+        chip.style.display = 'none';
+      }
+    });
+  }
+  refreshProgressLabels();
   function enterMineRoom(){
     if(curLayer === 'mine' || inRoom) return;
     closeSheets();
@@ -2258,7 +3060,7 @@
   }
   document.getElementById('mineSkinBtn').addEventListener('click', function(){ renderSkinList(); openSheet('skinSheet'); });
   document.getElementById('mineDecorBtn').addEventListener('click', function(){ renderDecorList(); openSheet('decorSheet'); });
-  document.getElementById('mineBooksBtn').addEventListener('click', function(){ openSheet('booksSheet'); });
+  document.getElementById('mineBooksBtn').addEventListener('click', function(){ renderMyBooks(); openSheet('booksSheet'); });
   document.getElementById('mineBackBtn').addEventListener('click', exitToHall);
   document.getElementById('mineMenuRow').addEventListener('click', enterMineRoom);
 
@@ -2280,7 +3082,14 @@
     if(!gl){ fallback.classList.add('show'); return; }
   }catch(e){ fallback.classList.add('show'); return; }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Performance: cap the render resolution at 1.5x — on a phone the
+  // GPU fills ~44% fewer pixels than the old 2x cap for a picture that
+  // reads the same at arm's length. If the frame rate still sags, the
+  // monitor in animate() steps this down (1.5 -> 1.25 -> 1.0).
+  var PERF_PR_TIERS = [1.5, 1.25, 1.0];
+  var perfPrTier = 0;
+  var perfFrames = 0, perfWindowMs = 0, perfLastStamp = performance.now(), perfCooldownUntil = 0, perfBootMs = performance.now();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, PERF_PR_TIERS[0]));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -2405,17 +3214,24 @@
   function mat(color, rough, metal){
     return new THREE.MeshStandardMaterial({ color:color, roughness: rough!=null?rough:0.75, metalness: metal!=null?metal:0 });
   }
+  // Performance: only pieces big enough to throw a readable shadow
+  // cast one (tables, chairs, people, room boxes). Small props —
+  // cups, book pages, plant leaves, lamp stems — still receive
+  // shadows but stay out of the shadow pass, which is most of the
+  // per-frame shadow cost on a phone GPU. The map stays 1024.
+  var SHADOW_MIN = 0.4;
   function box(w,h,d,color,x,y,z, rough){
     var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat(color, rough!=null?rough:0.8));
-    m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; return m;
+    m.position.set(x,y,z); m.castShadow = Math.max(w,h,d) >= SHADOW_MIN; m.receiveShadow=true; return m;
   }
   function cyl(rt,rb,h,color,x,y,z, seg){
     var m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h, seg||20), mat(color,0.65));
-    m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; return m;
+    m.position.set(x,y,z); m.castShadow = Math.max(rt*2, rb*2, h) >= SHADOW_MIN; m.receiveShadow=true; return m;
   }
   function sph(r,color,x,y,z, sx,sy,sz){
     var m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), mat(color,0.6));
-    m.position.set(x,y,z); if(sx) m.scale.set(sx,sy,sz); m.castShadow=true; m.receiveShadow=true; return m;
+    m.position.set(x,y,z); if(sx) m.scale.set(sx,sy,sz);
+    m.castShadow = (r*2*Math.max(sx||1, sy||1, sz||1)) >= SHADOW_MIN; m.receiveShadow=true; return m;
   }
 
   var world = new THREE.Group(); scene.add(world);
@@ -2493,7 +3309,7 @@
   lampGroup.add(cyl(0.09,0.11,0.04, 0x3a2e22, 0,0.02,0));
   lampGroup.add(cyl(0.018,0.018,0.34, 0x3a2e22, 0,0.2,0));
   var shade = new THREE.Mesh(new THREE.ConeGeometry(0.18,0.18,24,1,true), shadeMat);
-  shade.position.set(0,0.44,0); shade.castShadow=true; lampGroup.add(shade);
+  shade.position.set(0,0.44,0); shade.castShadow=false; lampGroup.add(shade);
   world.add(lampGroup);
 
   // Coffee cups — tappable; they sit on the current room's table and are
@@ -2566,6 +3382,7 @@
      get in; 1 = one person inside, you can take the other seat; 0 = empty.
      203 星空阁楼 and 206 日式榻榻米 are full, 204 森系花房 has one guest. */
   var ROOM_OCC = { '201':0, '202':0, '203':2, '204':1, '205':0, '206':2, '207':0, '208':0 };
+  var curRoomNum = '';   // 你现在进的是哪间自习室（留念卡上要写），进房时记下
   function regFurn(num, group, def){
     group.userData.tapType = 'table';
     group.visible = false;
@@ -2676,6 +3493,13 @@
     p.position.set(s[0], s[1], s[2]);
     p.rotation.y = s[3];
     p.userData.baseY = s[1];
+    // seated hip drop, relative to this room's floor: a seat def that
+    // sinks the whole figure (floor rooms) raises the in-group drop by
+    // the same amount, so the shoes land on that room's floor
+    var hipY = PERSON_SIT_HIP - s[1];
+    p.userData.legL.position.y = hipY;
+    p.userData.legR.position.y = hipY;
+    p.userData.pelvis.position.y = PERSON_SIT_PELVIS - s[1];
   }
   var seated = false;
   function applyFurniture(num){
@@ -2721,21 +3545,76 @@
   }
 
   // People — tappable; tap cycles wave / nod / heart
+  /* Pose heights for the leg chain. Standing: hip pivots at 0.54, so
+     thigh 0.27 + shin 0.25 puts the shoe sole exactly on the floor.
+     Seated: the hips and pelvis drop INSIDE the group to 0.39 / 0.34
+     (the torso stays where the tables expect it) and the thigh tilts
+     a little further down, which is exactly the drop the leg length
+     needs — seated shoe sole lands at y≈0.00 too. Rooms whose seat
+     definition already sinks the whole figure (tatami −0.3, sofa
+     +0.03…) get the same drop relative to their floor via
+     placePerson, so the feet land in every room. */
+  var PERSON_STAND_HIP = 0.54, PERSON_STAND_PELVIS = 0.52;
+  var PERSON_SIT_HIP = 0.39, PERSON_SIT_PELVIS = 0.34;
+  var PERSON_SIT_THIGH = -1.12, PERSON_SIT_KNEE = 1.12;
   function makePerson(opts){
     var g = new THREE.Group();
     g.userData.tapType = 'person';
     var skin = 0xffd9b3;
-    var legL = cyl(0.07,0.075,0.5, opts.pants, -0.13,0.28,0.18); legL.rotation.x = Math.PI/2.3; g.add(legL);
-    var legR = cyl(0.07,0.075,0.5, opts.pants, 0.13,0.28,0.18); legR.rotation.x = Math.PI/2.3; g.add(legR);
+    /* Legs are a real two-bone chain — hip pivot → thigh → knee pivot
+       → shin → shoe — centred under the torso, so standing, walking
+       and sitting all bend at the hip and knee instead of tilting one
+       loose bar around its middle. A soft pelvis piece in the pants
+       colour bridges torso and thighs, so the join never opens up or
+       clips in any pose. Segment counts stay low (14/12-sided pieces,
+       no textures) to protect the phone frame rate. The default pose
+       is seated — most people in the library are — and the two walkers
+       (hall + public hall) re-pose through their pose functions. */
+    var legMat = mat(opts.pants, 0.7);
+    var shoeMat = mat(0x4a3525, 0.55);
+    function lowSph(r, material, x, y, z, sx, sy, sz, wSeg, hSeg){
+      var m = new THREE.Mesh(new THREE.SphereGeometry(r, wSeg || 14, hSeg || 10), material);
+      m.position.set(x, y, z); if(sx) m.scale.set(sx, sy, sz);
+      m.receiveShadow = true; return m;
+    }
+    var pelvis = lowSph(0.155, legMat, 0, PERSON_SIT_PELVIS, 0, 1.18, 0.75, 0.98, 16, 12);
+    g.add(pelvis);
+    function makeLeg(side){
+      var hip = new THREE.Group(); hip.position.set(0.105 * side, PERSON_SIT_HIP, 0);
+      var thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.058, 0.27, 14), legMat);
+      thigh.position.set(0, -0.135, 0); thigh.receiveShadow = true; hip.add(thigh);
+      var knee = new THREE.Group(); knee.position.set(0, -0.27, 0);
+      knee.add(lowSph(0.06, legMat, 0, 0, 0));                            // knee cap hides the joint
+      var shin = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.042, 0.25, 14), legMat);
+      shin.position.set(0, -0.125, 0); shin.receiveShadow = true; knee.add(shin);
+      knee.add(lowSph(0.075, shoeMat, 0, -0.232, 0.03, 0.78, 0.5, 1.35, 12, 10));   // shoe, toe forward
+      hip.add(knee);
+      hip.rotation.x = PERSON_SIT_THIGH; knee.rotation.x = PERSON_SIT_KNEE;   // seated default (constants above): thigh sloping down-forward off the seat edge, shin hanging straight — shoe sole lands on the floor
+      g.add(hip);
+      return { hip: hip, knee: knee };
+    }
+    var legL = makeLeg(-1), legR = makeLeg(1);
     var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.215,0.34,6,18), mat(opts.top,0.78));
     torso.position.set(0,0.82,0); torso.castShadow=true; g.add(torso);
     // head with a simple friendly face
     var headGroup = new THREE.Group(); headGroup.position.set(0,1.16,0);
-    headGroup.add(sph(0.19, skin, 0,0.12,0));
-    var hairCap = sph(0.196, opts.hair, 0,0.185,-0.025, 1,0.8,1);
+    var headMesh = sph(0.19, skin, 0,0.12,0); headMesh.castShadow = true; headGroup.add(headMesh);
+    var hairCap = sph(0.198, opts.hair, 0,0.178,-0.03, 1.02,0.84,1.02); hairCap.castShadow = true;
     headGroup.add(hairCap);
     var bunMesh = null;
-    if(opts.bun){ bunMesh = sph(0.09, opts.hair, 0,0.33,-0.12); headGroup.add(bunMesh); }
+    if(opts.bun){ bunMesh = sph(0.085, opts.hair, 0,0.315,-0.115); headGroup.add(bunMesh); }
+    // a scarf at the neck (ring + a little hanging tail) — built for
+    // every person but kept hidden; applySkinVisual shows it, in the
+    // skin's colour, only for outfits that come with one
+    var scarfMat = mat(0xc96f4a, 0.9);
+    var scarfGroup = new THREE.Group();
+    var scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.148,0.052,10,22), scarfMat);
+    scarfRing.rotation.x = Math.PI/2 - 0.12; scarfRing.castShadow = false; scarfGroup.add(scarfRing);
+    var scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.1,0.17,0.03), scarfMat);
+    scarfTail.position.set(0.04,-0.13,0.16); scarfTail.rotation.x = 0.12; scarfTail.castShadow = false; scarfGroup.add(scarfTail);
+    scarfGroup.position.set(0,1.13,0.01);
+    scarfGroup.visible = false;
+    g.add(scarfGroup);
     var eyeMat = mat(0x33302a, 0.4);
     var eyeGeo = new THREE.SphereGeometry(0.02, 10, 8);
     var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.068,0.145,0.168); eyeL.scale.set(1,1.25,0.45); headGroup.add(eyeL);
@@ -2751,7 +3630,7 @@
     g.add(headGroup);
     // arms reaching forward to hold the book
     function makeArm(side){
-      var pivot = new THREE.Group(); pivot.position.set(0.26*side, 1.03, 0.02);
+      var pivot = new THREE.Group(); pivot.position.set(0.245*side, 1.03, 0.02);
       var mesh = cyl(0.055,0.048,0.46, opts.top, 0,-0.2,0.05); mesh.rotation.x = -0.6; pivot.add(mesh);
       pivot.userData.mesh = mesh;
       pivot.add(sph(0.058, skin, 0,-0.4,0.19));
@@ -2771,12 +3650,17 @@
     g.add(book);
     g.userData.armR = armR;
     g.userData.armL = armL;
+    g.userData.legL = legL.hip;
+    g.userData.legR = legR.hip;
+    g.userData.kneeL = legL.knee;
+    g.userData.kneeR = legR.knee;
+    g.userData.pelvis = pelvis;
     g.userData.headGroup = headGroup;
     g.userData.book = book;
     g.userData.mouth = mouth;
     g.userData.eyes = [eyeL, eyeR];
     g.userData.blushMat = blushMat;
-    g.userData.skinParts = { torso: torso, armLMesh: armL.userData.mesh, armRMesh: armR.userData.mesh, hairCap: hairCap, bun: bunMesh };
+    g.userData.skinParts = { torso: torso, armLMesh: armL.userData.mesh, armRMesh: armR.userData.mesh, hairCap: hairCap, bun: bunMesh, scarfGroup: scarfGroup, scarfMat: scarfMat };
     g.userData.lastVariant = -1;
     g.userData.seq = null;
     return g;
@@ -2889,7 +3773,7 @@
   mineBaseLamp.add(cyl(0.016,0.016,0.3, 0x3a2e22, 0,0.17,0));
   var mineBaseShadeMat = new THREE.MeshStandardMaterial({ color:0xffc98a, roughness:0.6, emissive:0xff9a3d, emissiveIntensity:0.12, side:THREE.DoubleSide });
   var mineBaseShade = new THREE.Mesh(new THREE.ConeGeometry(0.15,0.15,24,1,true), mineBaseShadeMat);
-  mineBaseShade.position.y = 0.38; mineBaseShade.castShadow = true; mineBaseLamp.add(mineBaseShade);
+  mineBaseShade.position.y = 0.38; mineBaseShade.castShadow = false; mineBaseLamp.add(mineBaseShade);
   var mineBaseLampLight = new THREE.PointLight(0xffb36b, 0, 3.6, 2);
   mineBaseLampLight.position.y = 0.42; mineBaseLamp.add(mineBaseLampLight);
   mineBaseLamp.position.set(-0.78,0.83,-0.28);
@@ -2955,8 +3839,19 @@
     var mLeaf = sph(0.17, 0x6fa07a, Math.cos(mp*1.25)*0.13, 0.52 + (mp%2)*0.1, Math.sin(mp*1.25)*0.13, 0.5,1.1,0.5);
     mLeaf.rotation.z = Math.cos(mp*1.25)*0.5; minePlantG.add(mLeaf);
   }
-  minePlantG.position.set(3.1,0,-2.3);
+  // pulled in from the old window corner (3.1,-2.3), which the
+  // default framing cropped out of view — now it stands inside the
+  // room on the window side, visible the moment you walk in
+  minePlantG.position.set(2.05,0,-1.55);
   mineGroup.add(minePlantG);
+  // a small side table beside the bookshelf — permanent furniture,
+  // and the new home of the 布置空间 decor lamp, so it no longer
+  // crowds the basic 点灯 lamp on the reading table
+  var mineSideTable = new THREE.Group();
+  mineSideTable.add(box(0.56,0.05,0.56, 0x8b5e3c, 0,0.575,0, 0.85));
+  [[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(function(p){ mineSideTable.add(box(0.05,0.55,0.05, 0x6e4525, p[0],0.275,p[1])); });
+  mineSideTable.position.set(-1.25,0,-2.8);
+  mineGroup.add(mineSideTable);
   var mineLampG = new THREE.Group();
   mineLampG.add(cyl(0.07,0.09,0.03, 0x3a2e22, 0,0.015,0));
   mineLampG.add(cyl(0.016,0.016,0.3, 0x3a2e22, 0,0.17,0));
@@ -2965,13 +3860,18 @@
   mineShade.position.y = 0.38; mineLampG.add(mineShade);
   var mineLampLight = new THREE.PointLight(0xffb36b, 7, 3.6, 2);
   mineLampLight.position.y = 0.42; mineLampG.add(mineLampLight);
-  mineLampG.position.set(0.68,0.83,-0.3);
+  mineLampG.position.set(-1.25,0.6,-2.8);   // on the side table by the shelf, clear of the table's own lamp
   mineGroup.add(mineLampG);
   var mineRugG = new THREE.Group();
-  var mineRug1 = new THREE.Mesh(new THREE.CircleGeometry(1.85, 36), mat(0xc96f4a, 0.95));
-  mineRug1.rotation.x = -Math.PI/2; mineRug1.position.y = 0.026; mineRug1.receiveShadow = true; mineRugG.add(mineRug1);
+  // a rug with a little body, not a painted circle: a low cylinder
+  // in a deeper terracotta forms the bound edge, and the two familiar
+  // warm discs sit on top of it, inset so the dark rim stays visible
+  var mineRugBase = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.88, 0.05, 36), mat(0xa85a36, 0.95));
+  mineRugBase.position.y = 0.025; mineRugBase.receiveShadow = true; mineRugG.add(mineRugBase);
+  var mineRug1 = new THREE.Mesh(new THREE.CircleGeometry(1.68, 36), mat(0xc96f4a, 0.95));
+  mineRug1.rotation.x = -Math.PI/2; mineRug1.position.y = 0.052; mineRug1.receiveShadow = true; mineRugG.add(mineRug1);
   var mineRug2 = new THREE.Mesh(new THREE.CircleGeometry(1.3, 36), mat(0xe8b98a, 0.95));
-  mineRug2.rotation.x = -Math.PI/2; mineRug2.position.y = 0.036; mineRug2.receiveShadow = true; mineRugG.add(mineRug2);
+  mineRug2.rotation.x = -Math.PI/2; mineRug2.position.y = 0.058; mineRug2.receiveShadow = true; mineRugG.add(mineRug2);
   mineGroup.add(mineRugG);
   var mineArtG = new THREE.Group();
   mineArtG.add(box(1.0,0.74,0.05, 0x8b5e3c, 0,0,0, 0.7));
@@ -2980,11 +3880,172 @@
   var mineArtSun = new THREE.Mesh(new THREE.CircleGeometry(0.1, 18), new THREE.MeshBasicMaterial({ color:0xf2c14e }));
   mineArtSun.position.set(-0.19,0.11,0.036); mineArtG.add(mineArtSun);
   mineArtG.add(box(0.72,0.15,0.01, 0x7a9a5a, 0,-0.19,0.033, 0.95));
-  mineArtG.position.set(-1.6,2.7,-3.17);
+  // centred on the wall over the table. y 2.2 turned out to sit right
+  // on the top edge of the room's default framing (fov 42, target
+  // y 0.95) and slipped out of view — at 1.85 the whole frame sits
+  // inside the home view with margin, still well above the desk
+  mineArtG.position.set(0,1.85,-3.15);
   mineGroup.add(mineArtG);
-  mineDecorMeshes = { plant: minePlantG, lamp: mineLampG, rug: mineRugG, art: mineArtG };
+  // ===== exchanged decor: unlocked with 成长值 (shop / 布置 / 换装
+  // all share the one list), placed from the same 布置空间 sheet as
+  // the free four above. Same low-poly language, same warm palette. =====
+  // 香薰蜡烛 — on the side table's free front corner, beside the lamp
+  var mineCandleG = new THREE.Group();
+  mineCandleG.add(cyl(0.05,0.055,0.02, 0x8a5a34, 0,0.01,0));
+  mineCandleG.add(cyl(0.033,0.033,0.09, 0xfff3d6, 0,0.065,0));
+  var candleFlame = new THREE.Mesh(new THREE.SphereGeometry(0.016,8,8), new THREE.MeshBasicMaterial({ color:0xffb36b }));
+  candleFlame.position.set(0,0.135,0); candleFlame.scale.set(0.7,1.3,0.7); mineCandleG.add(candleFlame);
+  mineCandleG.position.set(-1.02,0.6,-2.56);
+  mineGroup.add(mineCandleG);
+  // 茶具一套 — a celadon pot and two cups on the desk, front-left of centre
+  var mineTeaG = new THREE.Group();
+  mineTeaG.add(sph(0.085, 0x9db8a4, 0,0.055,0, 1,0.82,1));
+  mineTeaG.add(cyl(0.03,0.03,0.02, 0x7a9a86, 0,0.125,0));
+  var teaSpout = cyl(0.012,0.02,0.07, 0x9db8a4, 0.085,0.075,0); teaSpout.rotation.z = -0.7; mineTeaG.add(teaSpout);
+  mineTeaG.add(cyl(0.036,0.03,0.05, 0xffffff, -0.17,0.025,0.06));
+  mineTeaG.add(cyl(0.036,0.03,0.05, 0xfff3d6, 0.16,0.025,0.09));
+  mineTeaG.position.set(-0.15,0.83,0.35);
+  mineGroup.add(mineTeaG);
+  // 一摞书＋小书架 — a low bookcase left of the big shelf, books on
+  // its board and a little stack of three on top
+  var mineStackG = new THREE.Group();
+  mineStackG.add(box(0.95,0.8,0.26, 0x8b5e3c, 0,0.4,-0.06, 0.85));
+  mineStackG.add(box(0.85,0.04,0.24, 0x6e4525, 0,0.4,0.08, 0.85));
+  mineStackG.add(box(0.85,0.04,0.24, 0x6e4525, 0,0.78,0.08, 0.85));
+  [0xa8502f,0x7fa8c0,0xc9a86a,0x94a884,0xd96c33].forEach(function(bc, bi){
+    mineStackG.add(box(0.13,0.32,0.18, bc, -0.3 + bi*0.16, 0.58, 0.08, 0.9));
+  });
+  [[0.44,0xd96c33],[0.385,0xc9a86a],[0.335,0x7fa8c0]].forEach(function(sb, bi){
+    var sbm = box(sb[0],0.045,0.3, sb[1], 0.14,0.825 + bi*0.048,0.02, 0.9); sbm.rotation.y = (bi-1)*0.14; mineStackG.add(sbm);
+  });
+  mineStackG.position.set(-3.8,0,-1.75); mineStackG.rotation.y = 0.35;
+  mineGroup.add(mineStackG);
+  // 月光台灯 (the shop's lamp) — a moon globe on the desk's right side
+  var mineMoonG = new THREE.Group();
+  mineMoonG.add(cyl(0.05,0.06,0.025, 0x8a5a34, 0,0.012,0));
+  mineMoonG.add(cyl(0.011,0.011,0.09, 0x3a2e22, 0,0.07,0));
+  var moonGlobe = new THREE.Mesh(new THREE.SphereGeometry(0.085,16,12),
+    new THREE.MeshStandardMaterial({ color:0xfff2dd, roughness:0.5, emissive:0xffd9a0, emissiveIntensity:1.15 }));
+  moonGlobe.position.y = 0.19; moonGlobe.castShadow = false; mineMoonG.add(moonGlobe);
+  var moonLight = new THREE.PointLight(0xffd9a0, 3.5, 3.2, 2); moonLight.position.y = 0.2; mineMoonG.add(moonLight);
+  mineMoonG.position.set(0.9,0.83,-0.3);
+  mineGroup.add(mineMoonG);
+  // 墙面挂钟 — on the wall between the shelf and the painting
+  var mineClockG = new THREE.Group();
+  var clockRim2 = cyl(0.34,0.34,0.05, 0x8b5e3c, 0,0,0); clockRim2.rotation.x = Math.PI/2; clockRim2.castShadow = false; mineClockG.add(clockRim2);
+  var clockFace2 = new THREE.Mesh(new THREE.CircleGeometry(0.29, 24), new THREE.MeshBasicMaterial({ color:0xfff6e0 }));
+  clockFace2.position.z = 0.028; mineClockG.add(clockFace2);
+  var chH = box(0.04,0.17,0.01, 0x3a2e22, 0,0.055,0.035, 0.9); var chHG = new THREE.Group(); chHG.add(chH); chHG.rotation.z = -0.9; mineClockG.add(chHG);
+  var chM = box(0.03,0.24,0.01, 0x3a2e22, 0,0.085,0.035, 0.9); var chMG = new THREE.Group(); chMG.add(chM); chMG.rotation.z = 1.9; mineClockG.add(chMG);
+  mineClockG.position.set(-1.35,2.25,-3.16);
+  mineGroup.add(mineClockG);
+  // 窗帘 — a rod over the window and a panel + fold on each side
+  var mineCurtainG = new THREE.Group();
+  var curtainRod = cyl(0.022,0.022,2.6, 0x6e4525, 0,0,0); curtainRod.rotation.z = Math.PI/2; curtainRod.position.set(2.35,3.52,-3.08); curtainRod.castShadow = false; mineCurtainG.add(curtainRod);
+  mineCurtainG.add(box(0.44,1.98,0.06, 0xc96f4a, 1.2,2.5,-3.09, 0.95));
+  mineCurtainG.add(box(0.44,1.98,0.06, 0xc96f4a, 3.5,2.5,-3.09, 0.95));
+  mineCurtainG.add(box(0.3,1.98,0.05, 0xb85c38, 1.38,2.5,-3.05, 0.95));
+  mineCurtainG.add(box(0.3,1.98,0.05, 0xb85c38, 3.32,2.5,-3.05, 0.95));
+  mineGroup.add(mineCurtainG);
+  // 窗边花架 (the shop's flower stand) — a tall stand by the window
+  var mineFlowerG = new THREE.Group();
+  mineFlowerG.add(cyl(0.16,0.19,0.05, 0x8a5a34, 0,0.025,0));
+  mineFlowerG.add(cyl(0.028,0.028,0.98, 0x6e4525, 0,0.52,0));
+  mineFlowerG.add(cyl(0.3,0.3,0.04, 0x8a5a34, 0,1.02,0));
+  mineFlowerG.add(cyl(0.11,0.085,0.17, 0xb85c38, 0,1.12,0));
+  mineFlowerG.add(sph(0.075, 0xe88aa0, 0,1.3,0));
+  mineFlowerG.add(sph(0.06, 0xf2b8c6, 0.09,1.24,0.03));
+  mineFlowerG.add(sph(0.06, 0xfff3d6, -0.09,1.25,-0.02));
+  mineFlowerG.add(sph(0.07, 0x6fa07a, 0.02,1.2,-0.06, 1,0.7,1));
+  mineFlowerG.position.set(3.35,0,-2.85);
+  mineGroup.add(mineFlowerG);
+  // 单人小沙发 — against the open right side, facing into the room
+  var mineSofaG = new THREE.Group();
+  mineSofaG.add(box(1.15,0.3,0.62, 0xc9853f, 0,0.15,0, 0.8));
+  mineSofaG.add(box(1.02,0.16,0.52, 0xe0a458, 0,0.38,0.02, 0.85));
+  mineSofaG.add(box(1.15,0.66,0.16, 0xc9853f, 0,0.63,-0.23, 0.8));
+  mineSofaG.add(box(0.95,0.4,0.1, 0xeccfa3, 0,0.68,-0.17, 0.9));
+  mineSofaG.add(box(0.16,0.32,0.62, 0xc9853f, -0.52,0.46,0, 0.8));
+  mineSofaG.add(box(0.16,0.32,0.62, 0xc9853f, 0.52,0.46,0, 0.8));
+  mineSofaG.position.set(3.35,0,-1.05); mineSofaG.rotation.y = -Math.PI/2;
+  mineGroup.add(mineSofaG);
+  // 星空投影 (the shop's projector) — a little puck on the desk's
+  // front corner; while it is out, faint stars hang over the room
+  var mineStarsG = new THREE.Group();
+  var projG = new THREE.Group();
+  projG.add(cyl(0.07,0.085,0.06, 0x5a4632, 0,0.03,0));
+  var projLens = new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8), new THREE.MeshBasicMaterial({ color:0xffe9a8 }));
+  projLens.position.y = 0.075; projG.add(projLens);
+  projG.position.set(-0.92,0.83,0.42);
+  mineStarsG.add(projG);
+  var starDotMat = new THREE.MeshBasicMaterial({ color:0xffe9b8, transparent:true, opacity:0.85 });
+  for(var sdi = 0; sdi < 38; sdi++){
+    var sd = new THREE.Mesh(new THREE.SphereGeometry(0.02 + (sdi % 3) * 0.008, 6, 6), starDotMat);
+    sd.position.set(-2.6 + ((sdi * 37) % 53) / 10, 4.25 + ((sdi * 13) % 4) * 0.09, -3.0 + ((sdi * 29) % 45) / 10);
+    mineStarsG.add(sd);
+  }
+  mineGroup.add(mineStarsG);
+  mineDecorMeshes = { plant: minePlantG, lamp: mineLampG, rug: mineRugG, art: mineArtG,
+                      candle: mineCandleG, tea: mineTeaG, stack: mineStackG, moonlamp: mineMoonG,
+                      clock: mineClockG, curtain: mineCurtainG, flower: mineFlowerG, sofa: mineSofaG, stars: mineStarsG };
   applySkinVisual();
   applyDecorVisual();
+
+  // ===== 布置点位标记: a warm-orange glowing ring (floor / table
+  // spots) or outline frame (the wall spot) on every spot a decor
+  // item can occupy. Built once, but only VISIBLE while the 布置空间
+  // sheet is open — the animate loop breathes them (empty spots glow
+  // and pulse gently, placed spots keep a calm halo, the spot of the
+  // item being chosen in the list pulses stronger). Outside decor
+  // mode they are hidden and the room stays clean. =====
+  var decorMarkers = {};
+  function decorSpotMats(){
+    return {
+      ring: new THREE.MeshBasicMaterial({ color:0xff8a3d, transparent:true, opacity:0.6, depthWrite:false, side:THREE.DoubleSide }),
+      fill: new THREE.MeshBasicMaterial({ color:0xffa050, transparent:true, opacity:0.12, depthWrite:false, side:THREE.DoubleSide })
+    };
+  }
+  function makeFloorSpot(x, y, z, r){
+    var g = new THREE.Group();
+    var mats = decorSpotMats();
+    var ring = new THREE.Mesh(new THREE.RingGeometry(r*0.84, r, 40), mats.ring);
+    ring.rotation.x = -Math.PI/2; ring.renderOrder = 6; g.add(ring);
+    var fill = new THREE.Mesh(new THREE.CircleGeometry(r*0.84, 40), mats.fill);
+    fill.rotation.x = -Math.PI/2; fill.position.y = -0.002; fill.renderOrder = 6; g.add(fill);
+    g.position.set(x, y, z);
+    g.visible = false;
+    mineGroup.add(g);
+    return { group:g, mats:mats, wall:false };
+  }
+  function makeWallSpot(x, y, z, w, h){
+    var g = new THREE.Group();
+    var mats = decorSpotMats();
+    var t = 0.05, hw = w/2, hh = h/2;
+    function bar(bw, bh, bx, by){
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mats.ring);
+      m.position.set(bx, by, 0); m.renderOrder = 6; g.add(m);
+    }
+    bar(w, t, 0, hh); bar(w, t, 0, -hh); bar(t, h, -hw, 0); bar(t, h, hw, 0);
+    var fill = new THREE.Mesh(new THREE.PlaneGeometry(w - t, h - t), mats.fill);
+    fill.renderOrder = 6; g.add(fill);
+    g.position.set(x, y, z);
+    g.visible = false;
+    mineGroup.add(g);
+    return { group:g, mats:mats, wall:true };
+  }
+  decorMarkers.plant = makeFloorSpot(2.05, 0.03, -1.55, 0.62);   // floor, window side of the room
+  decorMarkers.lamp  = makeFloorSpot(-1.25, 0.618, -2.8, 0.26);  // on the side-table top by the shelf (y = surface)
+  decorMarkers.rug   = makeFloorSpot(0, 0.08, 0, 2.02);          // floor, under the table (just above the rug's new thickness)
+  decorMarkers.art   = makeWallSpot(0, 1.85, -3.09, 1.2, 0.94);   // back wall, centred over the table (matches the painting's new height)
+  decorMarkers.candle = makeFloorSpot(-1.02, 0.618, -2.56, 0.12);  // side-table surface, front corner
+  decorMarkers.tea    = makeFloorSpot(-0.15, 0.845, 0.35, 0.24);   // desk top, front-left of centre
+  decorMarkers.stack  = makeFloorSpot(-3.8, 0.03, -1.75, 0.62);    // floor, left of the big shelf
+  decorMarkers.moonlamp = makeFloorSpot(0.9, 0.845, -0.3, 0.16);   // desk top, right side
+  decorMarkers.clock  = makeWallSpot(-1.35, 2.25, -3.10, 0.85, 0.85);  // wall, between shelf and painting
+  decorMarkers.curtain = makeWallSpot(2.35, 2.55, -3.0, 2.75, 2.2);   // around the window
+  decorMarkers.flower = makeFloorSpot(3.35, 0.03, -2.85, 0.42);    // floor, under the window
+  decorMarkers.sofa   = makeFloorSpot(3.35, 0.03, -1.05, 0.85);    // floor, open right side
+  decorMarkers.stars  = makeFloorSpot(-0.92, 0.845, 0.42, 0.15);   // desk top, front-left corner (the projector puck)
 
   // ===== Public hall: quiet coexistence. One long segmented reading
   // table with little lamps and cushions, in a complete room — dusk
@@ -3108,26 +4169,135 @@
     seat.person = dp; seat.alias = dp.userData.demoAlias; seat.occupied = true;
     return dp;
   }
-  /* a demo guest leaves: the seat turns back into a tappable empty
-     cushion with no label over it */
-  function unseatDemo(seat){
-    var dp = seat.person; if(!dp) return;
+  /* 演示小人的站立 / 坐下姿势：和你的人同一套骨骼常量，只是
+     换到任意一个演示小人身上 */
+  function demoPoseStand(p){
+    var ud = p.userData;
+    ud.legL.rotation.x = 0; ud.legR.rotation.x = 0;
+    ud.kneeL.rotation.x = 0; ud.kneeR.rotation.x = 0;
+    ud.legL.position.y = PERSON_STAND_HIP; ud.legR.position.y = PERSON_STAND_HIP;
+    ud.pelvis.position.y = PERSON_STAND_PELVIS;
+    ud.armL.rotation.set(0.06, 0, 0.05);
+    ud.armR.rotation.set(0.06, 0, -0.05);
+    ud.headGroup.rotation.set(0.06, 0, 0);
+    ud.book.visible = false;
+    p.rotation.x = 0;
+    p.position.y = 0;
+  }
+  function demoPoseSit(p){
+    var ud = p.userData;
+    ud.legL.rotation.x = PERSON_SIT_THIGH; ud.legR.rotation.x = PERSON_SIT_THIGH;
+    ud.kneeL.rotation.x = PERSON_SIT_KNEE; ud.kneeR.rotation.x = PERSON_SIT_KNEE;
+    ud.legL.position.y = PERSON_SIT_HIP; ud.legR.position.y = PERSON_SIT_HIP;
+    ud.pelvis.position.y = PERSON_SIT_PELVIS;
+    ud.armL.rotation.set(-0.35, 0, 0);
+    ud.armR.rotation.set(-0.35, 0, 0);
+    ud.headGroup.rotation.set(0.30, 0, 0);
+    ud.book.visible = true;
+    ud.book.rotation.set(-0.5, 0, 0);
+    p.rotation.x = 0;
+    p.position.y = 0;
+  }
+  /* 演示小人的进出场走动：要走的人先站起来，沿过道走到门口才
+     真正离开；新来的人从门口走进来，走到座位边才坐下——不再
+     凭空消失、凭空出现。路线复用你走路用的那套过道寻路，步态
+     也和你的人一样（摆臂、迈腿、身体轻起伏）。 */
+  var pubDemoWalks = [];   // { p, seat, path, i, phase, mode:'in'|'out' }
+  function demoStartLeave(seat){
+    var dp = seat.person; if(!dp || dp.userData.walking) return;
+    dp.userData.act = null;
+    if(seat.cup && seat.cupRest){ seat.cup.position.set(seat.cupRest.x, seat.cupRest.y, seat.cupRest.z); seat.cup.rotation.set(0, 0, 0); }
+    demoPoseStand(dp);
+    var az = seat.face < 0 ? 1.45 : -1.85;
+    var path = [{ x:seat.x, z:az }];   // first step: out of the seat into the aisle, like you do
+    var rest = pubRoute(seat.x, az, 0, 6.45);
+    if(rest && rest.length) path = path.concat(rest); else path.push({ x:0, z:6.45 });
+    pubDemoWalks.push({ p:dp, seat:seat, path:path, i:0, phase:Math.random() * 6.28, mode:'out' });
+    dp.userData.walking = true;
+  }
+  /* the guest has reached the doorway: only now do they leave the
+     hall, and the seat turns back into a tappable empty cushion */
+  function demoFinishLeave(w){
+    var seat = w.seat, dp = w.p;
     publicGroup.remove(dp);
     var pi = pubDemoPersons.indexOf(dp); if(pi >= 0) pubDemoPersons.splice(pi, 1);
-    seat.person = null; seat.alias = null; seat.occupied = false;
+    if(seat.person === dp){ seat.person = null; seat.alias = null; seat.occupied = false; }
     if(seat.cup && seat.cupRest) seat.cup.position.set(seat.cupRest.x, seat.cupRest.y, seat.cupRest.z);
     seat.cushion.material.color.setHex(0xd96c33);
     seat.cushion.userData.tapType = 'pubseat';
     seat.cushion.userData.seatIdx = seat.idx;
     if(pubTapRoots.indexOf(seat.cushion) < 0) pubTapRoots.push(seat.cushion);
     if(seat.aliasTag) seat.aliasTag.txtSpan.textContent = '';
+    updatePubCrowd();
   }
-  function seatJoin(seat){
-    seatDemo(seat);
+  function demoStartJoin(seat){
+    var dp = makePerson({ top:PUB_DEMO_TOPS[demoIdx % 7], pants:0x5a4632, hair:0x2a1c12, bun:(demoIdx % 2 === 0), book:0x8a5a34 });
+    demoIdx++;
+    dp.position.set(0, 0, 6.45); dp.rotation.y = Math.PI;   // appear in the doorway, like you do
+    dp.userData.seat = seat;
+    dp.userData.demoAlias = pubFreeAlias();
+    dp.userData.phase = Math.random() * 6.28;
+    dp.userData.idleNext = 0;
+    dp.userData.act = null;
+    demoPoseStand(dp);
+    publicGroup.add(dp);
+    pubDemoPersons.push(dp);
+    seat.person = dp; seat.alias = dp.userData.demoAlias; seat.occupied = true;   // the seat is theirs from the moment they walk in
     seat.cushion.material.color.setHex(0xb8a888);
     seat.cushion.userData.tapType = null;
     var ti = pubTapRoots.indexOf(seat.cushion); if(ti >= 0) pubTapRoots.splice(ti, 1);
+    var az = seat.face < 0 ? 1.45 : -1.85;
+    var path = pubRoute(0, 6.45, seat.x, az);
+    if(!path || !path.length) path = [{ x:seat.x, z:az }];
+    path.push({ x:seat.x, z:seat.z });   // last short step from the aisle to the cushion
+    pubDemoWalks.push({ p:dp, seat:seat, path:path, i:0, phase:Math.random() * 6.28, mode:'in' });
+    dp.userData.walking = true;
+  }
+  /* the guest has reached their seat: sit down, name label goes up */
+  function demoFinishJoin(w, t){
+    var dp = w.p, seat = w.seat;
+    dp.position.set(seat.x, 0, seat.z);
+    dp.rotation.y = seat.face < 0 ? Math.PI : 0;
+    demoPoseSit(dp);
+    dp.userData.walking = false;
+    dp.userData.idleNext = t + 3 + Math.random() * 6;
     if(seat.aliasTag) seat.aliasTag.txtSpan.textContent = seat.alias;
+    updatePubCrowd();
+  }
+  function updatePubDemoWalks(t, dt){
+    for(var wi = pubDemoWalks.length - 1; wi >= 0; wi--){
+      var w = pubDemoWalks[wi], p = w.p;
+      var wp = w.path[w.i];
+      var dx = wp.x - p.position.x, dz = wp.z - p.position.z;
+      var dist = Math.hypot(dx, dz);
+      var step = PUB_WALK_SPEED * dt;
+      if(dist <= step){
+        p.position.x = wp.x; p.position.z = wp.z;
+        w.i++;
+        if(w.i >= w.path.length){
+          pubDemoWalks.splice(wi, 1);
+          if(w.mode === 'out') demoFinishLeave(w); else demoFinishJoin(w, t);
+          continue;
+        }
+        wp = w.path[w.i];
+        dx = wp.x - p.position.x; dz = wp.z - p.position.z;
+      } else {
+        p.position.x += dx / dist * step;
+        p.position.z += dz / dist * step;
+      }
+      p.rotation.y = pubAngleLerp(p.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 10));
+      w.phase += dt * 8.2;
+      var sw = Math.sin(w.phase);
+      p.position.y = Math.abs(Math.cos(w.phase)) * 0.045;
+      var ud = p.userData;
+      ud.armL.rotation.x = 0.06 + sw * 0.5;
+      ud.armR.rotation.x = 0.06 - sw * 0.5;
+      ud.legL.rotation.x = -0.55 * sw;
+      ud.legR.rotation.x = 0.55 * sw;
+      ud.kneeL.rotation.x = 0.06 + 0.5 * Math.max(0, Math.cos(w.phase));
+      ud.kneeR.rotation.x = 0.06 + 0.5 * Math.max(0, -Math.cos(w.phase));
+      ud.headGroup.rotation.x = 0.06 + Math.abs(sw) * 0.03;
+    }
   }
   // the segmented long table itself: five tabletops with gaps between
   // them, legs under every segment, a low divider board at each joint
@@ -3328,6 +4498,7 @@
     pubFollow.on = false;   // seated: the camera glides back to the home framing
     publicHooks.seated = true;
     seat.userSeat = true; pubUserSeat = seat;
+    seat.lampOn = true;   // the little lamp on the table in front of YOUR seat lights up
     var pui = document.getElementById('publicUI');
     if(pui) pui.classList.remove('collapsed');   // the sit-down panel opens once you arrive
     var ct = document.getElementById('pubCardTitle');
@@ -3365,11 +4536,16 @@
   var pubUserMode = 'stand';       // 'stand' | 'walk' | 'sit'
   var pubFollow = { on:false, x:0, z:0.1 };
   var PUB_WALK_SPEED = 1.7;        // a calm, normal walking pace
-  var pubLegL = publicPerson.children[0];
-  var pubLegR = publicPerson.children[1];
+  var pubLegL = publicPerson.userData.legL;
+  var pubLegR = publicPerson.userData.legR;
+  var pubKneeL = publicPerson.userData.kneeL;
+  var pubKneeR = publicPerson.userData.kneeR;
   function pubPoseStand(){
     var ud = publicPerson.userData;
-    pubLegL.rotation.x = 0; pubLegR.rotation.x = 0;
+    pubLegL.rotation.x = 0; pubLegR.rotation.x = 0;      // legs hang straight from the hips, shoes flat on the floor
+    pubKneeL.rotation.x = 0; pubKneeR.rotation.x = 0;
+    pubLegL.position.y = PERSON_STAND_HIP; pubLegR.position.y = PERSON_STAND_HIP;
+    ud.pelvis.position.y = PERSON_STAND_PELVIS;
     ud.armL.rotation.set(0.06, 0, 0.05);
     ud.armR.rotation.set(0.06, 0, -0.05);
     ud.headGroup.rotation.set(0.06, 0, 0);
@@ -3378,7 +4554,10 @@
   }
   function pubPoseSit(){
     var ud = publicPerson.userData;
-    pubLegL.rotation.x = Math.PI / 2.3; pubLegR.rotation.x = Math.PI / 2.3;
+    pubLegL.rotation.x = PERSON_SIT_THIGH; pubLegR.rotation.x = PERSON_SIT_THIGH;   // thighs swing forward at the hip, sloping off the seat edge
+    pubKneeL.rotation.x = PERSON_SIT_KNEE; pubKneeR.rotation.x = PERSON_SIT_KNEE;   // shins fold back to vertical, shoes flat under the knees
+    pubLegL.position.y = PERSON_SIT_HIP; pubLegR.position.y = PERSON_SIT_HIP;       // hips drop to seat level so the shoes reach the floor
+    ud.pelvis.position.y = PERSON_SIT_PELVIS;
     ud.armL.rotation.set(-0.35, 0, 0);
     ud.armR.rotation.set(-0.35, 0, 0);
     ud.headGroup.rotation.set(0.30, 0, 0);
@@ -3571,6 +4750,7 @@
     publicHooks.seated = false;
     if(seat){
       seat.userSeat = false;
+      seat.lampOn = false;   // standing up puts your seat's lamp back out
       publicPerson.position.set(seat.x, 0, seat.face < 0 ? 1.45 : -1.85);
       publicPerson.rotation.set(0, seat.face < 0 ? 0 : Math.PI, 0);
     }
@@ -3628,6 +4808,12 @@
     var ud = p.userData;
     ud.armL.rotation.x = 0.06 + sw * 0.5;
     ud.armR.rotation.x = 0.06 - sw * 0.5;
+    // legs swing from the hip, opposite the same-side arm; each knee
+    // bends as its leg comes through, so the feet step instead of glide
+    ud.legL.rotation.x = -0.55 * sw;
+    ud.legR.rotation.x = 0.55 * sw;
+    ud.kneeL.rotation.x = 0.06 + 0.5 * Math.max(0, Math.cos(pubWalkPhase));
+    ud.kneeR.rotation.x = 0.06 + 0.5 * Math.max(0, -Math.cos(pubWalkPhase));
     ud.headGroup.rotation.x = 0.06 + Math.abs(sw) * 0.03;
   }
   pubSpawnUser();   // you start the visit standing by the entrance
@@ -3726,12 +4912,15 @@
   function pubSwap(){
     var n = pubDemoCount();
     var occ = [], emp = [];
-    pubSeats.forEach(function(s){ if(s.person) occ.push(s); else if(!s.userSeat) emp.push(s); });
+    pubSeats.forEach(function(s){
+      if(s.person){ if(!s.person.userData.walking) occ.push(s); }   // someone mid-walk in/out is not picked again
+      else if(!s.userSeat) emp.push(s);
+    });
     var canLeave = n > 8, canJoin = n < 12 && emp.length > 0;
     if(!canLeave && !canJoin) return;
     var leave = canLeave && (!canJoin || Math.random() < 0.5);
-    if(leave) unseatDemo(occ[Math.floor(Math.random() * occ.length)]);
-    else seatJoin(emp[Math.floor(Math.random() * emp.length)]);
+    if(leave){ if(occ.length) demoStartLeave(occ[Math.floor(Math.random() * occ.length)]); }
+    else demoStartJoin(emp[Math.floor(Math.random() * emp.length)]);
     updatePubCrowd();
   }
   function updatePubLife(t, dt, motion){
@@ -3746,6 +4935,7 @@
       }
       p = seat.person;
       if(!p) continue;
+      if(p.userData.walking) continue;   // mid-walk in or out: the walk updater owns their pose
       p.position.y = Math.sin(t * 1.1 + p.userData.phase) * 0.01;
       ud = p.userData;
       if(ud.act){
@@ -3890,8 +5080,8 @@
   propMountain.add(box(0.5,0.05,0.2, 0xd9a05a, 0,0.585,0.82, 0.95));
   var pine = new THREE.Group();
   pine.add(cyl(0.03,0.04,0.25, 0x6e4525, 0,0.12,0));
-  var pine1 = new THREE.Mesh(new THREE.ConeGeometry(0.3,0.55,14), mat(0x4a7a52,0.9)); pine1.position.y = 0.5; pine1.castShadow = true; pine.add(pine1);
-  var pine2 = new THREE.Mesh(new THREE.ConeGeometry(0.22,0.45,14), mat(0x5a8a5e,0.9)); pine2.position.y = 0.82; pine2.castShadow = true; pine.add(pine2);
+  var pine1 = new THREE.Mesh(new THREE.ConeGeometry(0.3,0.55,14), mat(0x4a7a52,0.9)); pine1.position.y = 0.5; pine1.castShadow = false; pine.add(pine1);
+  var pine2 = new THREE.Mesh(new THREE.ConeGeometry(0.22,0.45,14), mat(0x5a8a5e,0.9)); pine2.position.y = 0.82; pine2.castShadow = false; pine.add(pine2);
   pine.position.set(3.35,0,-2.5); propMountain.add(pine);
   world.add(propMountain); themeProps.mountain = propMountain;
   Object.keys(themeProps).forEach(function(k){ themeProps[k].visible = false; });
@@ -3963,9 +5153,11 @@
   };
   var themeSunMul = 1;
   var winGlowBase = new THREE.Color(0xffe6b3);
+  var winGlowDusk = new THREE.Color(0xd9a05a);   // pre-allocated: animate() lerps into this every frame instead of allocating
   // themeProps itself is declared up by the layer-2 world (props are built there)
   function applyRoomTheme(num){
     var th = ROOM_THEMES[num]; if(!th) return;
+    curRoomNum = num;
     wall.material.color.setHex(th.wall);
     floor.material.color.setHex(th.floor);
     rug.material.color.setHex(th.rug);
@@ -4370,7 +5562,7 @@
   function hEar(side){
     var pivot = new THREE.Group(); pivot.position.set(-0.018, 0.082, 0.054 * side); hHeadG.add(pivot);
     var outer = new THREE.Mesh(new THREE.ConeGeometry(0.056,0.15,4), mat(0xf3e6d3,0.7));
-    outer.rotation.y = Math.PI/4; outer.rotation.x = 0.22 * side; outer.position.y = 0.062; outer.castShadow = true; pivot.add(outer);
+    outer.rotation.y = Math.PI/4; outer.rotation.x = 0.22 * side; outer.position.y = 0.062; outer.castShadow = false; pivot.add(outer);
     var inner = new THREE.Mesh(new THREE.ConeGeometry(0.03,0.088,4), mat(0xeaa2a8,0.8));
     inner.rotation.y = Math.PI/4; inner.rotation.x = 0.22 * side; inner.position.set(0.02,0.052,0); pivot.add(inner);
     return pivot;
@@ -4398,7 +5590,7 @@
   hMouth.rotation.z = Math.PI; hMouthG.add(hMouth);
   var hallTailPivot = new THREE.Group(); hallTailPivot.position.set(-0.16,0.02,0.06); hallCat.add(hallTailPivot);
   var hallTail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 24, 0.026, 8), mat(0xe8d3b5,0.7));
-  hallTail.castShadow = true; hallTailPivot.add(hallTail);
+  hallTail.castShadow = false; hallTailPivot.add(hallTail);
   hallTailPivot.add(sph(0.028, 0xe8a86a, 0.11,0.175,0.27));
   function hLeg(lx, lz){
     var p = new THREE.Group(); p.position.set(lx,-0.04,lz);
@@ -4488,7 +5680,7 @@
     var pg = new THREE.Group();
     pg.add(cyl(0.014,0.014,0.3, 0x6e4525, 0,0.28,0));
     var pShade = new THREE.Mesh(new THREE.ConeGeometry(0.3,0.26,24,1,true), pendantMat);
-    pShade.position.y = 0; pShade.castShadow = true; pg.add(pShade);
+    pShade.position.y = 0; pShade.castShadow = false; pg.add(pShade);
     var pBulb = new THREE.Mesh(new THREE.SphereGeometry(0.07,12,10), new THREE.MeshBasicMaterial({ color:0xffe2ae }));
     pBulb.position.y = -0.11; pg.add(pBulb);
     pg.position.set(px, 9.78, -2.45);
@@ -4620,11 +5812,16 @@
   var hallUserMode = 'stand';       // 'stand' | 'walk'
   var hallFollow = { on:false, x:0, z:-0.9 };
   var HALL_WALK_SPEED = 1.7;
-  var hallLegL = hallPerson.children[0];
-  var hallLegR = hallPerson.children[1];
+  var hallLegL = hallPerson.userData.legL;
+  var hallLegR = hallPerson.userData.legR;
+  var hallKneeL = hallPerson.userData.kneeL;
+  var hallKneeR = hallPerson.userData.kneeR;
   function hallPoseStand(){
     var ud = hallPerson.userData;
-    hallLegL.rotation.x = 0; hallLegR.rotation.x = 0;
+    hallLegL.rotation.x = 0; hallLegR.rotation.x = 0;      // legs hang straight from the hips, shoes flat on the floor
+    hallKneeL.rotation.x = 0; hallKneeR.rotation.x = 0;
+    hallLegL.position.y = PERSON_STAND_HIP; hallLegR.position.y = PERSON_STAND_HIP;
+    ud.pelvis.position.y = PERSON_STAND_PELVIS;
     ud.armL.rotation.set(0.06, 0, 0.05);
     ud.armR.rotation.set(0.06, 0, -0.05);
     ud.headGroup.rotation.set(0.06, 0, 0);
@@ -4796,6 +5993,12 @@
     var ud = p.userData;
     ud.armL.rotation.x = 0.06 + sw * 0.5;
     ud.armR.rotation.x = 0.06 - sw * 0.5;
+    // legs swing from the hip, opposite the same-side arm; each knee
+    // bends as its leg comes through, so the feet step instead of glide
+    ud.legL.rotation.x = -0.55 * sw;
+    ud.legR.rotation.x = 0.55 * sw;
+    ud.kneeL.rotation.x = 0.06 + 0.5 * Math.max(0, Math.cos(hallWalkPhase));
+    ud.kneeR.rotation.x = 0.06 + 0.5 * Math.max(0, -Math.cos(hallWalkPhase));
     ud.headGroup.rotation.x = 0.06 + Math.abs(sw) * 0.03;
   }
 
@@ -4908,7 +6111,7 @@
   // empty seats carry no label at all — just the orange cushion, which
   // stays tappable to sit down
   pubSeats.forEach(function(seat){
-    seat.aliasTag = makeStaticLabel(seat.alias || '', makeAnchor(publicGroup, seat.x, 2.02, seat.z), publicTags, 'demo-alias', function(){ return !!seat.person; });
+    seat.aliasTag = makeStaticLabel(seat.alias || '', makeAnchor(publicGroup, seat.x, 2.02, seat.z), publicTags, 'demo-alias', function(){ return !!seat.person && !seat.person.userData.walking; });
   });
   function hideTagList(list){
     for(var i = 0; i < list.length; i++) list[i].el.style.display = 'none';
@@ -5180,7 +6383,11 @@
   };
   mineHooks.enter = function(){
     applySceneVisibility();
-    targetTheta = 0.3; spherical.phi = 1.0;     // my-room home angle
+    // my-room home angle: nearly head-on. At the old 0.3 rad the
+    // diagonal view shoves the back wall's centre toward the right
+    // edge — on a narrow phone screen the centred painting slid
+    // out of frame entirely, which is why it "wasn't there"
+    targetTheta = 0.08; spherical.phi = 1.0;
   };
   mineHooks.sit = function(){
     if(curLayer !== 'mine' || mineSeated) return;
@@ -5469,8 +6676,12 @@
   var startTime = performance.now();
   var lastT = 0;
   var focusBlend = 0;
+  // floating-tag throttle state (see the tag block in animate())
+  var tagTick = 0, tagLayer = null;
+  var tagCamX = 1e9, tagCamY = 0, tagCamZ = 0, tagTgtX = 0, tagTgtY = 0, tagTgtZ = 0;
   function animate(){
     requestAnimationFrame(animate);
+    if(document.hidden){ perfFrames = 0; perfWindowMs = 0; perfLastStamp = performance.now(); return; }   // background tab / locked phone: no rendering work at all (and the fps window restarts clean)
     try{
       var t = (performance.now() - startTime)/1000;
       S.nowSec = t;
@@ -5493,34 +6704,46 @@
         amb.intensity = 0.62 - 0.2 * focusBlend;
       }
       var lampOn = (lampLit || focusBlend > 0.4) ? 1 : 0;
+      // the shared warm light belongs over YOUR seat in the public
+      // hall: parked at the scene centre it lit the middle of the
+      // hall no matter where you sat. Everywhere else its home over
+      // the study-room table (the scene origin) is correct.
+      if(curLayer === 'public' && pubUserSeat) lampLight.position.set(pubUserSeat.x, 1.7, pubUserSeat.z + pubUserSeat.face * 0.77);
+      else lampLight.position.set(0, 1.85, 0);
       lampLight.intensity = (lampOn ? (12 + (motion ? Math.sin(t*2.1)*0.7 : 0)) : 2.2) + 17 * focusBlend;
       shadeMat.emissiveIntensity = (lampOn ? 0.55 : 0.06) + 0.85 * focusBlend;
-      winGlowMat.color.copy(winGlowBase).lerp(new THREE.Color(0xd9a05a), focusBlend);
+      winGlowMat.color.copy(winGlowBase).lerp(winGlowDusk, focusBlend);
 
-      // ambient life
+      // ambient life: the sun drift is global, but the private-room
+      // floor's people, window glow, light shaft and dust motes only
+      // animate while that floor is on screen — invisible layers pause
       if(motion){
-        personGreen.position.y = (personGreen.userData.baseY || 0) + Math.sin(t*1.1)*0.012;
-        personOrange.position.y = (personOrange.userData.baseY || 0) + Math.sin(t*1.1+1.2)*0.012;
         sun.position.x = -3.5 + Math.sin(t*0.08)*1.3;
-        winGlow.position.x = -2.4 + Math.sin(t*0.08)*0.45;
-        shaft.position.x = -1.5 + Math.sin(t*0.08)*0.3;
-        shaftMat.opacity = 0.11 + Math.sin(t*0.5)*0.03 - focusBlend*0.07;
-        dust.rotation.y = t*0.014;
-        dust.position.y = Math.sin(t*0.24)*0.05;
+        if(curLayer === 'world'){
+          personGreen.position.y = (personGreen.userData.baseY || 0) + Math.sin(t*1.1)*0.012;
+          personOrange.position.y = (personOrange.userData.baseY || 0) + Math.sin(t*1.1+1.2)*0.012;
+          winGlow.position.x = -2.4 + Math.sin(t*0.08)*0.45;
+          shaft.position.x = -1.5 + Math.sin(t*0.08)*0.3;
+          shaftMat.opacity = 0.11 + Math.sin(t*0.5)*0.03 - focusBlend*0.07;
+          dust.rotation.y = t*0.014;
+          dust.position.y = Math.sin(t*0.24)*0.05;
+        }
       }
 
-      // steam
-      S.steamBurst = Math.max(0, S.steamBurst - 0.012);
-      var steamLevel = (0.55 + focusBlend*0.3) + S.steamBurst*1.6;
-      steamCols.forEach(function(parts){
-        parts.forEach(function(p){
-          var pr = (t*0.16 + p.userData.phase) % 1;
-          p.position.set(Math.sin(pr*5 + p.userData.phase*9)*0.022, pr*0.46, Math.cos(pr*4 + p.userData.phase*7)*0.014);
-          var sc = (0.55 + pr*1.7) * (1 + S.steamBurst*0.5);
-          p.scale.setScalar(sc);
-          p.material.opacity = (1-pr) * 0.30 * steamLevel * (motion ? 1 : 0.6);
+      // steam (private-room floor only — paused on every other floor)
+      if(curLayer === 'world'){
+        S.steamBurst = Math.max(0, S.steamBurst - 0.012);
+        var steamLevel = (0.55 + focusBlend*0.3) + S.steamBurst*1.6;
+        steamCols.forEach(function(parts){
+          parts.forEach(function(p){
+            var pr = (t*0.16 + p.userData.phase) % 1;
+            p.position.set(Math.sin(pr*5 + p.userData.phase*9)*0.022, pr*0.46, Math.cos(pr*4 + p.userData.phase*7)*0.014);
+            var sc = (0.55 + pr*1.7) * (1 + S.steamBurst*0.5);
+            p.scale.setScalar(sc);
+            p.material.opacity = (1-pr) * 0.30 * steamLevel * (motion ? 1 : 0.6);
+          });
         });
-      });
+      }
 
       // chained interaction sequences advance here (they override the
       // ambient tail wag / breathing above while they run)
@@ -5559,18 +6782,63 @@
         camera.updateProjectionMatrix();
       }
 
-      // floating tags track their objects, per layer
-      if(curLayer === 'world'){ hideTagList(hallTags); hideTagList(publicTags); hideTagList(mineTags); updateTagList(tags, t, true); }
-      else if(curLayer === 'hall'){ hideTagList(tags); hideTagList(publicTags); hideTagList(mineTags); updateTagList(hallTags, t, false); if(LAND) resolveTagOverlaps(hallTags); if(motion && hallPerson.visible && !hallWalk) hallPerson.position.y = Math.sin(t*1.1 + 0.7)*0.012; updateHallWalk(dt); }
-      else if(curLayer === 'public'){ hideTagList(tags); hideTagList(hallTags); hideTagList(mineTags); updateTagList(publicTags, t, false); if(LAND) resolveTagOverlaps(publicTags); if(motion) publicPerson.position.y = publicPerson.visible ? Math.sin(t*1.1)*0.012 : 0; updatePubLife(t, dt, motion); updatePubWalk(dt); }
-      else if(curLayer === 'mine'){ hideTagList(tags); hideTagList(hallTags); hideTagList(publicTags); updateTagList(mineTags, t, true); }
-      else { hideTagList(tags); hideTagList(hallTags); hideTagList(publicTags); hideTagList(mineTags); }
+      // per-layer life + walking run every frame, but only in the
+      // layer on screen (the other floors are invisible and paused)
+      if(curLayer === 'hall'){ if(motion && hallPerson.visible && !hallWalk) hallPerson.position.y = Math.sin(t*1.1 + 0.7)*0.012; updateHallWalk(dt); }
+      else if(curLayer === 'public'){ if(motion) publicPerson.position.y = publicPerson.visible ? Math.sin(t*1.1)*0.012 : 0; updatePubLife(t, dt, motion); updatePubWalk(dt); updatePubDemoWalks(t, dt); }
+
+      // Floating tags: DOM repositioning is the priciest bookkeeping
+      // in this loop, so it no longer runs at full rate. While the
+      // camera is moving, a drag/pinch is live or someone is walking
+      // it still updates every frame; once everything settles it
+      // drops to every 6th frame (~10Hz) — label show/hide changes
+      // still land within a few frames. The hidden layers' lists are
+      // hidden once on the switch, not re-hidden every frame.
+      tagTick++;
+      var camMoved = Math.abs(camera.position.x - tagCamX) > 0.002 || Math.abs(camera.position.y - tagCamY) > 0.002 || Math.abs(camera.position.z - tagCamZ) > 0.002
+                  || Math.abs(target.x - tagTgtX) > 0.002 || Math.abs(target.y - tagTgtY) > 0.002 || Math.abs(target.z - tagTgtZ) > 0.002;
+      var tagsBusy = dragging || !!pinchState || !!pubWalk || !!hallWalk || !!doorAnim || camMoved || curLayer !== tagLayer;
+      if(tagsBusy || tagTick % 6 === 0){
+        if(curLayer !== tagLayer){
+          hideTagList(tags); hideTagList(hallTags); hideTagList(publicTags); hideTagList(mineTags);
+          tagLayer = curLayer;
+        }
+        if(curLayer === 'world') updateTagList(tags, t, true);
+        else if(curLayer === 'hall'){ updateTagList(hallTags, t, false); if(LAND) resolveTagOverlaps(hallTags); }
+        else if(curLayer === 'public'){ updateTagList(publicTags, t, false); if(LAND) resolveTagOverlaps(publicTags); }
+        else if(curLayer === 'mine') updateTagList(mineTags, t, true);
+        tagCamX = camera.position.x; tagCamY = camera.position.y; tagCamZ = camera.position.z;
+        tagTgtX = target.x; tagTgtY = target.y; tagTgtZ = target.z;
+      }
       if(inRoom && motion){
         roomPersonGreen.position.y = Math.sin(t*1.1)*0.012;
         roomPersonOrange.position.y = Math.sin(t*1.1+1.2)*0.012;
         roomLamp.intensity = 15 + Math.sin(t*2.1)*0.8 + focusBlend*6;
       }
       if(curLayer === 'mine' && motion && minePerson) minePerson.position.y = Math.sin(t*1.1)*0.012;
+
+      // 布置点位标记: visible only while the 布置空间 sheet is open
+      // in my room; hidden layers skip the work entirely. Empty spots
+      // breathe (opacity + a slight swell), placed spots keep a calm
+      // halo so "something is already here" reads at a glance, and
+      // the focused / just-placed spot pulses stronger.
+      if(decorFlashFrames > 0) decorFlashFrames--;
+      var dmShow = decorModeOn && curLayer === 'mine';
+      for(var dk in decorMarkers){
+        var dm = decorMarkers[dk];
+        dm.group.visible = dmShow;
+        if(!dmShow) continue;
+        var dmPlaced = !!mineState.decor[dk];
+        var dmHot = (decorFocusKey === dk) || (decorFlashFrames > 0 && decorFlashKey === dk);
+        var dmPulse = motion ? Math.sin(t*2.3) : 0;
+        var dmRingO, dmFillO, dmSc;
+        if(dmHot){ dmRingO = 0.95; dmFillO = 0.26; dmSc = 1 + (motion ? 0.05 + 0.03*Math.sin(t*5) : 0.05); }
+        else if(dmPlaced){ dmRingO = 0.42 + 0.08*dmPulse; dmFillO = 0.07; dmSc = 1; }
+        else { dmRingO = 0.62 + 0.24*dmPulse; dmFillO = 0.13 + 0.05*dmPulse; dmSc = 1 + 0.035*dmPulse; }
+        dm.mats.ring.opacity = dmRingO;
+        dm.mats.fill.opacity = dmFillO;
+        if(dm.wall) dm.group.scale.set(dmSc, dmSc, 1); else dm.group.scale.set(dmSc, 1, dmSc);
+      }
 
       // hearts float up and fade
       for(var hi = hearts.length - 1; hi >= 0; hi--){
@@ -5582,6 +6850,24 @@
 
       updateCamera(t);
       renderer.render(scene, camera);
+
+      // Adaptive resolution: average the frame rate over ~1.5s
+      // windows (skipping the first 2.5s of warm-up). One sustained
+      // window under 40fps steps the pixel ratio down a tier
+      // (1.5 -> 1.25 -> 1.0) with a 4s cooldown so it settles
+      // instead of hunting; it never steps back up mid-session.
+      var nowMs = performance.now();
+      perfFrames++; perfWindowMs += nowMs - perfLastStamp; perfLastStamp = nowMs;
+      if(perfWindowMs >= 1500){
+        var fpsAvg = perfFrames * 1000 / perfWindowMs;
+        perfFrames = 0; perfWindowMs = 0;
+        if(fpsAvg < 40 && perfPrTier < PERF_PR_TIERS.length - 1 && nowMs >= perfCooldownUntil && (nowMs - perfBootMs) > 2500){
+          perfPrTier++;
+          perfCooldownUntil = nowMs + 4000;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, PERF_PR_TIERS[perfPrTier]));
+          renderer.setSize(VW(), VH());
+        }
+      }
     }catch(err){
       fallback.classList.add('show');
       if(labelsWrap) labelsWrap.style.display = 'none';
